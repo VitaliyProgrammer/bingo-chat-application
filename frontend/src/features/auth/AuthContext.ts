@@ -9,6 +9,7 @@ export interface AuthContextValue {
   state: AuthState;
   logIn: (values: LoginValues) => Promise<void>;
   register: (values: RegisterValues) => Promise<void>;
+  startDemo: (name: string) => Promise<void>;
   logOut: () => Promise<void>;
 }
 

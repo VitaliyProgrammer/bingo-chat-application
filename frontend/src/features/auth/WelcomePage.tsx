@@ -2,6 +2,7 @@ import { useState, type ReactNode } from 'react';
 import { authPanelId, authTabId, type AuthMode } from './authModes';
 import type { LoginValues, RegisterValues } from './authSchemas';
 import { AuthTabs } from './AuthTabs';
+import { DemoEntry } from './DemoEntry';
 import { LoginForm } from './LoginForm';
 import { RegisterForm } from './RegisterForm';
 import { WelcomeHero } from './WelcomeHero';
@@ -20,9 +21,10 @@ const HEADINGS: Record<AuthMode, { title: string; subtitle: string }> = {
 interface WelcomePageProps {
   onLogin: (values: LoginValues) => Promise<void>;
   onRegister: (values: RegisterValues) => Promise<void>;
+  onStartDemo: (name: string) => Promise<void>;
 }
 
-export function WelcomePage({ onLogin, onRegister }: WelcomePageProps) {
+export function WelcomePage({ onLogin, onRegister, onStartDemo }: WelcomePageProps) {
   const [activeMode, setActiveMode] = useState<AuthMode>('register');
   const heading = HEADINGS[activeMode];
 
@@ -49,6 +51,7 @@ export function WelcomePage({ onLogin, onRegister }: WelcomePageProps) {
               <LoginForm onSubmit={onLogin} />
             </AuthPanel>
           </div>
+          <DemoEntry onStart={onStartDemo} />
         </section>
       </main>
     </div>
