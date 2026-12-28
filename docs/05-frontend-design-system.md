@@ -95,6 +95,9 @@ they get names that describe their role. Values do not change.
 | Error text, dark themes | `#ff8a9a` | ≈ 8:1 contrast on dark glass. |
 | Error text, light themes | `#c2263f` | ≈ 5:1 contrast on light glass. |
 
+Error colours are `text-danger` and `border-danger-border`. The name is
+`danger`, not `error`, because `text-error` is already the 14px size role.
+
 ## 4. Themes
 
 | Group | Themes | Tone |
@@ -114,8 +117,8 @@ The chosen theme is stored in `localStorage` under `bingo.theme`.
 ## 5. Typography
 
 Each role below is a Tailwind size: `text-caption`, `text-meta`, `text-small`,
-`text-error`, `text-label`, `text-body`, `text-status`, `text-title`,
-`text-heading`. Fonts are `font-sans` (Onest) and `font-display`
+`text-error`, `text-label`, `text-body`, `text-status`, `text-subtitle`,
+`text-lead`, `text-title`, `text-heading`, `text-display`. Fonts are `font-sans` (Onest) and `font-display`
 (Unbounded).
 
 | Family | Use |
@@ -131,9 +134,12 @@ Each role below is a Tailwind size: `text-caption`, `text-meta`, `text-small`,
 | Error | **14px**, weight 600 | "Email не може бути порожнім!" |
 | Label | 14.5px | Form labels, menu items, pinned message |
 | Body | 15px / 1.5 | Messages, inputs |
-| Status | 15.5px | "онлайн" in the chat header |
+| Status | 15.5px | "онлайн" in the chat header, feature titles |
+| Subtitle | 16px | Text under the welcome title |
+| Lead | 16.5px | Welcome page introduction |
 | Title | 17px Unbounded | Chat header |
-| Heading | 22px Unbounded | Empty state, dialog title |
+| Heading | 22px Unbounded | Empty state, dialog title, welcome tagline |
+| Display | 26px Unbounded | "З поверненням!" on the welcome page |
 
 The error text is deliberately smaller than the field label: the label stays
 the first thing the eye reads, the red text and red border explain the problem.
@@ -155,6 +161,9 @@ Radii are Tailwind classes: `rounded-window`, `rounded-dialog`,
 
 Page gutter: **22px** on every side and between windows (`p-gutter`,
 `gap-gutter`).
+
+Breakpoints follow the mockup, not Tailwind defaults: `phone:` from 520px and
+`desktop:` from 1000px.
 
 | Motion | Timing |
 |---|---|

@@ -1,0 +1,90 @@
+@utility glass {
+  border: 1px solid var(--border);
+  background: linear-gradient(160deg, var(--glass-chip), transparent 40%), var(--glass);
+  backdrop-filter: blur(28px) saturate(150%);
+  box-shadow:
+    inset 0 1px 0 var(--border-highlight),
+    0 30px 80px -24px var(--shadow),
+    0 2px 6px rgba(0, 0, 0, 0.12);
+
+  @media (prefers-reduced-transparency: reduce) {
+    background: var(--base);
+    backdrop-filter: none;
+
+    [data-tone='light'] & {
+      background: #f4f5fb;
+    }
+  }
+}
+
+@utility glass-chip {
+  border: 1px solid var(--border);
+  background: var(--glass-chip);
+  box-shadow: inset 0 1px 0 var(--border-highlight);
+}
+
+@utility field-surface {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 50px;
+  padding: 0 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-button);
+  background: var(--glass-chip);
+  box-shadow: inset 0 1px 0 var(--border-highlight);
+
+  &:focus-within {
+    border-color: color-mix(in srgb, var(--glow) 60%, var(--border));
+    box-shadow:
+      inset 0 1px 0 var(--border-highlight),
+      0 0 0 3px var(--glow-faint);
+  }
+
+  &[data-invalid='true'] {
+    border-color: var(--danger-border);
+  }
+}
+
+@utility brand-button {
+  border: 0;
+  border-radius: 16px;
+  color: var(--on-fill);
+  background: linear-gradient(
+    135deg,
+    color-mix(in srgb, var(--fill-start) 84%, var(--base)),
+    color-mix(in srgb, var(--fill-end) 84%, var(--base))
+  );
+  box-shadow:
+    inset 0 1px 0 rgba(255, 255, 255, 0.16),
+    0 1px 2px rgba(0, 0, 0, 0.2),
+    0 8px 18px -12px var(--glow-soft);
+  transition:
+    transform 0.15s,
+    filter 0.15s,
+    box-shadow 0.15s;
+
+  &:hover {
+    transform: translateY(-1px);
+    filter: brightness(1.06);
+  }
+
+  &:active {
+    transform: scale(0.985);
+    filter: brightness(0.96);
+  }
+
+  &:focus-visible {
+    outline-color: var(--accent-text);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition: none;
+
+    &:hover,
+    &:active {
+      transform: none;
+    }
+  }
+}
