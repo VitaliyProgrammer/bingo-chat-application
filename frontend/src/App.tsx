@@ -1,7 +1,7 @@
 import { AppBackground } from './components/background/AppBackground';
-import { SignedInScreen } from './features/auth/SignedInScreen';
 import { useAuth } from './features/auth/useAuth';
 import { WelcomePage } from './features/auth/WelcomePage';
+import { AppShell } from './features/shell/AppShell';
 
 export function App() {
   const { state, logIn, register, startDemo, logOut } = useAuth();
@@ -17,7 +17,7 @@ export function App() {
       {state.status === 'guest' && (
         <WelcomePage onLogin={logIn} onRegister={register} onStartDemo={startDemo} />
       )}
-      {state.status === 'authenticated' && <SignedInScreen user={state.user} onLogOut={logOut} />}
+      {state.status === 'authenticated' && <AppShell user={state.user} onLogOut={logOut} />}
     </>
   );
 }
