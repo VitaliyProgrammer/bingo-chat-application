@@ -3,9 +3,10 @@ import { describe, expect, it } from 'vitest';
 import { App } from './App';
 
 describe('App', () => {
-  it('shows the product name as the main heading', () => {
+  it('opens on the welcome page', () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'BingoChat' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'З поверненням!' })).toBeInTheDocument();
+    expect(screen.getByRole('img', { name: 'BingoChat' })).toBeInTheDocument();
   });
 });

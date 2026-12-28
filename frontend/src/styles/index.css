@@ -2,7 +2,7 @@
 @import './fonts.css';
 @import './themes.css';
 @import './tokens.css';
-@import './glass.css';
+@import './surfaces.css';
 
 @layer base {
   html {
@@ -22,5 +22,14 @@
     font-size: 15px;
     line-height: 1.5;
     transition: background-color 0.6s;
+  }
+
+  button {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--glow);
+    outline-offset: 2px;
   }
 }

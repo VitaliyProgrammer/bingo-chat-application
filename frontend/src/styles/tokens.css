@@ -1,6 +1,12 @@
 :root {
   --glow-soft: color-mix(in srgb, #b18cff 34%, transparent);
   --glow-faint: color-mix(in srgb, #b18cff 18%, transparent);
+  --danger: #ff8a9a;
+  --danger-border: #ff7d8f;
+}
+
+[data-tone='light'] {
+  --danger: #c2263f;
 }
 
 @theme {
@@ -15,7 +21,12 @@
   --text-body: 15px;
   --text-status: 15.5px;
   --text-title: 17px;
+  --text-subtitle: 16px;
+  --text-lead: 16.5px;
   --text-heading: 22px;
+  --text-heading--line-height: 1.35;
+  --text-display: 26px;
+  --text-display--line-height: 1.2;
 
   --radius-window: 30px;
   --radius-dialog: 26px;
@@ -25,6 +36,10 @@
   --radius-button: 14px;
 
   --spacing-gutter: 22px;
+
+  --breakpoint-*: initial;
+  --breakpoint-phone: 32.5rem;
+  --breakpoint-desktop: 62.5rem;
 }
 
 @theme inline {
@@ -62,6 +77,9 @@
   --color-bubble-in: var(--bubble-in);
   --color-reaction-in: var(--reaction-in);
   --color-reaction-own: var(--reaction-own);
+
+  --color-danger: var(--danger);
+  --color-danger-border: var(--danger-border);
 
   --color-online: var(--online);
   --color-delivered: var(--delivered);
