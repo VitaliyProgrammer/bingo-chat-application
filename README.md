@@ -234,6 +234,7 @@ JPQL joins return correct rows against a real database.
 - [**Architecture**](docs/02-architecture.md) — authentication flows, message delivery pipeline, concurrency patterns, data model
 - [**Tech stack**](docs/03-tech-stack.md) — every technology used, and why
 - [**Production hardening**](docs/04-production-hardening.md) — six reliability fixes: fail-open rate limiting, upload validation, refresh tokens, and why each one was needed
+- [**Frontend design system**](docs/05-frontend-design-system.md) — the contract for the upcoming React client: 14 themes as CSS variables, tokens, components, sound and unread-badge rules
 
 ## 📐 Diagrams
 
