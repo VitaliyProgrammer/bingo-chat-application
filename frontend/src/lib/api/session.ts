@@ -1,4 +1,4 @@
-import { storage } from '../storage';
+import { storage, tabStorage } from '../storage';
 import { sendRequest } from './http';
 
 const REFRESH_TOKEN_KEY = 'bingo.refreshToken';
@@ -7,6 +7,8 @@ export interface SessionTokens {
   token: string;
   refreshToken: string;
 }
+
+export type SessionPersistence = 'device' | 'tab';
 
 type SessionEndedListener = () => void;
 
@@ -19,17 +21,31 @@ export function getAccessToken() {
 }
 
 export function getRefreshToken() {
-  return storage.read(REFRESH_TOKEN_KEY);
+  return tabStorage.read(REFRESH_TOKEN_KEY) ?? storage.read(REFRESH_TOKEN_KEY);
 }
 
-export function startSession(tokens: SessionTokens) {
+function currentPersistence(): SessionPersistence {
+  return tabStorage.read(REFRESH_TOKEN_KEY) ? 'tab' : 'device';
+}
+
+function storeFor(persistence: SessionPersistence) {
+  return persistence === 'tab' ? tabStorage : storage;
+}
+
+export function startSession(
+  tokens: SessionTokens,
+  persistence: SessionPersistence = currentPersistence(),
+) {
   accessToken = tokens.token;
-  storage.write(REFRESH_TOKEN_KEY, tokens.refreshToken);
+  if (persistence === 'device') {
+    tabStorage.remove(REFRESH_TOKEN_KEY);
+  }
+  storeFor(persistence).write(REFRESH_TOKEN_KEY, tokens.refreshToken);
 }
 
 export function clearSession() {
   accessToken = null;
-  storage.remove(REFRESH_TOKEN_KEY);
+  storeFor(currentPersistence()).remove(REFRESH_TOKEN_KEY);
 }
 
 export function onSessionEnded(listener: SessionEndedListener) {

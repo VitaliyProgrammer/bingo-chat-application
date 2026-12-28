@@ -1,26 +1,32 @@
-export const storage = {
-  read(key: string): string | null {
-    try {
-      return window.localStorage.getItem(key);
-    } catch {
-      return null;
-    }
-  },
+function createStorage(getStore: () => Storage) {
+  return {
+    read(key: string): string | null {
+      try {
+        return getStore().getItem(key);
+      } catch {
+        return null;
+      }
+    },
 
-  write(key: string, value: string): boolean {
-    try {
-      window.localStorage.setItem(key, value);
-      return true;
-    } catch {
-      return false;
-    }
-  },
+    write(key: string, value: string): boolean {
+      try {
+        getStore().setItem(key, value);
+        return true;
+      } catch {
+        return false;
+      }
+    },
 
-  remove(key: string): void {
-    try {
-      window.localStorage.removeItem(key);
-    } catch {
-      return;
-    }
-  },
-};
+    remove(key: string): void {
+      try {
+        getStore().removeItem(key);
+      } catch {
+        return;
+      }
+    },
+  };
+}
+
+export const storage = createStorage(() => window.localStorage);
+
+export const tabStorage = createStorage(() => window.sessionStorage);

@@ -46,3 +46,9 @@ export const registerSchema = z
   });
 
 export type RegisterValues = z.infer<typeof registerSchema>;
+
+export const demoSchema = z.object({
+  name: nameField("Ім'я не може бути порожнім!", "Ім'я має містити від 2 до 50 символів!"),
+});
+
+export type DemoValues = z.infer<typeof demoSchema>;

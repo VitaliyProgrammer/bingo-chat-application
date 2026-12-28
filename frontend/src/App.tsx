@@ -4,7 +4,7 @@ import { useAuth } from './features/auth/useAuth';
 import { WelcomePage } from './features/auth/WelcomePage';
 
 export function App() {
-  const { state, logIn, register, logOut } = useAuth();
+  const { state, logIn, register, startDemo, logOut } = useAuth();
 
   return (
     <>
@@ -14,7 +14,9 @@ export function App() {
           Перевіряємо сесію…
         </p>
       )}
-      {state.status === 'guest' && <WelcomePage onLogin={logIn} onRegister={register} />}
+      {state.status === 'guest' && (
+        <WelcomePage onLogin={logIn} onRegister={register} onStartDemo={startDemo} />
+      )}
       {state.status === 'authenticated' && <SignedInScreen user={state.user} onLogOut={logOut} />}
     </>
   );
