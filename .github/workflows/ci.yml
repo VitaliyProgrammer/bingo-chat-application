@@ -1,13 +1,15 @@
-name: CI
+name: Backend CI
 
 on:
   push:
-    branches: [ main, bingo-chat-application-branch ]
+    branches: [ main ]
+    paths-ignore: [ 'frontend/**', '.github/workflows/frontend.yml' ]
   pull_request:
-    branches: [ main, bingo-chat-application-branch ]
+    branches: [ main ]
+    paths-ignore: [ 'frontend/**', '.github/workflows/frontend.yml' ]
 
 jobs:
-  build:
+  backend:
     runs-on: ubuntu-latest
     timeout-minutes: 20
 
