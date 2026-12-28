@@ -132,10 +132,10 @@ Each role below is a Tailwind size: `text-caption`, `text-meta`, `text-small`,
 | Meta | 12.5px | Message time |
 | Small | 13–13.5px | Chat preview, reply quote |
 | Error | **14px**, weight 600 | "Email не може бути порожнім!" |
-| Label | 14.5px | Form labels, menu items, pinned message |
-| Body | 15px / 1.5 | Messages, inputs |
+| Label | 14.5px | Menu items, pinned message, feature cards |
+| Body | 15px / 1.5 | Messages, inputs, form labels |
 | Status | 15.5px | "онлайн" in the chat header, feature titles |
-| Subtitle | 16px | Text under the welcome title |
+| Subtitle | 16px | Text under the welcome title, Register / Login tabs |
 | Lead | 16.5px | Welcome page introduction |
 | Title | 17px Unbounded | Chat header |
 | Heading | 22px Unbounded | Empty state, dialog title, welcome tagline |

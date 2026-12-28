@@ -48,7 +48,7 @@ export function AuthTabs({ activeMode, onChange }: AuthTabsProps) {
             aria-selected={isActive}
             aria-controls={authPanelId(tab.mode)}
             tabIndex={isActive ? 0 : -1}
-            className="rounded-xl border-0 bg-transparent p-2.75 font-bold text-muted transition-[color,background-color] duration-300 hover:bg-glass-chip hover:text-ink focus-visible:outline-accent-text aria-selected:text-ink aria-selected:hover:bg-transparent motion-reduce:transition-none"
+            className="rounded-xl border-0 bg-transparent p-2.75 text-subtitle font-bold text-muted transition-[color,background-color] duration-300 hover:bg-glass-chip hover:text-ink focus-visible:outline-accent-text aria-selected:text-ink aria-selected:hover:bg-transparent motion-reduce:transition-none"
             onClick={() => {
               onChange(tab.mode);
             }}
