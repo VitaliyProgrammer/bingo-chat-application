@@ -45,6 +45,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final Duration DEMO_ACCOUNT_LIFETIME = Duration.ofHours(24);
     private static final String DEMO_HOST_EMAIL = "host@demo.bingochat";
+    private static final String DEMO_LAST_NAME = "Демо";
     private static final String DEMO_EMAIL_DOMAIN = "@demo.bingochat";
     private static final String DEMO_NICKNAME_PREFIX = "demo_";
     private static final String DEMO_NICKNAME_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
@@ -139,6 +140,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         User demoUser = new User();
 
         demoUser.setFirstName(request.name().trim());
+        demoUser.setLastName(DEMO_LAST_NAME);
         demoUser.setNickname(DEMO_NICKNAME_PREFIX + randomNicknameSuffix());
         demoUser.setEmail("demo-" + UUID.randomUUID() + DEMO_EMAIL_DOMAIN);
         demoUser.setPassword(passwordEncoder.encode(UUID.randomUUID().toString()));

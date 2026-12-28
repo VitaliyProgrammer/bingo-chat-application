@@ -205,6 +205,7 @@ class AuthenticationServiceImplTest {
         User demoUser = demoRoom.getParticipants().iterator().next();
         assertThat(response.token()).isEqualTo("jwt-token");
         assertThat(demoUser.getFirstName()).isEqualTo("Олена");
+        assertThat(demoUser.getLastName()).isEqualTo("Демо");
         assertThat(demoUser.getNickname()).startsWith("demo_").hasSize(13);
         assertThat(demoUser.getEmail()).endsWith("@demo.bingochat");
         assertThat(demoUser.getDemoExpiresAt())
