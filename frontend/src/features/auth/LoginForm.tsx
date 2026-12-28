@@ -1,30 +1,41 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { FormAlert } from '../../components/ui/FormAlert';
 import { PasswordField } from '../../components/ui/PasswordField';
 import { SubmitButton } from '../../components/ui/SubmitButton';
 import { TextField } from '../../components/ui/TextField';
+import { describeLoginError } from './authErrors';
 import { loginSchema, type LoginValues } from './authSchemas';
 
 interface LoginFormProps {
-  onSubmit: (values: LoginValues) => void;
+  onSubmit: (values: LoginValues) => Promise<void>;
 }
 
 export function LoginForm({ onSubmit }: LoginFormProps) {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm<LoginValues>({
     resolver: zodResolver(loginSchema),
     defaultValues: { email: '', password: '' },
   });
+
+  async function submit(values: LoginValues) {
+    try {
+      await onSubmit(values);
+    } catch (error) {
+      setError('root.server', { message: describeLoginError(error).message });
+    }
+  }
 
   return (
     <form
       noValidate
       aria-label="Вхід"
       className="grid gap-3.5"
-      onSubmit={(event) => void handleSubmit(onSubmit)(event)}
+      onSubmit={(event) => void handleSubmit(submit)(event)}
     >
       <TextField
         label="Email"
@@ -44,7 +55,8 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
         error={errors.password?.message}
         {...register('password')}
       />
-      <SubmitButton>Увійти</SubmitButton>
+      <FormAlert message={errors.root?.server?.message} />
+      <SubmitButton isPending={isSubmitting}>{isSubmitting ? 'Входимо…' : 'Увійти'}</SubmitButton>
     </form>
   );
 }

@@ -1,10 +1,10 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { ApiError } from '../../lib/api/ApiError';
 import { RegisterForm } from './RegisterForm';
 
-function renderRegisterForm() {
-  const onSubmit = vi.fn();
+function renderRegisterForm(onSubmit = vi.fn(() => Promise.resolve())) {
   const user = userEvent.setup();
   render(<RegisterForm onSubmit={onSubmit} />);
 
@@ -19,6 +19,15 @@ function renderRegisterForm() {
     repeatPasswordInput: screen.getByLabelText('Повторіть пароль'),
     submitButton: screen.getByRole('button', { name: 'Створити акаунт' }),
   };
+}
+
+async function fillValidForm(form: ReturnType<typeof renderRegisterForm>) {
+  await form.user.type(form.firstNameInput, 'Олена');
+  await form.user.type(form.lastNameInput, 'Коваль');
+  await form.user.type(form.nickNameInput, 'olena.k');
+  await form.user.type(form.emailInput, 'olena@example.com');
+  await form.user.type(form.passwordInput, 'Secret123');
+  await form.user.type(form.repeatPasswordInput, 'Secret123');
 }
 
 describe('RegisterForm', () => {
@@ -64,6 +73,19 @@ describe('RegisterForm', () => {
     expect(form.repeatPasswordInput).toHaveAccessibleDescription('Паролі не збігаються!');
   });
 
+  it('shows a taken email under the email field', async () => {
+    const rejectRegistration = vi.fn(() =>
+      Promise.reject(new ApiError(409, 'EMAIL_TAKEN', 'Email already exists!')),
+    );
+    const form = renderRegisterForm(rejectRegistration);
+
+    await fillValidForm(form);
+    await form.user.click(form.submitButton);
+
+    expect(form.emailInput).toHaveAccessibleDescription('Цей email вже зареєстровано!');
+    expect(form.emailInput).toHaveFocus();
+  });
+
   it('submits trimmed values that match the registration request', async () => {
     const form = renderRegisterForm();
 
@@ -75,16 +97,13 @@ describe('RegisterForm', () => {
     await form.user.type(form.repeatPasswordInput, 'Secret123');
     await form.user.click(form.submitButton);
 
-    expect(form.onSubmit).toHaveBeenCalledWith(
-      {
-        firstName: 'Олена',
-        lastName: 'Коваль',
-        nickName: 'olena.k',
-        email: 'olena@example.com',
-        password: 'Secret123',
-        repeatPassword: 'Secret123',
-      },
-      expect.anything(),
-    );
+    expect(form.onSubmit).toHaveBeenCalledWith({
+      firstName: 'Олена',
+      lastName: 'Коваль',
+      nickName: 'olena.k',
+      email: 'olena@example.com',
+      password: 'Secret123',
+      repeatPassword: 'Secret123',
+    });
   });
 });
