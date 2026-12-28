@@ -5,6 +5,7 @@ import java.util.Optional;
 import org.example.entity.Chat;
 import org.example.entity.type.ChatType;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
 import org.springframework.data.repository.query.Param;
 import org.springframework.stereotype.Repository;
@@ -40,4 +41,13 @@ public interface ChatRepository extends JpaRepository<Chat, Long> {
     boolean existsByOwnerIdAndChatType(Long ownerId, ChatType chatType);
 
     Optional<Chat> findByOwnerIdAndChatType(Long ownerId, ChatType chatType);
+
+    @Modifying
+    @Query(value = """
+            DELETE FROM chats
+            WHERE NOT EXISTS (
+                SELECT 1 FROM chat_participants participant WHERE participant.chat_id = chats.id
+            )
+            """, nativeQuery = true)
+    int deleteChatsWithoutParticipants();
 }

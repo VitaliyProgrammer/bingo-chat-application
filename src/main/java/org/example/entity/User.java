@@ -71,6 +71,9 @@ public class User {
     @Column(name = "last_in_online")
     private LocalDateTime lastInOnline;
 
+    @Column(name = "demo_expires_at")
+    private LocalDateTime demoExpiresAt;
+
     @Enumerated(EnumType.STRING)
     @JdbcTypeCode(SqlTypes.VARCHAR)
     @Column(name = "preferred_language", nullable = false)

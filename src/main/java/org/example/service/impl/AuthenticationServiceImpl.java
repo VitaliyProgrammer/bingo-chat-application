@@ -5,9 +5,12 @@ import java.security.MessageDigest;
 import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.Base64;
+import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.example.configuration.metrics.service.ApplicationMetricsService;
+import org.example.dto.request.DemoAccountRequestDto;
 import org.example.dto.request.RefreshTokenRequestDto;
 import org.example.dto.request.UserLoginRequestDto;
 import org.example.dto.request.UserRegistrationRequestDto;
@@ -40,6 +43,12 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     private static final Duration REFRESH_TOKEN_TTL = Duration.ofDays(7);
     private static final String REFRESH_TOKEN_PREFIX = "refresh:";
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
+    private static final Duration DEMO_ACCOUNT_LIFETIME = Duration.ofHours(24);
+    private static final String DEMO_HOST_EMAIL = "host@demo.bingochat";
+    private static final String DEMO_EMAIL_DOMAIN = "@demo.bingochat";
+    private static final String DEMO_NICKNAME_PREFIX = "demo_";
+    private static final String DEMO_NICKNAME_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
+    private static final int DEMO_NICKNAME_SUFFIX_LENGTH = 8;
 
     private final UserRepository userRepository;
 
@@ -75,9 +84,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
             throw RegistrationException.nicknameTaken();
         }
 
-        Role userRole = roleRepository.findByRoleName(RoleName.USER)
-                .orElseThrow(() -> new UserRoleNotFoundException(
-                        "The USER role not found!  "));
+        Role userRole = findUserRole();
 
         User user = userMapper.toEntity(request);
 
@@ -123,6 +130,27 @@ public class AuthenticationServiceImpl implements AuthenticationService {
                         "Invalid or expired refresh token!"));
 
         return issueTokens(user);
+    }
+
+    @Override
+    @Transactional
+    public UserLoginResponseDto startDemo(DemoAccountRequestDto request) {
+
+        User demoUser = new User();
+
+        demoUser.setFirstName(request.name().trim());
+        demoUser.setNickname(DEMO_NICKNAME_PREFIX + randomNicknameSuffix());
+        demoUser.setEmail("demo-" + UUID.randomUUID() + DEMO_EMAIL_DOMAIN);
+        demoUser.setPassword(passwordEncoder.encode(UUID.randomUUID().toString()));
+        demoUser.setDemoExpiresAt(LocalDateTime.now().plus(DEMO_ACCOUNT_LIFETIME));
+        demoUser.addRole(findUserRole());
+
+        User savedUser = userRepository.save(demoUser);
+
+        createSelfChat(savedUser);
+        joinDemoRoom(savedUser);
+
+        return issueTokens(savedUser);
     }
 
     @Override
@@ -177,6 +205,32 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         } catch (NoSuchAlgorithmException exception) {
             throw new IllegalStateException("SHA-256 not available", exception);
         }
+    }
+
+    private Role findUserRole() {
+
+        return roleRepository.findByRoleName(RoleName.USER)
+                .orElseThrow(() -> new UserRoleNotFoundException("The USER role not found!"));
+    }
+
+    private String randomNicknameSuffix() {
+
+        StringBuilder suffix = new StringBuilder(DEMO_NICKNAME_SUFFIX_LENGTH);
+
+        for (int position = 0; position < DEMO_NICKNAME_SUFFIX_LENGTH; position++) {
+            int index = SECURE_RANDOM.nextInt(DEMO_NICKNAME_ALPHABET.length());
+            suffix.append(DEMO_NICKNAME_ALPHABET.charAt(index));
+        }
+
+        return suffix.toString();
+    }
+
+    private void joinDemoRoom(User demoUser) {
+
+        userRepository.findByEmail(DEMO_HOST_EMAIL)
+                .flatMap(host -> chatRepository.findByOwnerIdAndChatType(
+                        host.getId(), ChatType.GROUP))
+                .ifPresent(demoRoom -> demoRoom.getParticipants().add(demoUser));
     }
 
     private void createSelfChat(User savedUser) {

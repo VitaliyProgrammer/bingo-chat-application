@@ -41,3 +41,5 @@ databaseChangeLog:
       file: db/changelog/changes/022-create-push-subscriptions-table.yaml
   - include:
       file: db/changelog/changes/023-add-user-preferred-language.yaml
+  - include:
+      file: db/changelog/changes/024-add-demo-accounts.yaml
