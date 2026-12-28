@@ -118,7 +118,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 
         Long userId = consumeRefreshToken(request.refreshToken());
 
-        User user = userRepository.findById(userId)
+        User user = userRepository.findWithRolesById(userId)
                 .orElseThrow(() -> new AuthenticationException(
                         "Invalid or expired refresh token!"));
 

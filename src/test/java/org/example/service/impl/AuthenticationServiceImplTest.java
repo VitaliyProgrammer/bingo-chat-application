@@ -130,7 +130,7 @@ class AuthenticationServiceImplTest {
     void refresh_validToken_rotatesItAndReturnsNewPair() {
 
         when(redisService.getValue(anyString())).thenReturn("5");
-        when(userRepository.findById(5L)).thenReturn(Optional.of(user));
+        when(userRepository.findWithRolesById(5L)).thenReturn(Optional.of(user));
         when(jwtUtil.generateToken(eq("user@example.com"), any())).thenReturn("new-jwt-token");
 
         UserLoginResponseDto response = authenticationService.refresh(
@@ -152,14 +152,14 @@ class AuthenticationServiceImplTest {
                 new RefreshTokenRequestDto("stolen-or-expired-token")))
                 .isInstanceOf(AuthenticationException.class);
 
-        verify(userRepository, never()).findById(any());
+        verify(userRepository, never()).findWithRolesById(any());
     }
 
     @Test
     void refresh_userNoLongerExists_throwsAuthenticationException() {
 
         when(redisService.getValue(anyString())).thenReturn("999");
-        when(userRepository.findById(999L)).thenReturn(Optional.empty());
+        when(userRepository.findWithRolesById(999L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> authenticationService.refresh(
                 new RefreshTokenRequestDto("token-for-deleted-user")))
