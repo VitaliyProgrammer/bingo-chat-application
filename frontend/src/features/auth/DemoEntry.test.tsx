@@ -29,9 +29,9 @@ describe('DemoEntry', () => {
   it('starts the demo with the trimmed name', async () => {
     const { user, onStart, nameInput } = renderDemoEntry();
 
-    await user.type(nameInput, '  Андрій  {Enter}');
+    await user.type(nameInput, '  Віталій  {Enter}');
 
-    expect(onStart).toHaveBeenCalledWith('Андрій');
+    expect(onStart).toHaveBeenCalledWith('Віталій');
   });
 
   it('explains how to open a second participant', () => {
@@ -48,7 +48,7 @@ describe('DemoEntry', () => {
     );
     const { user, nameInput } = renderDemoEntry(tooManyAttempts);
 
-    await user.type(nameInput, 'Андрій{Enter}');
+    await user.type(nameInput, 'Віталій{Enter}');
 
     expect(await screen.findByRole('alert')).toHaveTextContent(
       'Забагато спроб. Спробуйте за хвилину.',
