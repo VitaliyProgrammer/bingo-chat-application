@@ -36,12 +36,12 @@ class DemoAccountIT extends AbstractIntegrationTest {
 
     @Test
     void startDemo_newVisitor_joinsTheSharedDemoRoom() {
-        authenticationService.startDemo(new DemoAccountRequestDto("Андрій"));
+        authenticationService.startDemo(new DemoAccountRequestDto("Віталій"));
 
         boolean visitorInRoom = transactionTemplate.execute(status -> demoRoom()
                 .getParticipants()
                 .stream()
-                .anyMatch(participant -> "Андрій".equals(participant.getFirstName())));
+                .anyMatch(participant -> "Віталій".equals(participant.getFirstName())));
 
         assertThat(visitorInRoom).isTrue();
     }
