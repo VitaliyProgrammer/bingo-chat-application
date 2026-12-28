@@ -32,6 +32,7 @@ public class ReminderScheduler {
     private final OutBoxEventRepository outBoxEventRepository;
 
     private final ObjectMapper objectMapper;
+
     private final SimpMessagingTemplate messagingTemplate;
 
     private final SchedulerLockManager schedulerLockManager;
