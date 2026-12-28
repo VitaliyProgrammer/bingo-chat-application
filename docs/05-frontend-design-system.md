@@ -41,7 +41,19 @@ utilities point at those variables:
 ```
 
 `text-ink` is the same class in all 14 themes. Switching a theme changes one
-attribute, `data-theme` on `<body>`, and the browser recalculates every colour.
+attribute, `data-theme` on `<html>`, and the browser recalculates every colour.
+The attribute lives on `<html>` rather than `<body>` so a small script in
+`<head>` can apply the saved theme before the first paint.
+
+`inline` matters: without it Tailwind would bake the first theme's value into
+the class. With it the class keeps pointing at the variable.
+
+The default Tailwind palette is switched off (`--color-*: initial`), so a
+stray `bg-red-500` does not compile: every colour in the app comes from a
+theme token.
+
+Code: `frontend/src/styles/themes.css` (values) and
+`frontend/src/styles/tokens.css` (Tailwind mapping).
 `data-tone="dark" | "light"` is set alongside it for the few rules that differ
 by brightness (blend modes, stars, error colour).
 
@@ -101,6 +113,11 @@ The chosen theme is stored in `localStorage` under `bingo.theme`.
 
 ## 5. Typography
 
+Each role below is a Tailwind size: `text-caption`, `text-meta`, `text-small`,
+`text-error`, `text-label`, `text-body`, `text-status`, `text-title`,
+`text-heading`. Fonts are `font-sans` (Onest) and `font-display`
+(Unbounded).
+
 | Family | Use |
 |---|---|
 | **Onest** (variable, self-hosted) | All interface text |
@@ -133,7 +150,11 @@ the first thing the eye reads, the red text and red border explain the problem.
 | Icon buttons | 14px |
 | Pills, badges, send button | fully round |
 
-Page gutter: **22px** on every side and between windows.
+Radii are Tailwind classes: `rounded-window`, `rounded-dialog`,
+`rounded-popover`, `rounded-bubble`, `rounded-card`, `rounded-button`.
+
+Page gutter: **22px** on every side and between windows (`p-gutter`,
+`gap-gutter`).
 
 | Motion | Timing |
 |---|---|
