@@ -1,4 +1,4 @@
-package org.example.configuration.metrics.confiuration;
+package org.example.configuration.metrics.configuration;
 
 import io.micrometer.core.instrument.Counter;
 import io.micrometer.core.instrument.MeterRegistry;
