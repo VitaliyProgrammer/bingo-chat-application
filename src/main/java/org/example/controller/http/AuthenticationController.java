@@ -4,6 +4,7 @@ import io.swagger.v3.oas.annotations.Operation;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
+import org.example.dto.request.DemoAccountRequestDto;
 import org.example.dto.request.RefreshTokenRequestDto;
 import org.example.dto.request.UserLoginRequestDto;
 import org.example.dto.request.UserRegistrationRequestDto;
@@ -54,6 +55,17 @@ public class AuthenticationController {
             @RequestBody @Valid RefreshTokenRequestDto request) {
 
         return authenticationService.refresh(request);
+    }
+
+    @PostMapping("/demo")
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Start a demo session",
+            description = "Creates a temporary account with the given name, adds it to the "
+                    + "shared demo room and signs it in. The account is deleted after 24 hours.")
+    public UserLoginResponseDto startDemo(
+            @RequestBody @Valid DemoAccountRequestDto request) {
+
+        return authenticationService.startDemo(request);
     }
 
     @PostMapping("/logout")

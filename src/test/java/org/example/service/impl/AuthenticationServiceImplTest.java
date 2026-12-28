@@ -11,15 +11,19 @@ import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
 import java.time.Duration;
+import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.Set;
 import org.example.configuration.metrics.service.ApplicationMetricsService;
+import org.example.dto.request.DemoAccountRequestDto;
 import org.example.dto.request.RefreshTokenRequestDto;
 import org.example.dto.request.UserLoginRequestDto;
 import org.example.dto.response.UserLoginResponseDto;
+import org.example.entity.Chat;
 import org.example.entity.Role;
 import org.example.entity.User;
 import org.example.entity.role.RoleName;
+import org.example.entity.type.ChatType;
 import org.example.exception.AuthenticationException;
 import org.example.mapper.UserMapper;
 import org.example.repository.ChatRepository;
@@ -172,5 +176,39 @@ class AuthenticationServiceImplTest {
         authenticationService.logout(new RefreshTokenRequestDto("some-refresh-token"));
 
         verify(redisService, times(1)).delete(anyString());
+    }
+
+    @Test
+    void startDemo_validName_createsExpiringAccountInsideTheDemoRoom() {
+
+        Role userRole = new Role();
+        userRole.setRoleName(RoleName.USER);
+        User host = new User();
+        host.setId(1L);
+        Chat demoRoom = new Chat();
+
+        when(roleRepository.findByRoleName(RoleName.USER)).thenReturn(Optional.of(userRole));
+        when(passwordEncoder.encode(anyString())).thenReturn("hashed-random-password");
+        when(userRepository.save(any(User.class))).thenAnswer(invocation -> {
+            User saved = invocation.getArgument(0);
+            saved.setId(42L);
+            return saved;
+        });
+        when(userRepository.findByEmail("host@demo.bingochat")).thenReturn(Optional.of(host));
+        when(chatRepository.findByOwnerIdAndChatType(1L, ChatType.GROUP))
+                .thenReturn(Optional.of(demoRoom));
+        when(jwtUtil.generateToken(anyString(), any())).thenReturn("jwt-token");
+
+        UserLoginResponseDto response = authenticationService.startDemo(
+                new DemoAccountRequestDto("  Олена  "));
+
+        User demoUser = demoRoom.getParticipants().iterator().next();
+        assertThat(response.token()).isEqualTo("jwt-token");
+        assertThat(demoUser.getFirstName()).isEqualTo("Олена");
+        assertThat(demoUser.getLastName()).isEqualTo("Демо");
+        assertThat(demoUser.getNickname()).startsWith("demo_").hasSize(13);
+        assertThat(demoUser.getEmail()).endsWith("@demo.bingochat");
+        assertThat(demoUser.getDemoExpiresAt())
+                .isBetween(LocalDateTime.now().plusHours(23), LocalDateTime.now().plusHours(25));
     }
 }

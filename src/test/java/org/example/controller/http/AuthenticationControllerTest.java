@@ -77,6 +77,27 @@ class AuthenticationControllerTest {
     }
 
     @Test
+    void startDemo_validName_returnsCreatedWithTokens() throws Exception {
+        when(authenticationService.startDemo(any()))
+                .thenReturn(new UserLoginResponseDto("jwt-token", "refresh-token"));
+
+        mockMvc.perform(post("/auth/demo")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\": \"Олена\"}"))
+                .andExpect(status().isCreated())
+                .andExpect(jsonPath("$.token").value("jwt-token"));
+    }
+
+    @Test
+    void startDemo_blankName_isRejectedByBeanValidation() throws Exception {
+        mockMvc.perform(post("/auth/demo")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"name\": \"  \"}"))
+                .andExpect(status().isBadRequest())
+                .andExpect(jsonPath("$.code").value("VALIDATION_ERROR"));
+    }
+
+    @Test
     void registration_emailWithLeadingWhitespace_isRejectedByBeanValidation() throws Exception {
         mockMvc.perform(post("/auth/registration")
                         .contentType(MediaType.APPLICATION_JSON)
