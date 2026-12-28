@@ -5,7 +5,7 @@ import { WelcomePage } from './WelcomePage';
 
 function renderWelcomePage() {
   const user = userEvent.setup();
-  render(<WelcomePage onLogin={() => undefined} onRegister={() => undefined} />);
+  render(<WelcomePage onLogin={() => Promise.resolve()} onRegister={() => Promise.resolve()} />);
 
   return {
     user,

@@ -15,4 +15,12 @@ export const storage = {
       return false;
     }
   },
+
+  remove(key: string): void {
+    try {
+      window.localStorage.removeItem(key);
+    } catch {
+      return;
+    }
+  },
 };

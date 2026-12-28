@@ -216,6 +216,20 @@ Once it's up:
 docker-compose down   # stop everything
 ```
 
+### Frontend (React)
+
+With the backend running, start the web client in another terminal (Node.js 22.12+):
+
+```bash
+cd frontend
+npm ci
+npm run dev
+```
+
+Open `http://localhost:5180`. The dev server forwards `/api/*` and `/ws` to the backend on
+port 8080, so the browser talks to a single origin and no CORS setup is needed. The port is fixed
+(`strictPort`): if 5180 is busy, Vite stops with an error instead of silently moving to another one.
+
 ## 🧪 Testing
 
 ```bash
