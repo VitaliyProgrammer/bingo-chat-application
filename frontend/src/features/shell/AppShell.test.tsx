@@ -1,6 +1,6 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { describe, expect, it, vi } from 'vitest';
+import { afterEach, describe, expect, it, vi } from 'vitest';
 import type { CurrentUser } from '../auth/authApi';
 import { AppShell } from './AppShell';
 
@@ -81,5 +81,61 @@ describe('AppShell', () => {
     await user.click(screen.getByRole('button', { name: 'Вийти' }));
 
     expect(onLogOut).toHaveBeenCalledOnce();
+  });
+});
+
+describe('chat list width', () => {
+  function renderWithBodyWidth(bodyWidth: number) {
+    vi.spyOn(HTMLElement.prototype, 'getBoundingClientRect').mockReturnValue(
+      DOMRect.fromRect({ width: bodyWidth }),
+    );
+    const user = userEvent.setup();
+    render(<AppShell user={VITALIY} onLogOut={() => Promise.resolve()} />);
+
+    return { user, resizer: screen.getByRole('separator', { name: 'Ширина списку чатів' }) };
+  }
+
+  afterEach(() => {
+    vi.restoreAllMocks();
+    window.localStorage.clear();
+  });
+
+  it('widens with the arrow keys and remembers the width', async () => {
+    const { user, resizer } = renderWithBodyWidth(1400);
+
+    resizer.focus();
+    await user.keyboard('{ArrowRight}');
+
+    expect(resizer).toHaveAttribute('aria-valuenow', '368');
+    expect(window.localStorage.getItem('bingo.panes')).toBe('{"list":368}');
+  });
+
+  it('never gets narrower than the minimum', async () => {
+    const { user, resizer } = renderWithBodyWidth(1400);
+
+    resizer.focus();
+    await user.keyboard('{ArrowLeft>8/}');
+
+    expect(resizer).toHaveAttribute('aria-valuenow', '260');
+  });
+
+  it('leaves enough room for the chat on a narrow window', async () => {
+    const { user, resizer } = renderWithBodyWidth(720);
+
+    resizer.focus();
+    await user.keyboard('{ArrowRight}');
+
+    expect(resizer).toHaveAttribute('aria-valuenow', '300');
+  });
+
+  it('returns to the default width on double click', async () => {
+    window.localStorage.setItem('bingo.panes', '{"list":420}');
+    const { user, resizer } = renderWithBodyWidth(1400);
+
+    expect(resizer).toHaveAttribute('aria-valuenow', '420');
+
+    await user.dblClick(resizer);
+
+    expect(resizer).toHaveAttribute('aria-valuenow', '352');
   });
 });

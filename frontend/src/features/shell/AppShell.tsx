@@ -1,9 +1,12 @@
 import './AppShell.css';
+import { useRef } from 'react';
 import type { CurrentUser } from '../auth/authApi';
 import { AppMenu } from './AppMenu';
 import { ChatListPane } from './ChatListPane';
 import { EmptyChatState } from './EmptyChatState';
+import { PaneResizer } from './PaneResizer';
 import { useAppMenu } from './useAppMenu';
+import { LIST_WIDTH, useListWidth } from './useListWidth';
 
 interface AppShellProps {
   user: CurrentUser;
@@ -12,10 +15,12 @@ interface AppShellProps {
 
 export function AppShell({ user, onLogOut }: AppShellProps) {
   const menu = useAppMenu();
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const listWidth = useListWidth(bodyRef);
 
   return (
     <div className="app-window">
-      <div className="app-body">
+      <div ref={bodyRef} className="app-body" style={listWidth.style}>
         <AppMenu
           isOpen={menu.isOpen}
           user={user}
@@ -27,6 +32,16 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
           isMenuOpen={menu.isOpen}
           menuToggleRef={menu.toggleRef}
           onOpenMenu={menu.open}
+        />
+        <PaneResizer
+          label="Ширина списку чатів"
+          min={LIST_WIDTH.min}
+          max={LIST_WIDTH.max}
+          value={listWidth.width}
+          getStartWidth={listWidth.currentWidth}
+          onResize={listWidth.resize}
+          onResizeEnd={listWidth.commit}
+          onReset={listWidth.reset}
         />
         <main className="app-main">
           <EmptyChatState />

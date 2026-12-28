@@ -25,10 +25,18 @@
 }
 
 .app-body {
+  --list-width: 352px;
+
   position: relative;
   display: grid;
-  grid-template-columns: var(--list-width, 352px) minmax(0, 1fr);
+  grid-template-columns: var(--list-width) minmax(0, 1fr);
   height: 100%;
+}
+
+.app-window:has(.pane-resizer[data-dragging='true']),
+.app-window:has(.pane-resizer[data-dragging='true']) * {
+  cursor: col-resize;
+  user-select: none;
 }
 
 .chat-list-pane {
@@ -44,6 +52,44 @@
   flex-direction: column;
   min-height: 0;
   overflow: hidden;
+}
+
+.pane-resizer {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  left: calc(var(--list-width) - 5px);
+  z-index: 6;
+  width: 10px;
+  outline: none;
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.pane-resizer::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 1px;
+  width: 8px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--glass-active);
+  opacity: 0;
+  transform: translateY(-50%);
+  transition: opacity 0.15s;
+}
+
+.pane-resizer:hover::after,
+.pane-resizer[data-dragging='true']::after {
+  opacity: 1;
+}
+
+.pane-resizer:focus-visible::after {
+  border-color: var(--glow);
+  opacity: 1;
+  box-shadow: 0 0 0 3px var(--glow-faint);
 }
 
 .app-menu {
@@ -198,7 +244,7 @@
 
 @media (max-width: 1280px) {
   .app-body {
-    grid-template-columns: var(--list-width, 330px) minmax(0, 1fr);
+    --list-width: 330px;
   }
 }
 
@@ -215,6 +261,10 @@
   .chat-list-pane {
     border-right: 0;
     border-bottom: 1px solid var(--divider);
+  }
+
+  .pane-resizer {
+    display: none;
   }
 
   .app-main {
