@@ -55,7 +55,7 @@ export function WelcomeHero() {
           alt="BingoChat"
           width={964}
           height={240}
-          className="-mt-8.5 h-auto w-[min(520px,92%)]"
+          className="relative -mt-8.5 h-auto w-[min(520px,92%)]"
         />
       </div>
       <p className="mt-1.5 mb-0 max-w-[26ch] font-display text-heading font-semibold">
