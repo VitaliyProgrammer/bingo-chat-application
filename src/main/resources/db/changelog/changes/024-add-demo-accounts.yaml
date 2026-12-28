@@ -1,0 +1,55 @@
+databaseChangeLog:
+  - changeSet:
+      id: add-user-demo-expiry
+      author: vitaliy
+      changes:
+
+        - addColumn:
+            tableName: users
+            columns:
+              - column:
+                  name: demo_expires_at
+                  type: DATETIME
+
+        - createIndex:
+            tableName: users
+            indexName: idx_users_demo_expires_at
+            columns:
+              - column:
+                  name: demo_expires_at
+
+  - changeSet:
+      id: create-demo-room
+      author: vitaliy
+      changes:
+
+        - sql:
+            sql: >
+              INSERT INTO users (email, nickname, password, first_name, last_name,
+                                 account_creation_date, preferred_language)
+              VALUES ('host@demo.bingochat', 'bingo_goose', '!demo-host-has-no-password',
+                      'Гусак', 'Бінго', NOW(), 'UK')
+
+        - sql:
+            sql: >
+              INSERT INTO users_roles (user_id, role_id)
+              SELECT host.id, role.id
+              FROM users host
+              JOIN roles role ON role.role_name = 'USER'
+              WHERE host.email = 'host@demo.bingochat'
+
+        - sql:
+            sql: >
+              INSERT INTO chats (chat_type, created_at, last_activity_time,
+                                 last_message_sequence, owner_id, name, is_private)
+              SELECT 'GROUP', NOW(), NOW(), 0, host.id, 'Демо-кімната', FALSE
+              FROM users host
+              WHERE host.email = 'host@demo.bingochat'
+
+        - sql:
+            sql: >
+              INSERT INTO chat_participants (chat_id, user_id)
+              SELECT room.id, host.id
+              FROM chats room
+              JOIN users host ON host.id = room.owner_id
+              WHERE host.email = 'host@demo.bingochat' AND room.chat_type = 'GROUP'

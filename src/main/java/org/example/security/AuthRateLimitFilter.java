@@ -7,6 +7,7 @@ import jakarta.servlet.http.HttpServletResponse;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.time.Duration;
+import java.util.Map;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.configuration.metrics.service.ApplicationMetricsService;
@@ -25,14 +26,10 @@ import org.springframework.web.filter.OncePerRequestFilter;
 @RequiredArgsConstructor
 public class AuthRateLimitFilter extends OncePerRequestFilter {
 
-    private static final String LOGIN_PATH = "/auth/authentication";
-    private static final String REGISTRATION_PATH = "/auth/registration";
-
-    private static final int LOGIN_LIMIT = 5;
-    private static final Duration LOGIN_WINDOW = Duration.ofSeconds(60);
-
-    private static final int REGISTRATION_LIMIT = 3;
-    private static final Duration REGISTRATION_WINDOW = Duration.ofMinutes(10);
+    private static final Map<String, RateLimitPolicy> POLICIES_BY_PATH = Map.of(
+            "/auth/authentication", new RateLimitPolicy(5, Duration.ofSeconds(60)),
+            "/auth/registration", new RateLimitPolicy(3, Duration.ofMinutes(10)),
+            "/auth/demo", new RateLimitPolicy(5, Duration.ofMinutes(10)));
 
     private final RedisService redisService;
 
@@ -47,8 +44,7 @@ public class AuthRateLimitFilter extends OncePerRequestFilter {
             return true;
         }
 
-        String path = request.getRequestURI();
-        return !LOGIN_PATH.equals(path) && !REGISTRATION_PATH.equals(path);
+        return !POLICIES_BY_PATH.containsKey(request.getRequestURI());
     }
 
     @Override
@@ -61,12 +57,11 @@ public class AuthRateLimitFilter extends OncePerRequestFilter {
         String path = request.getRequestURI();
         String ip = request.getRemoteAddr();
 
-        int limit = LOGIN_PATH.equals(path) ? LOGIN_LIMIT : REGISTRATION_LIMIT;
-        Duration window = LOGIN_PATH.equals(path) ? LOGIN_WINDOW : REGISTRATION_WINDOW;
+        RateLimitPolicy policy = POLICIES_BY_PATH.get(path);
 
         String key = "ratelimit:auth:" + path + ":" + ip;
 
-        if (!isAllowedFailOpen(key, limit, window, path)) {
+        if (!isAllowedFailOpen(key, policy.limit(), policy.window(), path)) {
 
             securityAuditService.rateLimitExceeded(ip, path);
             metricsService.incrementRateLimitExceeded(path);
@@ -95,5 +90,8 @@ public class AuthRateLimitFilter extends OncePerRequestFilter {
         response.setContentType(MediaType.APPLICATION_JSON_VALUE);
         response.setCharacterEncoding(StandardCharsets.UTF_8.name());
         response.getWriter().write("{\"error\": \"Too many requests, try again later\"}");
+    }
+
+    private record RateLimitPolicy(int limit, Duration window) {
     }
 }

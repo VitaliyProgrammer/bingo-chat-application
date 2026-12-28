@@ -1,5 +1,6 @@
 package org.example.service;
 
+import org.example.dto.request.DemoAccountRequestDto;
 import org.example.dto.request.RefreshTokenRequestDto;
 import org.example.dto.request.UserLoginRequestDto;
 import org.example.dto.request.UserRegistrationRequestDto;
@@ -14,4 +15,6 @@ public interface AuthenticationService {
     UserLoginResponseDto refresh(RefreshTokenRequestDto request);
 
     void logout(RefreshTokenRequestDto request);
+
+    UserLoginResponseDto startDemo(DemoAccountRequestDto request);
 }
