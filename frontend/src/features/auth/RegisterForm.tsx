@@ -1,12 +1,14 @@
 import { zodResolver } from '@hookform/resolvers/zod';
 import { useForm } from 'react-hook-form';
+import { FormAlert } from '../../components/ui/FormAlert';
 import { PasswordField } from '../../components/ui/PasswordField';
 import { SubmitButton } from '../../components/ui/SubmitButton';
 import { TextField } from '../../components/ui/TextField';
+import { describeRegisterError } from './authErrors';
 import { registerSchema, type RegisterValues } from './authSchemas';
 
 interface RegisterFormProps {
-  onSubmit: (values: RegisterValues) => void;
+  onSubmit: (values: RegisterValues) => Promise<void>;
 }
 
 const EMPTY_VALUES: RegisterValues = {
@@ -22,18 +24,32 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
   const {
     register,
     handleSubmit,
-    formState: { errors },
+    setError,
+    formState: { errors, isSubmitting },
   } = useForm<RegisterValues>({
     resolver: zodResolver(registerSchema),
     defaultValues: EMPTY_VALUES,
   });
+
+  async function submit(values: RegisterValues) {
+    try {
+      await onSubmit(values);
+    } catch (error) {
+      const problem = describeRegisterError(error);
+      if (problem.field) {
+        setError(problem.field, { message: problem.message }, { shouldFocus: true });
+      } else {
+        setError('root.server', { message: problem.message });
+      }
+    }
+  }
 
   return (
     <form
       noValidate
       aria-label="Реєстрація"
       className="grid gap-3.5"
-      onSubmit={(event) => void handleSubmit(onSubmit)(event)}
+      onSubmit={(event) => void handleSubmit(submit)(event)}
     >
       <div className="grid gap-3 phone:grid-cols-2">
         <TextField
@@ -93,7 +109,10 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
           {...register('repeatPassword')}
         />
       </div>
-      <SubmitButton>Створити акаунт</SubmitButton>
+      <FormAlert message={errors.root?.server?.message} />
+      <SubmitButton isPending={isSubmitting}>
+        {isSubmitting ? 'Створюємо акаунт…' : 'Створити акаунт'}
+      </SubmitButton>
     </form>
   );
 }

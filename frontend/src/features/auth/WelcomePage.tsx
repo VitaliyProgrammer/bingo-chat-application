@@ -18,8 +18,8 @@ const HEADINGS: Record<AuthMode, { title: string; subtitle: string }> = {
 };
 
 interface WelcomePageProps {
-  onLogin: (values: LoginValues) => void;
-  onRegister: (values: RegisterValues) => void;
+  onLogin: (values: LoginValues) => Promise<void>;
+  onRegister: (values: RegisterValues) => Promise<void>;
 }
 
 export function WelcomePage({ onLogin, onRegister }: WelcomePageProps) {

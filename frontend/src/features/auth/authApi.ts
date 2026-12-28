@@ -1,0 +1,48 @@
+import { apiRequest } from '../../lib/api/apiClient';
+import { sendRequest } from '../../lib/api/http';
+import {
+  clearSession,
+  getRefreshToken,
+  startSession,
+  type SessionTokens,
+} from '../../lib/api/session';
+import type { LoginValues, RegisterValues } from './authSchemas';
+
+export interface CurrentUser {
+  id: number;
+  firstName: string;
+  lastName: string | null;
+  nickName: string;
+  email: string;
+  avatarUrl: string | null;
+}
+
+export async function logIn(values: LoginValues) {
+  const tokens = await sendRequest<SessionTokens>('/auth/authentication', {
+    method: 'POST',
+    body: values,
+  });
+  startSession(tokens);
+}
+
+export async function registerAndLogIn(values: RegisterValues) {
+  await sendRequest('/auth/registration', { method: 'POST', body: values });
+  await logIn({ email: values.email, password: values.password });
+}
+
+export async function logOut() {
+  const refreshToken = getRefreshToken();
+  clearSession();
+  if (!refreshToken) {
+    return;
+  }
+  try {
+    await sendRequest('/auth/logout', { method: 'POST', body: { refreshToken } });
+  } catch {
+    return;
+  }
+}
+
+export function fetchCurrentUser() {
+  return apiRequest<CurrentUser>('/users/me');
+}
