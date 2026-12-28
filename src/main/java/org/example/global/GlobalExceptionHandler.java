@@ -92,8 +92,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
     public ResponseEntity<ErrorResponseBody> handleRegistrationException(
             RegistrationException exception) {
 
-        return buildResponse(exception.getMessage(), "REGISTRATION_FAILED",
-                HttpStatus.BAD_REQUEST);
+        return buildResponse(exception.getMessage(), exception.getCode(),
+                HttpStatus.CONFLICT);
     }
 
     @ExceptionHandler(AuthenticationException.class)

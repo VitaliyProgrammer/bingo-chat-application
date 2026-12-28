@@ -51,17 +51,29 @@ class AuthenticationControllerTest {
     }
 
     @Test
-    void registration_duplicateEmail_returnsBadRequestWithRegistrationFailedCode()
-            throws Exception {
+    void registration_duplicateEmail_returnsConflictWithEmailTakenCode() throws Exception {
         when(authenticationService.registration(any()))
-                .thenThrow(new RegistrationException("Email already exists!"));
+                .thenThrow(RegistrationException.emailTaken());
 
         mockMvc.perform(post("/auth/registration")
                         .contentType(MediaType.APPLICATION_JSON)
                         .content(registrationJson("user@example.com", "password123",
                                 "password123")))
-                .andExpect(status().isBadRequest())
-                .andExpect(jsonPath("$.code").value("REGISTRATION_FAILED"));
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("EMAIL_TAKEN"));
+    }
+
+    @Test
+    void registration_duplicateNickname_returnsConflictWithNicknameTakenCode() throws Exception {
+        when(authenticationService.registration(any()))
+                .thenThrow(RegistrationException.nicknameTaken());
+
+        mockMvc.perform(post("/auth/registration")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content(registrationJson("user@example.com", "password123",
+                                "password123")))
+                .andExpect(status().isConflict())
+                .andExpect(jsonPath("$.code").value("NICKNAME_TAKEN"));
     }
 
     @Test

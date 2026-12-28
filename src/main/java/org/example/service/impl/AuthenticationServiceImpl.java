@@ -68,11 +68,11 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         String nickname = request.nickName().trim();
 
         if (userRepository.existsByEmail(email)) {
-            throw new RegistrationException("Email already exists!");
+            throw RegistrationException.emailTaken();
         }
 
         if (userRepository.existsByNickname(nickname)) {
-            throw new RegistrationException("Nickname already exists!");
+            throw RegistrationException.nicknameTaken();
         }
 
         Role userRole = roleRepository.findByRoleName(RoleName.USER)
