@@ -4,6 +4,41 @@
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <title>BingoChat</title>
+    <script>
+      {
+        const THEME_TONES = {
+          aurora: 'dark',
+          miami: 'dark',
+          tokyo: 'dark',
+          ruby: 'dark',
+          pearl: 'light',
+          retro: 'dark',
+          aloha: 'dark',
+          desert: 'dark',
+          rain: 'dark',
+          golden: 'dark',
+          'l-cloud': 'light',
+          'l-porcelain': 'light',
+          'd-graphite': 'dark',
+          'd-oled': 'dark',
+        };
+
+        const readSavedThemeId = () => {
+          try {
+            return localStorage.getItem('bingo.theme');
+          } catch {
+            return null;
+          }
+        };
+
+        const savedThemeId = readSavedThemeId();
+
+        if (savedThemeId && Object.hasOwn(THEME_TONES, savedThemeId)) {
+          document.documentElement.dataset.theme = savedThemeId;
+          document.documentElement.dataset.tone = THEME_TONES[savedThemeId];
+        }
+      }
+    </script>
   </head>
   <body>
     <div id="root"></div>
