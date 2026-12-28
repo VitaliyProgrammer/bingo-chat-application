@@ -14,8 +14,8 @@ export function TextField({ label, error, leading, trailing, id, ...inputProps }
   const hasError = Boolean(error);
 
   return (
-    <div className="grid content-start gap-1.5">
-      <label htmlFor={inputId} className="text-label font-semibold text-muted">
+    <div className="grid min-w-0 grid-cols-[minmax(0,1fr)] content-start gap-1.5">
+      <label htmlFor={inputId} className="text-body font-semibold text-muted">
         {label}
       </label>
       <div className="field-surface" data-invalid={hasError}>
@@ -24,7 +24,7 @@ export function TextField({ label, error, leading, trailing, id, ...inputProps }
           id={inputId}
           aria-invalid={hasError}
           aria-describedby={hasError ? errorId : undefined}
-          className="min-w-0 flex-1 border-0 bg-transparent py-3 text-body outline-none placeholder:text-faint"
+          className="w-full min-w-0 flex-1 border-0 bg-transparent py-3 text-body outline-none placeholder:text-faint"
           {...inputProps}
         />
         {trailing}

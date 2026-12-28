@@ -37,6 +37,17 @@
 
   --spacing-gutter: 22px;
 
+  --ease-smooth: cubic-bezier(0.25, 0.8, 0.25, 1);
+
+  --animate-fade-rise: fade-rise 0.34s var(--ease-smooth);
+
+  @keyframes fade-rise {
+    from {
+      opacity: 0;
+      transform: translateY(3px);
+    }
+  }
+
   --breakpoint-*: initial;
   --breakpoint-phone: 32.5rem;
   --breakpoint-desktop: 62.5rem;
