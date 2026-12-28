@@ -25,6 +25,10 @@ export function describeRegisterError(error: unknown): ServerProblem<'email' | '
   return describeCommonError(error);
 }
 
+export function describeDemoError(error: unknown): ServerProblem<never> {
+  return describeCommonError(error);
+}
+
 function describeCommonError(error: unknown): ServerProblem<never> {
   if (!(error instanceof ApiError)) {
     return { message: UNREACHABLE_MESSAGE };

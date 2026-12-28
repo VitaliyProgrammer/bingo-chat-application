@@ -22,7 +22,15 @@ export async function logIn(values: LoginValues) {
     method: 'POST',
     body: values,
   });
-  startSession(tokens);
+  startSession(tokens, 'device');
+}
+
+export async function startDemo(name: string) {
+  const tokens = await sendRequest<SessionTokens>('/auth/demo', {
+    method: 'POST',
+    body: { name },
+  });
+  startSession(tokens, 'tab');
 }
 
 export async function registerAndLogIn(values: RegisterValues) {

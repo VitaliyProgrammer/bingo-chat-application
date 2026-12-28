@@ -5,7 +5,13 @@ import { WelcomePage } from './WelcomePage';
 
 function renderWelcomePage() {
   const user = userEvent.setup();
-  render(<WelcomePage onLogin={() => Promise.resolve()} onRegister={() => Promise.resolve()} />);
+  render(
+    <WelcomePage
+      onLogin={() => Promise.resolve()}
+      onRegister={() => Promise.resolve()}
+      onStartDemo={() => Promise.resolve()}
+    />,
+  );
 
   return {
     user,
