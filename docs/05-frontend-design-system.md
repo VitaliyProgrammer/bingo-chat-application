@@ -132,6 +132,8 @@ Each role below is a Tailwind size: `text-caption`, `text-meta`, `text-small`,
 | Meta | 12.5px | Message time |
 | Small | 13–13.5px | Chat preview, reply quote |
 | Error | **14px**, weight 600 | "Email не може бути порожнім!" |
+| Separator | 13.5px | Text inside a divider line, such as "or try without registration" |
+| Hint | 14px | Help text under a form, such as the demo sign-in hint |
 | Label | 14.5px | Menu items, pinned message, feature cards |
 | Body | 15px / 1.5 | Messages, inputs, form labels |
 | Status | 15.5px | "онлайн" in the chat header, feature titles |

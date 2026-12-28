@@ -39,7 +39,7 @@ export function DemoEntry({ onStart }: DemoEntryProps) {
       className="grid gap-2.5"
       onSubmit={(event) => void handleSubmit(submit)(event)}
     >
-      <div className="flex items-center gap-3 text-meta text-faint before:h-px before:flex-1 before:bg-divider after:h-px after:flex-1 after:bg-divider">
+      <div className="flex items-center gap-3 text-separator text-faint before:h-px before:flex-1 before:bg-divider after:h-px after:flex-1 after:bg-divider">
         або спробуйте без реєстрації
       </div>
       <div className="flex items-center gap-3">
@@ -85,7 +85,7 @@ export function DemoEntry({ onStart }: DemoEntryProps) {
         </p>
       )}
       <FormAlert message={errors.root?.server?.message} />
-      <p id={hintId} className="m-0 text-small text-muted">
+      <p id={hintId} className="m-0 text-hint text-muted">
         Щоб побачити чат наживо, відкрийте нову вкладку, вікно інкогніто або інший браузер і
         увійдіть під іншим ім&apos;ям.
       </p>
