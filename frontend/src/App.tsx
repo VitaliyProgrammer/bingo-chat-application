@@ -1,7 +1,7 @@
 export function App() {
   return (
-    <main>
-      <h1>BingoChat</h1>
+    <main className="p-gutter">
+      <h1 className="font-display text-heading font-semibold text-ink">BingoChat</h1>
     </main>
   );
 }
