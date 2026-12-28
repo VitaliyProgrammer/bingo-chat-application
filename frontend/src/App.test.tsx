@@ -6,7 +6,7 @@ describe('App', () => {
   it('opens on the welcome page', () => {
     render(<App />);
 
-    expect(screen.getByRole('heading', { level: 1, name: 'З поверненням!' })).toBeInTheDocument();
+    expect(screen.getByRole('heading', { level: 1, name: 'Ласкаво просимо!' })).toBeInTheDocument();
     expect(screen.getByRole('img', { name: 'BingoChat' })).toBeInTheDocument();
   });
 });

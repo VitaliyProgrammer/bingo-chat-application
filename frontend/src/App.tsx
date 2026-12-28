@@ -5,7 +5,7 @@ export function App() {
   return (
     <>
       <AppBackground />
-      <WelcomePage onLogin={() => undefined} />
+      <WelcomePage onLogin={() => undefined} onRegister={() => undefined} />
     </>
   );
 }

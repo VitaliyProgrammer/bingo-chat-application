@@ -1,29 +1,83 @@
-import type { LoginValues } from './authSchemas';
+import { useState, type ReactNode } from 'react';
+import { authPanelId, authTabId, type AuthMode } from './authModes';
+import type { LoginValues, RegisterValues } from './authSchemas';
+import { AuthTabs } from './AuthTabs';
 import { LoginForm } from './LoginForm';
+import { RegisterForm } from './RegisterForm';
 import { WelcomeHero } from './WelcomeHero';
+
+const HEADINGS: Record<AuthMode, { title: string; subtitle: string }> = {
+  register: {
+    title: 'Ласкаво просимо!',
+    subtitle: 'Створіть акаунт за хвилину. Гусак вже чекає…',
+  },
+  login: {
+    title: 'З поверненням!',
+    subtitle: 'Увійдіть, щоб продовжити розмови.',
+  },
+};
 
 interface WelcomePageProps {
   onLogin: (values: LoginValues) => void;
+  onRegister: (values: RegisterValues) => void;
 }
 
-export function WelcomePage({ onLogin }: WelcomePageProps) {
+export function WelcomePage({ onLogin, onRegister }: WelcomePageProps) {
+  const [activeMode, setActiveMode] = useState<AuthMode>('register');
+  const heading = HEADINGS[activeMode];
+
   return (
     <div className="relative z-1 p-2.5 phone:p-gutter">
-      <main className="glass grid min-h-[calc(100vh-44px)] overflow-hidden rounded-window desktop:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)]">
+      <main className="glass grid min-h-[calc(100vh-44px)] grid-cols-[minmax(0,1fr)] overflow-hidden rounded-window desktop:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)]">
         <WelcomeHero />
         <section
           aria-labelledby="auth-title"
           className="grid content-center gap-4.5 px-4.5 py-7 phone:px-11 phone:py-10"
         >
-          <div>
+          <div key={activeMode} className="animate-fade-rise motion-reduce:animate-none">
             <h1 id="auth-title" className="m-0 font-display text-display font-semibold">
-              З поверненням!
+              {heading.title}
             </h1>
-            <p className="m-0 text-subtitle text-muted">Увійдіть, щоб продовжити розмови.</p>
+            <p className="m-0 text-subtitle text-muted">{heading.subtitle}</p>
           </div>
-          <LoginForm onSubmit={onLogin} />
+          <AuthTabs activeMode={activeMode} onChange={setActiveMode} />
+          <div className="grid">
+            <AuthPanel mode="register" activeMode={activeMode}>
+              <RegisterForm onSubmit={onRegister} />
+            </AuthPanel>
+            <AuthPanel mode="login" activeMode={activeMode}>
+              <LoginForm onSubmit={onLogin} />
+            </AuthPanel>
+          </div>
         </section>
       </main>
+    </div>
+  );
+}
+
+interface AuthPanelProps {
+  mode: AuthMode;
+  activeMode: AuthMode;
+  children: ReactNode;
+}
+
+function AuthPanel({ mode, activeMode, children }: AuthPanelProps) {
+  const isActive = mode === activeMode;
+  const hiddenOffset = mode === 'login' ? 'translate-x-2.5' : '-translate-x-2.5';
+
+  return (
+    <div
+      role="tabpanel"
+      id={authPanelId(mode)}
+      aria-labelledby={authTabId(mode)}
+      inert={!isActive}
+      className={`col-start-1 row-start-1 transition-[opacity,translate] motion-reduce:transition-none ${
+        isActive
+          ? 'opacity-100 delay-140 duration-440 ease-smooth'
+          : `pointer-events-none opacity-0 duration-260 ease-out ${hiddenOffset}`
+      }`}
+    >
+      {children}
     </div>
   );
 }
