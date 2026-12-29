@@ -138,7 +138,7 @@ class PushNotificationServiceImplTest {
 
     private MessageResponseDto message() {
         return new MessageResponseDto(
-                100L, SENDER_ID, false, CHAT_ID, "Hello there!",
+                100L, SENDER_ID, "Vitaliy Petrenko", false, CHAT_ID, "Hello there!",
                 null, null, null, false, null, null, null
         );
     }

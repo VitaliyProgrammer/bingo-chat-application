@@ -15,6 +15,7 @@ import org.springframework.data.domain.Page;
 public interface MessageMapper {
 
     @Mapping(source = "sender.id", target = "senderId")
+    @Mapping(target = "senderName", expression = "java(message.getSender().fullName())")
     @Mapping(target = "isSenderAdmin", expression = "java(isSenderAdmin(message))")
     @Mapping(source = "chat.id", target = "chatId")
     @Mapping(source = "replyTo.id", target = "replyToMessageId")
@@ -25,7 +26,8 @@ public interface MessageMapper {
 
         MessageResponseDto base = toDto(message);
 
-        return new MessageResponseDto(base.id(), base.senderId(), base.isSenderAdmin(),
+        return new MessageResponseDto(base.id(), base.senderId(), base.senderName(),
+                base.isSenderAdmin(),
                 base.chatId(), base.content(), base.status(), base.createdAt(),
                 base.replyToMessageId(), base.isPinned(), base.editedAt(),
                 base.reminderAt(), reactions);

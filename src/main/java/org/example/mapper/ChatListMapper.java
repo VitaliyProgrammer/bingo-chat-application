@@ -1,8 +1,5 @@
 package org.example.mapper;
 
-import java.util.Objects;
-import java.util.stream.Collectors;
-import java.util.stream.Stream;
 import org.example.dto.response.ChatListItemResponseDto;
 import org.example.entity.Chat;
 import org.example.entity.User;
@@ -25,10 +22,6 @@ public interface ChatListMapper {
     @Named("fullName")
     default String fullName(User user) {
 
-        return Stream.of(user.getFirstName(), user.getLastName())
-                .filter(Objects::nonNull)
-                .map(String::strip)
-                .filter(part -> !part.isEmpty())
-                .collect(Collectors.joining(" "));
+        return user.fullName();
     }
 }

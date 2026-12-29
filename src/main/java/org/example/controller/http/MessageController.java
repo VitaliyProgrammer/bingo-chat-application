@@ -8,6 +8,7 @@ import jakarta.validation.constraints.Min;
 import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.dto.request.EditMessageRequestDto;
+import org.example.dto.request.MessageRequestDto;
 import org.example.dto.request.ReactionRequestDto;
 import org.example.dto.response.MessagePageResponseDto;
 import org.example.dto.response.MessageResponseDto;
@@ -34,6 +35,15 @@ import org.springframework.web.bind.annotation.RestController;
 public class MessageController {
 
     private final MessageService messageService;
+
+    @PostMapping
+    @ResponseStatus(HttpStatus.CREATED)
+    @Operation(summary = "Send message",
+            description = "Send a message to a chat the caller belongs to")
+    public MessageResponseDto sendMessage(@Valid @RequestBody MessageRequestDto request) {
+
+        return messageService.sendMessage(request);
+    }
 
     @PutMapping("/{id}")
     @ResponseStatus(HttpStatus.CREATED)
