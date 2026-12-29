@@ -1,7 +1,7 @@
 import { Avatar } from '../../components/ui/Avatar';
 import { formatMessageTime, parseServerDateTime } from '../../lib/dates';
 import type { ChatMessage } from './messagesApi';
-import { authorColorClass, isEmojiOnly } from './messageView';
+import { authorColorClass, isEmojiOnly, splitEmoji } from './messageView';
 import { MessageStatusLine } from './MessageStatusLine';
 
 interface MessageBubbleProps {
@@ -30,7 +30,7 @@ export function MessageBubble({ message, isOwn, showsAuthor, showsStatus }: Mess
           <div className="message-bubble">
             {showsAuthor && (
               <p
-                className={`m-0 mb-0.75 flex items-baseline gap-3.5 text-hint font-bold ${authorColorClass(message.senderId)}`}
+                className={`m-0 mb-0.75 flex items-baseline gap-3.5 text-label font-[650] ${authorColorClass(message.senderId)}`}
               >
                 <span className="truncate">{message.senderName}</span>
                 {message.isSenderAdmin && (
@@ -40,7 +40,9 @@ export function MessageBubble({ message, isOwn, showsAuthor, showsStatus }: Mess
                 )}
               </p>
             )}
-            <p className="message-text m-0">{message.content}</p>
+            <p className="message-text m-0">
+              <MessageText text={message.content} />
+            </p>
             <p className="m-0 mt-1.5 flex items-center justify-end gap-1.25 text-meta opacity-75">
               {message.editedAt && <span>змінено</span>}
               {time}
@@ -50,5 +52,17 @@ export function MessageBubble({ message, isOwn, showsAuthor, showsStatus }: Mess
         {showsStatus && <MessageStatusLine message={message} />}
       </div>
     </li>
+  );
+}
+
+function MessageText({ text }: { text: string }) {
+  return splitEmoji(text).map((part, index) =>
+    part.isEmoji ? (
+      <span key={index} className="inline-emoji">
+        {part.text}
+      </span>
+    ) : (
+      part.text
+    ),
   );
 }

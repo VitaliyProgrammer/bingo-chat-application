@@ -3,10 +3,12 @@
   --glow-faint: color-mix(in srgb, #b18cff 18%, transparent);
   --danger: #ff8a9a;
   --danger-border: #ff7d8f;
+  --scrollbar-track: rgba(255, 255, 255, 0.05);
 }
 
 [data-tone='light'] {
   --danger: #c2263f;
+  --scrollbar-track: rgba(23, 19, 43, 0.06);
 }
 
 @theme {

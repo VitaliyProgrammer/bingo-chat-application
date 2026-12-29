@@ -10,6 +10,13 @@ export interface MessageDay {
 const EMOJI_ONLY = /^(?:\p{Extended_Pictographic}|\p{Emoji_Modifier}|\u200D|\uFE0F|\s)+$/u;
 const MAX_BIG_EMOJI = 3;
 const AUTHOR_COLORS = ['text-author-1', 'text-author-2'] as const;
+const EMOJI_CLUSTER =
+  /(\p{Extended_Pictographic}(?:\p{Emoji_Modifier}|\uFE0F|\u200D\p{Extended_Pictographic})*)/u;
+
+export interface TextPart {
+  text: string;
+  isEmoji: boolean;
+}
 
 export function groupByDay(messages: ChatMessage[], now = new Date()): MessageDay[] {
   const days: MessageDay[] = [];
@@ -35,6 +42,13 @@ export function isEmojiOnly(text: string) {
   }
   const pictographs = trimmed.match(/\p{Extended_Pictographic}/gu) ?? [];
   return pictographs.length <= MAX_BIG_EMOJI;
+}
+
+export function splitEmoji(text: string): TextPart[] {
+  return text
+    .split(EMOJI_CLUSTER)
+    .filter((part) => part !== '')
+    .map((part) => ({ text: part, isEmoji: EMOJI_CLUSTER.test(part) }));
 }
 
 export function authorColorClass(senderId: number) {

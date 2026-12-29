@@ -81,6 +81,12 @@
   overflow-wrap: anywhere;
 }
 
+.inline-emoji {
+  font-size: 1.25em;
+  line-height: 1;
+  vertical-align: -0.1em;
+}
+
 .message-role {
   flex: none;
   margin-left: auto;

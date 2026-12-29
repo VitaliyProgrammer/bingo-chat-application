@@ -3,6 +3,7 @@
 @import './themes.css';
 @import './tokens.css';
 @import './surfaces.css';
+@import './scrollbars.css';
 
 @layer base {
   html {
