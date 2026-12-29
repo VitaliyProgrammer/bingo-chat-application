@@ -55,6 +55,9 @@ public class MessageEventListener {
             if (userId.equals(message.senderId())) {
                 return;
             }
+
+            messagingTemplate.convertAndSendToUser(userId.toString(), "/queue/messages", message);
+
             if (!isOnline) {
                 int unreadMessages = redisService.getUnreadMessages(userId, message.chatId());
 
