@@ -1,6 +1,7 @@
 import { useQueryClient } from '@tanstack/react-query';
 import { useStompSubscription } from '../../lib/realtime/useRealtime';
-import { markDelivered, markReadBy, upsertMessage } from '../messages/messageCache';
+import { CHATS_QUERY_KEY } from '../chats/useChatList';
+import { markDelivered, markReadBy, removeMessage, upsertMessage } from '../messages/messageCache';
 import type { ChatMessage } from '../messages/messagesApi';
 import { messagesQueryKey, type MessagePages } from '../messages/useChatMessages';
 
@@ -14,7 +15,12 @@ interface ReadEvent {
   userId: number;
 }
 
-type ChatTopicEvent = ChatMessage | DeliveredEvent | ReadEvent;
+interface DeletedEvent {
+  type: 'DELETED';
+  messageId: number;
+}
+
+type ChatTopicEvent = ChatMessage | DeliveredEvent | ReadEvent | DeletedEvent;
 
 export function useChatTopic(chatId: number) {
   const queryClient = useQueryClient();
@@ -24,9 +30,17 @@ export function useChatTopic(chatId: number) {
       if (!('type' in event)) {
         return upsertMessage(pages, event);
       }
-      return event.type === 'DELIVERED'
-        ? markDelivered(pages, event.messageId)
-        : markReadBy(pages, event.userId);
+      switch (event.type) {
+        case 'DELIVERED':
+          return markDelivered(pages, event.messageId);
+        case 'READ':
+          return markReadBy(pages, event.userId);
+        case 'DELETED':
+          return removeMessage(pages, event.messageId);
+      }
     });
+    if ('type' in event && event.type === 'DELETED') {
+      void queryClient.invalidateQueries({ queryKey: CHATS_QUERY_KEY });
+    }
   });
 }

@@ -1,6 +1,7 @@
-import { useLayoutEffect, useRef } from 'react';
+import { useLayoutEffect, useMemo, useRef } from 'react';
 import type { ChatMessage } from './messagesApi';
 import { MessageBubble } from './MessageBubble';
+import type { MessageHandlers } from './messageHandlers';
 import { groupByDay, lastOwnMessageId } from './messageView';
 
 const LOAD_OLDER_THRESHOLD_PX = 120;
@@ -13,7 +14,7 @@ interface MessageFeedProps {
   hasOlder: boolean;
   isLoadingOlder: boolean;
   onLoadOlder: () => void;
-  onReact: (messageId: number, emoji: string | null) => void;
+  handlers: MessageHandlers;
 }
 
 export function MessageFeed({
@@ -23,12 +24,16 @@ export function MessageFeed({
   hasOlder,
   isLoadingOlder,
   onLoadOlder,
-  onReact,
+  handlers,
 }: MessageFeedProps) {
   const feedRef = useRef<HTMLDivElement>(null);
   const heightBeforeOlderRef = useRef<number | null>(null);
   const isNearBottomRef = useRef(true);
   const statusMessageId = lastOwnMessageId(messages, currentUserId);
+  const messagesById = useMemo(
+    () => new Map(messages.map((message) => [message.id, message])),
+    [messages],
+  );
   const newestMessage = messages.at(-1);
 
   useLayoutEffect(() => {
@@ -85,9 +90,14 @@ export function MessageFeed({
               <MessageBubble
                 key={message.id}
                 message={message}
+                repliedTo={
+                  message.replyToMessageId === null
+                    ? undefined
+                    : messagesById.get(message.replyToMessageId)
+                }
                 currentUserId={currentUserId}
                 isGroup={isGroup}
-                onReact={onReact}
+                handlers={handlers}
                 showsAuthor={isGroup && message.senderId !== currentUserId}
                 showsStatus={message.id === statusMessageId}
               />

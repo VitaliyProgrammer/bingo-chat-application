@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type KeyboardEvent, type RefObject } from 'react';
+import {
+  useCallback,
+  useEffect,
+  useRef,
+  useState,
+  type KeyboardEvent,
+  type RefObject,
+} from 'react';
 import { createPortal } from 'react-dom';
 import type { Reaction } from '../messagesApi';
 import {
@@ -11,7 +18,8 @@ import {
 } from './emojiCatalog';
 import { isReactionBlocked } from './reactionRules';
 import { readRecentReactions } from './recentReactions';
-import { usePopoverPosition } from './usePopoverPosition';
+import { useDismiss } from '../useDismiss';
+import { usePopoverPosition } from '../usePopoverPosition';
 
 const RECENT_CATEGORY = 'recent';
 const FULL_GRID_COLUMNS = 8;
@@ -39,6 +47,7 @@ export function ReactionPicker({
   onClose,
 }: ReactionPickerProps) {
   const pickerRef = useRef<HTMLDivElement>(null);
+  const dismiss = useCallback(() => onClose(false), [onClose]);
   const [isExpanded, setIsExpanded] = useState(false);
   const [categoryId, setCategoryId] = useState(RECENT_CATEGORY);
   const [query, setQuery] = useState('');
@@ -57,31 +66,7 @@ export function ReactionPicker({
       });
   }, [isExpanded]);
 
-  useEffect(() => {
-    function closeOnOutsidePointer(event: PointerEvent) {
-      const target = event.target as Node;
-      if (!pickerRef.current?.contains(target) && !triggerRef.current?.contains(target)) {
-        onClose(false);
-      }
-    }
-    function closeOnOutsideScroll(event: Event) {
-      if (!pickerRef.current?.contains(event.target as Node)) {
-        onClose(false);
-      }
-    }
-    function closeOnResize() {
-      onClose(false);
-    }
-
-    document.addEventListener('pointerdown', closeOnOutsidePointer);
-    document.addEventListener('scroll', closeOnOutsideScroll, true);
-    window.addEventListener('resize', closeOnResize);
-    return () => {
-      document.removeEventListener('pointerdown', closeOnOutsidePointer);
-      document.removeEventListener('scroll', closeOnOutsideScroll, true);
-      window.removeEventListener('resize', closeOnResize);
-    };
-  }, [onClose, triggerRef]);
+  useDismiss(pickerRef, triggerRef, dismiss);
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
     if (event.key === 'Escape') {

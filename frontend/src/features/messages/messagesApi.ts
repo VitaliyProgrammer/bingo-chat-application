@@ -35,6 +35,7 @@ export interface MessagePage {
 export interface NewMessage {
   chatId: number;
   content: string;
+  replyToMessageId: number | null;
 }
 
 export const MESSAGE_PAGE_SIZE = 30;
@@ -46,6 +47,22 @@ export function fetchMessagePage(chatId: number, page: number) {
 
 export function sendMessage(message: NewMessage) {
   return apiRequest<ChatMessage>('/messages', { method: 'POST', body: message });
+}
+
+export function editMessage(messageId: number, content: string) {
+  return apiRequest<ChatMessage>(`/messages/${messageId}`, { method: 'PUT', body: { content } });
+}
+
+export function deleteMessage(messageId: number) {
+  return apiRequest<undefined>(`/messages/${messageId}`, { method: 'DELETE' });
+}
+
+export function pinMessage(messageId: number) {
+  return apiRequest<ChatMessage>(`/messages/${messageId}/pin`, { method: 'POST' });
+}
+
+export function unpinMessage(messageId: number) {
+  return apiRequest<ChatMessage>(`/messages/${messageId}/pin`, { method: 'DELETE' });
 }
 
 export function reactToMessage(messageId: number, emoji: string) {
