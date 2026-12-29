@@ -1,3 +1,4 @@
+import { EmojiText } from '../../components/ui/EmojiText';
 import { UnreadBadge } from '../../components/ui/UnreadBadge';
 import { formatChatTime, parseServerDateTime } from '../../lib/dates';
 import { ChatAvatar } from './ChatAvatar';
@@ -38,7 +39,11 @@ export function ChatListItem({ chat, isSelected, onSelect }: ChatListItemProps) 
           </span>
           <span className="flex items-center justify-between gap-2">
             <span className="truncate text-preview text-muted">
-              {chat.lastMessage || 'Повідомлень ще немає'}
+              {chat.lastMessage ? (
+                <EmojiText text={chat.lastMessage} emojiClassName="preview-emoji" />
+              ) : (
+                'Повідомлень ще немає'
+              )}
             </span>
             {chat.unreadCount > 0 && <UnreadBadge count={chat.unreadCount} />}
           </span>
