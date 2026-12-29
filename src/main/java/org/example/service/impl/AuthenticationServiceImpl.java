@@ -243,9 +243,11 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 
     private void makeRoomForNewVisitor(Chat demoRoom, User newVisitor) {
 
+        demoRoom.getParticipants().removeIf(participant -> isEarlierVisitor(participant, newVisitor)
+                && participant.getFirstName().equalsIgnoreCase(newVisitor.getFirstName()));
+
         List<Long> oldestVisitorIds = demoRoom.getParticipants().stream()
-                .filter(participant -> participant.getDemoExpiresAt() != null)
-                .filter(participant -> !participant.getId().equals(newVisitor.getId()))
+                .filter(participant -> isEarlierVisitor(participant, newVisitor))
                 .sorted(Comparator.comparing(User::getDemoExpiresAt))
                 .map(User::getId)
                 .toList();
@@ -257,6 +259,12 @@ public class AuthenticationServiceImpl implements AuthenticationService {
             demoRoom.getParticipants()
                     .removeIf(participant -> leavingIds.contains(participant.getId()));
         }
+    }
+
+    private boolean isEarlierVisitor(User participant, User newVisitor) {
+
+        return participant.getDemoExpiresAt() != null
+                && !participant.getId().equals(newVisitor.getId());
     }
 
     private void createSelfChat(User savedUser) {
