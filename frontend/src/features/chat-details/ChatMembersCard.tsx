@@ -41,7 +41,7 @@ export function ChatMembersCard({ members, isError, onRetry }: ChatMembersCardPr
     <section className="side-card glass-chip">
       <h3>Учасники · {members.length}</h3>
       <ul className="member-list">
-        {visibleMembers.map((member) => (
+        {visibleMembers.map((member, index) => (
           <li key={member.id} className="member">
             <Avatar
               name={member.fullName}
@@ -49,6 +49,7 @@ export function ChatMembersCard({ members, isError, onRetry }: ChatMembersCardPr
               color="personal"
               isOnline={member.isOnline}
               size={36}
+              paletteIndex={index}
             />
             <div className="min-w-0">
               <span className="block truncate">{member.fullName}</span>
