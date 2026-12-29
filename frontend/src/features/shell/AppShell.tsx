@@ -52,7 +52,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
         />
         <main className="app-main">
           {selectedChat ? (
-            <ChatWindow key={selectedChat.chatId} chat={selectedChat} currentUserId={user.id} />
+            <ChatWindow key={selectedChat.chatId} chat={selectedChat} currentUser={user} />
           ) : (
             <EmptyChatState />
           )}
