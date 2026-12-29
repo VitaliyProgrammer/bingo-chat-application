@@ -1,0 +1,47 @@
+.chat-list {
+  display: grid;
+  flex: 1;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 4px;
+  min-height: 0;
+  margin: 0;
+  padding: 4px 18px 14px;
+  overflow: hidden auto;
+  list-style: none;
+}
+
+.chat-list-item {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-width: 0;
+  padding: 11px 10px;
+  border: 1px solid transparent;
+  border-radius: var(--radius-card);
+  background: transparent;
+  color: inherit;
+  text-align: left;
+  transition: background-color 0.2s;
+}
+
+.chat-list-item:hover {
+  background: var(--glass-chip);
+}
+
+.chat-list-item[aria-current='true'] {
+  border-color: color-mix(in srgb, var(--glow) 28%, var(--border));
+  background: linear-gradient(
+    120deg,
+    color-mix(in srgb, var(--fill-start) 24%, transparent),
+    color-mix(in srgb, var(--fill-end) 12%, transparent)
+  );
+  box-shadow:
+    inset 0 1px 0 var(--border-highlight),
+    0 10px 24px -16px var(--glow-soft);
+}
+
+.chat-list-item:focus-visible {
+  outline-offset: -2px;
+}

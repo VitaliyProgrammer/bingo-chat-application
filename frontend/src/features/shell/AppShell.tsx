@@ -1,5 +1,5 @@
 import './AppShell.css';
-import { useRef } from 'react';
+import { useRef, useState } from 'react';
 import type { CurrentUser } from '../auth/authApi';
 import { AppMenu } from './AppMenu';
 import { ChatListPane } from './ChatListPane';
@@ -17,6 +17,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const menu = useAppMenu();
   const bodyRef = useRef<HTMLDivElement>(null);
   const listWidth = useListWidth(bodyRef);
+  const [selectedChatId, setSelectedChatId] = useState<number | null>(null);
 
   return (
     <div className="app-window">
@@ -32,6 +33,9 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
           isMenuOpen={menu.isOpen}
           menuToggleRef={menu.toggleRef}
           onOpenMenu={menu.open}
+          selectedChatId={selectedChatId}
+          onSelectChat={setSelectedChatId}
+          onGoHome={() => setSelectedChatId(null)}
         />
         <PaneResizer
           label="Ширина списку чатів"

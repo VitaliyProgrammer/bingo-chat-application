@@ -1,6 +1,6 @@
 import { ApiError, NETWORK_ERROR_CODE } from './ApiError';
 
-const API_PREFIX = '/api';
+export const API_PREFIX = '/api';
 const UI_LANGUAGE = 'uk';
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';

@@ -1,0 +1,34 @@
+.unread-badge {
+  display: grid;
+  flex: none;
+  place-items: center;
+  min-width: 22px;
+  height: 22px;
+  padding: 0 7px;
+  border-radius: 999px;
+  color: var(--on-fill);
+  font-size: var(--text-caption);
+  font-weight: 700;
+  background: linear-gradient(135deg, var(--fill-start), var(--fill-end));
+  box-shadow: 0 0 10px -3px var(--glow-soft);
+  animation: badge-pop 0.32s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.unread-badge-count {
+  display: block;
+  line-height: 1;
+  text-box: trim-both cap alphabetic;
+}
+
+@keyframes badge-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .unread-badge {
+    animation: none;
+  }
+}
