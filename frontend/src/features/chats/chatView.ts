@@ -25,6 +25,10 @@ export function chatKind(chat: ChatSummary): ChatKind {
   return chat.companionId === null ? 'group' : 'person';
 }
 
+export function isChatOnline(chat: ChatSummary) {
+  return chatKind(chat) === 'person' && chat.isOnline;
+}
+
 export function chatTitle(chat: ChatSummary) {
   return chat.selfChat ? NOTES_TITLE : chat.userName;
 }

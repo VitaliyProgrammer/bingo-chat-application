@@ -1,0 +1,83 @@
+import { useState, type FormEvent, type KeyboardEvent } from 'react';
+import { MESSAGE_MAX_LENGTH } from './messagesApi';
+
+interface MessageComposerProps {
+  isDisabled: boolean;
+  onSend: (content: string) => Promise<unknown>;
+}
+
+export function MessageComposer({ isDisabled, onSend }: MessageComposerProps) {
+  const [draft, setDraft] = useState('');
+  const [hasFailed, setHasFailed] = useState(false);
+  const content = draft.trim();
+  const canSend = !isDisabled && content.length > 0;
+
+  function submit() {
+    if (!canSend) {
+      return;
+    }
+    setDraft('');
+    setHasFailed(false);
+    onSend(content).catch(() => {
+      setDraft((current) => current || content);
+      setHasFailed(true);
+    });
+  }
+
+  function handleSubmit(event: FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    submit();
+  }
+
+  function handleKeyDown(event: KeyboardEvent<HTMLTextAreaElement>) {
+    if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
+      event.preventDefault();
+      submit();
+    }
+  }
+
+  return (
+    <form className="grid gap-2 px-4.5 pt-3 pb-4" onSubmit={handleSubmit}>
+      {hasFailed && (
+        <p role="alert" className="m-0 px-2 text-error text-danger">
+          Не вдалося надіслати. Перевірте з'єднання і спробуйте ще раз.
+        </p>
+      )}
+      <div className="flex items-end gap-3">
+        <label className="glass-chip flex min-h-14 flex-1 items-center rounded-[28px] px-4.5 py-2 focus-within:border-glow">
+          <span className="sr-only">Повідомлення</span>
+          <textarea
+            value={draft}
+            rows={1}
+            maxLength={MESSAGE_MAX_LENGTH}
+            placeholder="Написати повідомлення"
+            aria-keyshortcuts="Enter"
+            className="field-sizing-content max-h-40 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-ink outline-none placeholder:text-faint"
+            onChange={(event) => setDraft(event.target.value)}
+            onKeyDown={handleKeyDown}
+          />
+        </label>
+        <button type="submit" className="send-button" aria-label="Надіслати" disabled={!canSend}>
+          <svg
+            width="24"
+            height="24"
+            viewBox="0 0 24 24"
+            aria-hidden="true"
+            className="mt-px mr-0.5"
+          >
+            <path
+              d="M21.6 2.4 2.9 9.9c-.8.3-.8 1.4 0 1.7l5.6 2.1 2.1 5.6c.3.8 1.4.8 1.7 0z"
+              fill="currentColor"
+            />
+          </svg>
+        </button>
+      </div>
+      <p className="m-0 flex flex-wrap justify-between gap-2.5 px-2 text-caption text-faint">
+        <span>Enter надіслати · Shift Enter новий рядок</span>
+        <span>
+          {draft.length} / {MESSAGE_MAX_LENGTH}
+        </span>
+      </p>
+    </form>
+  );
+}
