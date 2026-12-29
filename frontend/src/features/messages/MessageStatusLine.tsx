@@ -2,11 +2,11 @@ import type { ChatMessage } from './messagesApi';
 
 export function MessageStatusLine({ message }: { message: ChatMessage }) {
   if (message.isPending) {
-    return <span className="pr-1 text-small font-semibold text-muted">Надсилаємо…</span>;
+    return <span className="pr-1 text-delivery font-semibold text-muted">Надсилаємо…</span>;
   }
   if (message.status === 'READ') {
     return (
-      <span className="inline-flex items-center gap-1.5 pr-1 text-small font-semibold text-seen">
+      <span className="inline-flex items-center gap-1.5 pr-1 text-delivery font-semibold text-seen">
         <svg
           width="18.5"
           height="18.5"
@@ -26,7 +26,7 @@ export function MessageStatusLine({ message }: { message: ChatMessage }) {
     );
   }
   return (
-    <span className="inline-flex items-center gap-1.5 pr-1 text-small font-semibold text-delivered">
+    <span className="inline-flex items-center gap-1.5 pr-1 text-delivery font-semibold text-delivered">
       <svg
         width="18.5"
         height="18.5"
@@ -37,6 +37,7 @@ export function MessageStatusLine({ message }: { message: ChatMessage }) {
         strokeLinecap="round"
         strokeLinejoin="round"
         aria-hidden="true"
+        className="-translate-y-px"
       >
         <path d="M5 12.5l4.5 4.5L19 7.5" />
       </svg>
