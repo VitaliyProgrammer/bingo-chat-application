@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { groupByDay, isEmojiOnly, lastOwnMessageId } from './messageView';
+import { groupByDay, isEmojiOnly, lastOwnMessageId, splitEmoji } from './messageView';
 import { chatMessage } from './testMessages';
 
 const NOW = new Date(2026, 11, 29, 15, 30);
@@ -42,5 +42,20 @@ describe('lastOwnMessageId', () => {
 
     expect(lastOwnMessageId(messages, 1)).toBe(3);
     expect(lastOwnMessageId(messages, 99)).toBeNull();
+  });
+});
+
+describe('splitEmoji', () => {
+  it('separates emoji from the text around them', () => {
+    expect(splitEmoji('Привіт 😍 як ти? 👍🏽')).toEqual([
+      { text: 'Привіт ', isEmoji: false },
+      { text: '😍', isEmoji: true },
+      { text: ' як ти? ', isEmoji: false },
+      { text: '👍🏽', isEmoji: true },
+    ]);
+  });
+
+  it('keeps joined emoji in one piece', () => {
+    expect(splitEmoji('👨‍👩‍👧')).toEqual([{ text: '👨‍👩‍👧', isEmoji: true }]);
   });
 });

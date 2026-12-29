@@ -17,7 +17,7 @@ const PERSONAL_GRADIENTS = [
 ];
 
 const SQUARE_RADIUS_RATIO = 0.35;
-const INITIALS_SIZE_RATIO = 0.31;
+const INITIALS_SIZE_RATIO = 0.35;
 
 interface AvatarProps {
   name: string;
