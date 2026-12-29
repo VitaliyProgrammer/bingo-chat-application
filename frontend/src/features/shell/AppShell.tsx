@@ -1,6 +1,7 @@
 import './AppShell.css';
 import { useRef, useState } from 'react';
 import type { CurrentUser } from '../auth/authApi';
+import { SidePanel } from '../chat-details/SidePanel';
 import { useChatList } from '../chats/useChatList';
 import { ChatWindow } from '../messages/ChatWindow';
 import { useMessageFeed } from '../realtime/useMessageFeed';
@@ -10,6 +11,7 @@ import { EmptyChatState } from './EmptyChatState';
 import { PaneResizer } from './PaneResizer';
 import { useAppMenu } from './useAppMenu';
 import { LIST_WIDTH, useListWidth } from './useListWidth';
+import { useSidePanel } from './useSidePanel';
 
 interface AppShellProps {
   user: CurrentUser;
@@ -20,13 +22,20 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const menu = useAppMenu();
   const bodyRef = useRef<HTMLDivElement>(null);
   const listWidth = useListWidth(bodyRef);
+  const sidePanel = useSidePanel();
   const [selectedChatId, setSelectedChatId] = useState<number | null>(null);
   const selectedChat = useChatList().data?.find((chat) => chat.chatId === selectedChatId);
   useMessageFeed(selectedChat?.chatId ?? null);
+  const showsSidePanel = selectedChat !== undefined && sidePanel.isOpen;
 
   return (
     <div className="app-window">
-      <div ref={bodyRef} className="app-body" style={listWidth.style}>
+      <div
+        ref={bodyRef}
+        className="app-body"
+        data-side={showsSidePanel ? 'on' : 'off'}
+        style={listWidth.style}
+      >
         <AppMenu
           isOpen={menu.isOpen}
           user={user}
@@ -54,11 +63,18 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
         />
         <main className="app-main">
           {selectedChat ? (
-            <ChatWindow key={selectedChat.chatId} chat={selectedChat} currentUser={user} />
+            <ChatWindow
+              key={selectedChat.chatId}
+              chat={selectedChat}
+              currentUser={user}
+              isSidePanelOpen={sidePanel.isOpen}
+              onToggleSidePanel={sidePanel.toggle}
+            />
           ) : (
             <EmptyChatState />
           )}
         </main>
+        {showsSidePanel && <SidePanel key={selectedChat.chatId} chat={selectedChat} />}
         <div
           aria-hidden="true"
           data-open={menu.isOpen}

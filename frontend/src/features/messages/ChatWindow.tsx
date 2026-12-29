@@ -12,7 +12,7 @@ import { ChatHeader } from './ChatHeader';
 import type { ComposerTarget } from './composerTarget';
 import { MessageComposer } from './MessageComposer';
 import { MessageFeed } from './MessageFeed';
-import { messageElementId, type MessageHandlers } from './messageHandlers';
+import { scrollToMessage, type MessageHandlers } from './messageHandlers';
 import type { ChatMessage } from './messagesApi';
 import { PinnedMessageBanner } from './PinnedMessageBanner';
 import { useMessageReactions } from './reactions/useMessageReactions';
@@ -24,9 +24,16 @@ import { useSendMessage } from './useSendMessage';
 interface ChatWindowProps {
   chat: ChatSummary;
   currentUser: CurrentUser;
+  isSidePanelOpen: boolean;
+  onToggleSidePanel: () => void;
 }
 
-export function ChatWindow({ chat, currentUser }: ChatWindowProps) {
+export function ChatWindow({
+  chat,
+  currentUser,
+  isSidePanelOpen,
+  onToggleSidePanel,
+}: ChatWindowProps) {
   const currentUserId = currentUser.id;
   const history = useChatMessages(chat.chatId);
   const send = useSendMessage(chat.chatId, currentUserId);
@@ -46,11 +53,7 @@ export function ChatWindow({ chat, currentUser }: ChatWindowProps) {
       edit: (message) => setTarget({ kind: 'edit', message }),
       remove: setMessageToDelete,
       setPinned: actions.setPinned,
-      jumpTo: (messageId) => {
-        document
-          .getElementById(messageElementId(messageId))
-          ?.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
-      },
+      jumpTo: scrollToMessage,
     }),
     [react, actions.setPinned],
   );
@@ -81,7 +84,12 @@ export function ChatWindow({ chat, currentUser }: ChatWindowProps) {
 
   return (
     <section aria-label={`Чат: ${chatTitle(chat)}`} className="flex min-h-0 flex-1 flex-col">
-      <ChatHeader chat={chat} currentUser={currentUser} />
+      <ChatHeader
+        chat={chat}
+        currentUser={currentUser}
+        isSidePanelOpen={isSidePanelOpen}
+        onToggleSidePanel={onToggleSidePanel}
+      />
       {pinnedMessage && (
         <PinnedMessageBanner
           message={pinnedMessage}

@@ -56,6 +56,10 @@ export function formatDayLabel(date: Date, now = new Date()) {
   return fullDateFormat.format(date);
 }
 
+export function formatShortDate(date: Date) {
+  return `${dateFormat.format(date)} р.`;
+}
+
 export function localDayKey(date: Date) {
   return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
 }
