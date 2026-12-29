@@ -12,3 +12,9 @@ export interface MessageHandlers {
 export function messageElementId(messageId: number) {
   return `message-${messageId}`;
 }
+
+export function scrollToMessage(messageId: number) {
+  document
+    .getElementById(messageElementId(messageId))
+    ?.scrollIntoView?.({ block: 'center', behavior: 'smooth' });
+}

@@ -27,3 +27,8 @@ export function messagePage(newestFirst: ChatMessage[], totalPages = 1, page = 0
     totalPages,
   };
 }
+
+export const SIDE_PANEL_CLOSED = {
+  isSidePanelOpen: false,
+  onToggleSidePanel: () => undefined,
+};

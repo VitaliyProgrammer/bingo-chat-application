@@ -97,7 +97,7 @@ export function MessageComposer({
             height="24"
             viewBox="0 0 24 24"
             aria-hidden="true"
-            className="mt-px mr-0.5"
+            className="translate-y-px"
           >
             <path
               d="M21.6 2.4 2.9 9.9c-.8.3-.8 1.4 0 1.7l5.6 2.1 2.1 5.6c.3.8 1.4.8 1.7 0z"

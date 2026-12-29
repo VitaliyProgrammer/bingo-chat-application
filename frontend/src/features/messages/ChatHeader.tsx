@@ -7,9 +7,16 @@ import { chatKind, chatTitle, isChatOnline } from '../chats/chatView';
 interface ChatHeaderProps {
   chat: ChatSummary;
   currentUser: CurrentUser;
+  isSidePanelOpen: boolean;
+  onToggleSidePanel: () => void;
 }
 
-export function ChatHeader({ chat, currentUser }: ChatHeaderProps) {
+export function ChatHeader({
+  chat,
+  currentUser,
+  isSidePanelOpen,
+  onToggleSidePanel,
+}: ChatHeaderProps) {
   const isOnline = isChatOnline(chat);
   const isDemoRoom = currentUser.demo && chatKind(chat) === 'group';
 
@@ -27,6 +34,28 @@ export function ChatHeader({ chat, currentUser }: ChatHeaderProps) {
           {isDemoRoom ? chatTitle(chat) : subtitleFor(chat)}
         </p>
       </div>
+      <button
+        type="button"
+        aria-label="Показати або сховати панель деталей"
+        aria-pressed={isSidePanelOpen}
+        className="side-panel-toggle glass-chip grid size-10 shrink-0 place-items-center rounded-button text-muted hover:text-ink aria-pressed:text-accent-text"
+        onClick={onToggleSidePanel}
+      >
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <rect x="3" y="4" width="18" height="16" rx="3" />
+          <path d="M15 4v16" />
+        </svg>
+      </button>
     </header>
   );
 }

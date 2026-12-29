@@ -14,7 +14,7 @@ import {
   sendMessage,
   unpinMessage,
 } from './messagesApi';
-import { chatMessage, messagePage } from './testMessages';
+import { chatMessage, messagePage, SIDE_PANEL_CLOSED } from './testMessages';
 
 vi.mock('./messagesApi', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./messagesApi')>()),
@@ -54,7 +54,7 @@ beforeEach(() => {
 
 async function renderChat() {
   const user = userEvent.setup();
-  renderWithQuery(<ChatWindow chat={OLENA_CHAT} currentUser={VITALIY} />);
+  renderWithQuery(<ChatWindow chat={OLENA_CHAT} currentUser={VITALIY} {...SIDE_PANEL_CLOSED} />);
   const [olenaRow, myRow] = await screen.findAllByRole('listitem');
   return {
     user,

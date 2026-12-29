@@ -7,7 +7,7 @@ import type { CurrentUser } from '../auth/authApi';
 import { GROUP_CHAT, OLENA_CHAT } from '../chats/testChats';
 import { ChatWindow } from './ChatWindow';
 import { fetchMessagePage, markChatOpened, sendMessage } from './messagesApi';
-import { chatMessage, messagePage } from './testMessages';
+import { chatMessage, messagePage, SIDE_PANEL_CLOSED } from './testMessages';
 
 vi.mock('./messagesApi', async (importOriginal) => ({
   ...(await importOriginal<typeof import('./messagesApi')>()),
@@ -45,7 +45,7 @@ beforeEach(() => {
 
 function renderWindow(chat = OLENA_CHAT, currentUser = VITALIY) {
   const user = userEvent.setup();
-  renderWithQuery(<ChatWindow chat={chat} currentUser={currentUser} />);
+  renderWithQuery(<ChatWindow chat={chat} currentUser={currentUser} {...SIDE_PANEL_CLOSED} />);
   return { user, field: screen.getByRole('textbox', { name: 'Повідомлення' }) };
 }
 

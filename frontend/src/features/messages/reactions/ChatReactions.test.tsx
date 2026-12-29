@@ -12,7 +12,7 @@ import {
   removeReaction,
   type ChatMessage,
 } from '../messagesApi';
-import { chatMessage, messagePage } from '../testMessages';
+import { chatMessage, messagePage, SIDE_PANEL_CLOSED } from '../testMessages';
 
 vi.mock('../messagesApi', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../messagesApi')>()),
@@ -48,7 +48,7 @@ beforeEach(() => {
 
 async function renderChat(chat = OLENA_CHAT) {
   const user = userEvent.setup();
-  renderWithQuery(<ChatWindow chat={chat} currentUser={VITALIY} />);
+  renderWithQuery(<ChatWindow chat={chat} currentUser={VITALIY} {...SIDE_PANEL_CLOSED} />);
   const [message] = await screen.findAllByRole('listitem');
   return { user, message: message! };
 }
