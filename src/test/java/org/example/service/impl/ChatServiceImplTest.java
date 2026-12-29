@@ -17,6 +17,7 @@ import java.util.Optional;
 import java.util.Set;
 import org.example.dto.request.AddParticipantsRequestDto;
 import org.example.dto.request.GroupChatRequestDto;
+import org.example.dto.response.ChatMemberResponseDto;
 import org.example.entity.BlockedGroup;
 import org.example.entity.Chat;
 import org.example.entity.User;
@@ -31,6 +32,7 @@ import org.example.repository.ChatRepository;
 import org.example.repository.UserRepository;
 import org.example.security.CurrentUserProvider;
 import org.example.service.FileService;
+import org.example.service.RedisService;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.junit.jupiter.api.extension.ExtendWith;
@@ -73,6 +75,9 @@ class ChatServiceImplTest {
     @Mock
     private BlockedGroupRepository blockedGroupRepository;
 
+    @Mock
+    private RedisService redisService;
+
     @InjectMocks
     private ChatServiceImpl chatService;
 
@@ -83,6 +88,35 @@ class ChatServiceImplTest {
         currentUser = user(CURRENT_USER_ID);
         lenient().when(currentUserProvider.getAuthenticatedUser()).thenReturn(currentUser);
         lenient().when(currentUserProvider.getCurrentLocale()).thenReturn(Locale.ENGLISH);
+    }
+
+    @Test
+    void getChatDetails_member_listsAdminThenOnline() {
+        Chat group = groupWithOwner(2L);
+        group.getParticipants().addAll(List.of(currentUser, named(2L, "Marta"), named(3L, "Taras")));
+        when(chatRepository.findById(CHAT_ID)).thenReturn(Optional.of(group));
+        when(redisService.isUserOnline(any())).thenAnswer(invocation -> invocation.getArgument(0).equals(3L));
+        when(messageSource.getMessage(eq("user.online"), isNull(), anyString(), any(Locale.class)))
+                .thenReturn("online");
+        when(redisService.getLastSeen(any())).thenReturn(null);
+        when(messageSource.getMessage(eq("user.offline"), isNull(), any(Locale.class)))
+                .thenReturn("offline");
+
+        List<ChatMemberResponseDto> members = chatService.getChatDetails(CHAT_ID).members();
+
+        assertThat(members).extracting(ChatMemberResponseDto::id).containsExactly(2L, 3L, 1L);
+        assertThat(members.get(0).isAdmin()).isTrue();
+        assertThat(members.get(1).presenceStatus()).isEqualTo("online");
+    }
+
+    @Test
+    void getChatDetails_stranger_throwsForbidden() {
+        Chat group = groupWithOwner(2L);
+        group.getParticipants().add(named(2L, "Marta"));
+        when(chatRepository.findById(CHAT_ID)).thenReturn(Optional.of(group));
+
+        assertThatThrownBy(() -> chatService.getChatDetails(CHAT_ID))
+                .isInstanceOf(ForbiddenActionException.class);
     }
 
     @Test
@@ -621,6 +655,20 @@ class ChatServiceImplTest {
     private User user(Long id) {
         User result = new User();
         result.setId(id);
+        return result;
+    }
+
+    private User named(Long id, String firstName) {
+        User result = user(id);
+        result.setFirstName(firstName);
+        return result;
+    }
+
+    private Chat groupWithOwner(Long ownerId) {
+        Chat result = new Chat();
+        result.setId(CHAT_ID);
+        result.setChatType(ChatType.GROUP);
+        result.setOwnerId(ownerId);
         return result;
     }
 
