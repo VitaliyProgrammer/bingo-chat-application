@@ -43,7 +43,7 @@ export function ChatListItem({ chat, isSelected, onSelect }: ChatListItemProps) 
             {lastActivity && (
               <time
                 dateTime={lastActivity.toISOString()}
-                className="shrink-0 text-caption text-faint"
+                className="shrink-0 text-small text-faint"
               >
                 {formatChatTime(lastActivity)}
               </time>
