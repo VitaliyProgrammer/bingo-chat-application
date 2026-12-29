@@ -2,7 +2,10 @@ import { useRef, useState } from 'react';
 import { Avatar } from '../../components/ui/Avatar';
 import { EmojiText } from '../../components/ui/EmojiText';
 import { formatMessageTime, parseServerDateTime } from '../../lib/dates';
+import { snippet } from './composerTarget';
 import { MessageActions } from './MessageActions';
+import { messageElementId, type MessageHandlers } from './messageHandlers';
+import type { MessageMenuItem } from './MessageMenu';
 import type { ChatMessage } from './messagesApi';
 import { authorColorClass, isEmojiOnly } from './messageView';
 import { MessageStatusLine } from './MessageStatusLine';
@@ -13,35 +16,54 @@ const DOUBLE_CLICK_REACTION = '❤️';
 
 interface MessageBubbleProps {
   message: ChatMessage;
+  repliedTo: ChatMessage | undefined;
   currentUserId: number;
   isGroup: boolean;
   showsAuthor: boolean;
   showsStatus: boolean;
-  onReact: (messageId: number, emoji: string | null) => void;
+  handlers: MessageHandlers;
 }
 
 export function MessageBubble({
   message,
+  repliedTo,
   currentUserId,
   isGroup,
   showsAuthor,
   showsStatus,
-  onReact,
+  handlers,
 }: MessageBubbleProps) {
   const stackRef = useRef<HTMLDivElement>(null);
-  const [isPicking, setIsPicking] = useState(false);
+  const [hasOpenPopover, setHasOpenPopover] = useState(false);
   const isOwn = message.senderId === currentUserId;
-  const canReact = !message.isPending;
+  const isSettled = !message.isPending;
   const myEmoji = myReaction(message.reactions, currentUserId);
   const sentAt = parseServerDateTime(message.createdAt);
   const time = sentAt && <time dateTime={sentAt.toISOString()}>{formatMessageTime(sentAt)}</time>;
 
   function toggleReaction(emoji: string) {
-    if (!canReact || isReactionBlocked(message.reactions, emoji, isGroup)) {
+    if (!isSettled || isReactionBlocked(message.reactions, emoji, isGroup)) {
       return;
     }
-    onReact(message.id, nextReaction(message.reactions, currentUserId, emoji));
+    handlers.react(message.id, nextReaction(message.reactions, currentUserId, emoji));
   }
+
+  const menuItems: MessageMenuItem[] = [
+    {
+      label: 'Копіювати текст',
+      onSelect: () => void navigator.clipboard?.writeText(message.content).catch(() => undefined),
+    },
+    {
+      label: message.isPinned ? 'Відкріпити' : 'Закріпити',
+      onSelect: () => handlers.setPinned(message.id, !message.isPinned),
+    },
+    ...(isOwn
+      ? [
+          { label: 'Редагувати', onSelect: () => handlers.edit(message) },
+          { label: 'Видалити', isDanger: true, onSelect: () => handlers.remove(message) },
+        ]
+      : []),
+  ];
 
   const reactions = (
     <MessageReactions
@@ -51,16 +73,34 @@ export function MessageBubble({
     />
   );
 
+  const replyQuote = message.replyToMessageId !== null && (
+    <button
+      type="button"
+      className="message-reply"
+      onClick={() => message.replyToMessageId && handlers.jumpTo(message.replyToMessageId)}
+    >
+      <b>
+        {repliedTo
+          ? repliedTo.senderId === currentUserId
+            ? 'Ти'
+            : repliedTo.senderName
+          : 'Повідомлення'}
+      </b>
+      <span>{repliedTo ? snippet(repliedTo.content) : 'Ще не завантажене або видалене'}</span>
+    </button>
+  );
+
   return (
     <li
+      id={messageElementId(message.id)}
       className="message-row"
       data-own={isOwn}
       data-pending={message.isPending ?? false}
-      data-picking={isPicking}
+      data-active={hasOpenPopover}
     >
       {!isOwn && <Avatar name={message.senderName} color="personal" size={40} />}
       <div ref={stackRef} className="message-stack">
-        {isEmojiOnly(message.content) ? (
+        {isEmojiOnly(message.content) && !message.replyToMessageId ? (
           <>
             <p
               className="big-emoji m-0"
@@ -77,8 +117,10 @@ export function MessageBubble({
           <div
             className="message-bubble"
             onDoubleClick={(event) => {
+              if ((event.target as HTMLElement).closest('button')) {
+                return;
+              }
               window.getSelection()?.removeAllRanges();
-              event.preventDefault();
               toggleReaction(DOUBLE_CLICK_REACTION);
             }}
           >
@@ -94,6 +136,7 @@ export function MessageBubble({
                 )}
               </p>
             )}
+            {replyQuote}
             <p className="message-text m-0">
               <EmojiText text={message.content} emojiClassName="inline-emoji" />
             </p>
@@ -106,15 +149,17 @@ export function MessageBubble({
             </div>
           </div>
         )}
-        {canReact && (
+        {isSettled && (
           <MessageActions
             anchorRef={stackRef}
             isOwn={isOwn}
             isGroup={isGroup}
             reactions={message.reactions}
             myEmoji={myEmoji}
+            menuItems={menuItems}
             onReact={toggleReaction}
-            onPickerToggle={setIsPicking}
+            onReply={() => handlers.reply(message)}
+            onPopoverToggle={setHasOpenPopover}
           />
         )}
         {showsStatus && <MessageStatusLine message={message} />}

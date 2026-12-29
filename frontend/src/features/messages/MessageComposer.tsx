@@ -1,23 +1,38 @@
-import { useState, type FormEvent, type KeyboardEvent } from 'react';
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { ComposerTargetBanner } from './ComposerTargetBanner';
+import type { ComposerTarget } from './composerTarget';
 import { MESSAGE_MAX_LENGTH } from './messagesApi';
 
 interface MessageComposerProps {
   isDisabled: boolean;
+  initialDraft?: string;
+  target: ComposerTarget | null;
   onSend: (content: string) => Promise<unknown>;
+  onCancelTarget: () => void;
   onTyping: () => void;
   onTypingStop: () => void;
 }
 
 export function MessageComposer({
   isDisabled,
+  initialDraft = '',
+  target,
   onSend,
+  onCancelTarget,
   onTyping,
   onTypingStop,
 }: MessageComposerProps) {
-  const [draft, setDraft] = useState('');
+  const fieldRef = useRef<HTMLTextAreaElement>(null);
+  const [draft, setDraft] = useState(initialDraft);
   const [hasFailed, setHasFailed] = useState(false);
   const content = draft.trim();
   const canSend = !isDisabled && content.length > 0;
+
+  useEffect(() => {
+    if (target) {
+      fieldRef.current?.focus();
+    }
+  }, [target]);
 
   function submit() {
     if (!canSend) {
@@ -42,19 +57,26 @@ export function MessageComposer({
       event.preventDefault();
       submit();
     }
+    if (event.key === 'Escape' && target) {
+      event.preventDefault();
+      onCancelTarget();
+    }
   }
 
   return (
     <form className="grid gap-2 px-4.5 pt-3 pb-4" onSubmit={handleSubmit}>
+      {target && <ComposerTargetBanner target={target} onCancel={onCancelTarget} />}
       {hasFailed && (
         <p role="alert" className="m-0 px-2 text-error text-danger">
-          Не вдалося надіслати. Перевірте з'єднання і спробуйте ще раз.
+          {target?.kind === 'edit' ? 'Не вдалося зберегти зміни.' : 'Не вдалося надіслати.'}{' '}
+          Перевірте з'єднання і спробуйте ще раз.
         </p>
       )}
       <div className="flex items-end gap-3">
         <label className="glass-chip flex min-h-14 flex-1 items-center rounded-[28px] px-4.5 py-2 focus-within:border-glow">
           <span className="sr-only">Повідомлення</span>
           <textarea
+            ref={fieldRef}
             value={draft}
             rows={1}
             maxLength={MESSAGE_MAX_LENGTH}

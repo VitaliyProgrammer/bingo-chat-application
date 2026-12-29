@@ -80,6 +80,7 @@ describe('ChatWindow', () => {
     expect(sendMessage).toHaveBeenCalledWith({
       chatId: OLENA_CHAT.chatId,
       content: 'Зустрінемось о сьомій',
+      replyToMessageId: null,
     });
     expect(playChirp).toHaveBeenCalledOnce();
     expect(field).toHaveValue('');

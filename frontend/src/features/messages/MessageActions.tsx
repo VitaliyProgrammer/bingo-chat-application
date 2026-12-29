@@ -1,6 +1,9 @@
 import { useCallback, useRef, useState, type RefObject } from 'react';
+import { MessageMenu, type MessageMenuItem } from './MessageMenu';
 import type { Reaction } from './messagesApi';
 import { ReactionPicker } from './reactions/ReactionPicker';
+
+type OpenPopover = 'reactions' | 'menu' | null;
 
 interface MessageActionsProps {
   anchorRef: RefObject<HTMLElement | null>;
@@ -8,8 +11,10 @@ interface MessageActionsProps {
   isGroup: boolean;
   reactions: Reaction[];
   myEmoji: string | null;
+  menuItems: MessageMenuItem[];
   onReact: (emoji: string) => void;
-  onPickerToggle: (isOpen: boolean) => void;
+  onReply: () => void;
+  onPopoverToggle: (isOpen: boolean) => void;
 }
 
 export function MessageActions({
@@ -18,27 +23,38 @@ export function MessageActions({
   isGroup,
   reactions,
   myEmoji,
+  menuItems,
   onReact,
-  onPickerToggle,
+  onReply,
+  onPopoverToggle,
 }: MessageActionsProps) {
   const reactButtonRef = useRef<HTMLButtonElement>(null);
-  const [isPickerOpen, setIsPickerOpen] = useState(false);
+  const moreButtonRef = useRef<HTMLButtonElement>(null);
+  const [openPopover, setOpenPopover] = useState<OpenPopover>(null);
 
-  function setPickerOpen(isOpen: boolean) {
-    setIsPickerOpen(isOpen);
-    onPickerToggle(isOpen);
-  }
+  const showPopover = useCallback(
+    (popover: OpenPopover) => {
+      setOpenPopover(popover);
+      onPopoverToggle(popover !== null);
+    },
+    [onPopoverToggle],
+  );
 
   const closePicker = useCallback(
     (returnFocus: boolean) => {
-      setIsPickerOpen(false);
-      onPickerToggle(false);
+      showPopover(null);
       if (returnFocus) {
         reactButtonRef.current?.focus({ preventScroll: true });
       }
     },
-    [onPickerToggle],
+    [showPopover],
   );
+
+  const closeMenu = useCallback(() => showPopover(null), [showPopover]);
+
+  function toggle(popover: Exclude<OpenPopover, null>) {
+    showPopover(openPopover === popover ? null : popover);
+  }
 
   return (
     <div className="message-actions">
@@ -48,8 +64,8 @@ export function MessageActions({
         className="action-button"
         aria-label="Додати реакцію"
         aria-haspopup="dialog"
-        aria-expanded={isPickerOpen}
-        onClick={() => setPickerOpen(!isPickerOpen)}
+        aria-expanded={openPopover === 'reactions'}
+        onClick={() => toggle('reactions')}
       >
         <svg
           width="18"
@@ -66,7 +82,38 @@ export function MessageActions({
           <path d="M19 2v5M16.5 4.5h5" />
         </svg>
       </button>
-      {isPickerOpen && (
+      <button type="button" className="action-button" aria-label="Відповісти" onClick={onReply}>
+        <svg
+          width="18"
+          height="18"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M9 14 4 9l5-5" />
+          <path d="M4 9h10a6 6 0 0 1 6 6v4" />
+        </svg>
+      </button>
+      <button
+        ref={moreButtonRef}
+        type="button"
+        className="action-button"
+        aria-label="Ще дії"
+        aria-haspopup="menu"
+        aria-expanded={openPopover === 'menu'}
+        onClick={() => toggle('menu')}
+      >
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <circle cx="5" cy="12" r="1.8" />
+          <circle cx="12" cy="12" r="1.8" />
+          <circle cx="19" cy="12" r="1.8" />
+        </svg>
+      </button>
+      {openPopover === 'reactions' && (
         <ReactionPicker
           anchorRef={anchorRef}
           triggerRef={reactButtonRef}
@@ -79,6 +126,15 @@ export function MessageActions({
             closePicker(true);
           }}
           onClose={closePicker}
+        />
+      )}
+      {openPopover === 'menu' && (
+        <MessageMenu
+          anchorRef={anchorRef}
+          triggerRef={moreButtonRef}
+          alignEnd={isOwn}
+          items={menuItems}
+          onClose={closeMenu}
         />
       )}
     </div>

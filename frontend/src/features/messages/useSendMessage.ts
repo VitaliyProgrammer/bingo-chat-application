@@ -39,15 +39,18 @@ export function useSendMessage(chatId: number, currentUserId: number) {
     onSettled: () => queryClient.invalidateQueries({ queryKey: CHATS_QUERY_KEY }),
   });
 
-  return function send(content: string) {
+  return function send(content: string, replyToMessageId: number | null = null) {
     if (isSoundEnabled()) {
       playChirp();
     }
-    return mutation.mutateAsync({ chatId, content });
+    return mutation.mutateAsync({ chatId, content, replyToMessageId });
   };
 }
 
-function pendingMessage({ chatId, content }: NewMessage, senderId: number): ChatMessage {
+function pendingMessage(
+  { chatId, content, replyToMessageId }: NewMessage,
+  senderId: number,
+): ChatMessage {
   return {
     id: nextPendingId--,
     senderId,
@@ -57,7 +60,7 @@ function pendingMessage({ chatId, content }: NewMessage, senderId: number): Chat
     content,
     status: 'SENT',
     createdAt: serverDateTime(new Date()),
-    replyToMessageId: null,
+    replyToMessageId,
     isPinned: false,
     editedAt: null,
     reactions: [],
