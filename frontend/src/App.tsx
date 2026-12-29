@@ -3,6 +3,7 @@ import { useAuth } from './features/auth/useAuth';
 import { WelcomePage } from './features/auth/WelcomePage';
 import { AppShell } from './features/shell/AppShell';
 import { SessionQueryProvider } from './lib/query/SessionQueryProvider';
+import { RealtimeProvider } from './lib/realtime/RealtimeProvider';
 
 export function App() {
   const { state, logIn, register, startDemo, logOut } = useAuth();
@@ -20,7 +21,9 @@ export function App() {
       )}
       {state.status === 'authenticated' && (
         <SessionQueryProvider key={state.user.id}>
-          <AppShell user={state.user} onLogOut={logOut} />
+          <RealtimeProvider>
+            <AppShell user={state.user} onLogOut={logOut} />
+          </RealtimeProvider>
         </SessionQueryProvider>
       )}
     </>

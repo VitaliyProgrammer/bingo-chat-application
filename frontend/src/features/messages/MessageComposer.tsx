@@ -4,9 +4,16 @@ import { MESSAGE_MAX_LENGTH } from './messagesApi';
 interface MessageComposerProps {
   isDisabled: boolean;
   onSend: (content: string) => Promise<unknown>;
+  onTyping: () => void;
+  onTypingStop: () => void;
 }
 
-export function MessageComposer({ isDisabled, onSend }: MessageComposerProps) {
+export function MessageComposer({
+  isDisabled,
+  onSend,
+  onTyping,
+  onTypingStop,
+}: MessageComposerProps) {
   const [draft, setDraft] = useState('');
   const [hasFailed, setHasFailed] = useState(false);
   const content = draft.trim();
@@ -18,6 +25,7 @@ export function MessageComposer({ isDisabled, onSend }: MessageComposerProps) {
     }
     setDraft('');
     setHasFailed(false);
+    onTypingStop();
     onSend(content).catch(() => {
       setDraft((current) => current || content);
       setHasFailed(true);
@@ -53,7 +61,11 @@ export function MessageComposer({ isDisabled, onSend }: MessageComposerProps) {
             placeholder="Написати повідомлення"
             aria-keyshortcuts="Enter"
             className="field-sizing-content max-h-40 min-w-0 flex-1 resize-none bg-transparent py-1.5 text-ink outline-none placeholder:text-faint"
-            onChange={(event) => setDraft(event.target.value)}
+            onChange={(event) => {
+              setDraft(event.target.value);
+              onTyping();
+            }}
+            onBlur={onTypingStop}
             onKeyDown={handleKeyDown}
           />
         </label>

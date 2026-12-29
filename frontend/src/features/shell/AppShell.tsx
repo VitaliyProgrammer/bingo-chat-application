@@ -3,6 +3,7 @@ import { useRef, useState } from 'react';
 import type { CurrentUser } from '../auth/authApi';
 import { useChatList } from '../chats/useChatList';
 import { ChatWindow } from '../messages/ChatWindow';
+import { useMessageFeed } from '../realtime/useMessageFeed';
 import { AppMenu } from './AppMenu';
 import { ChatListPane } from './ChatListPane';
 import { EmptyChatState } from './EmptyChatState';
@@ -21,6 +22,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const listWidth = useListWidth(bodyRef);
   const [selectedChatId, setSelectedChatId] = useState<number | null>(null);
   const selectedChat = useChatList().data?.find((chat) => chat.chatId === selectedChatId);
+  useMessageFeed(selectedChat?.chatId ?? null);
 
   return (
     <div className="app-window">

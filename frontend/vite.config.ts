@@ -9,6 +9,9 @@ const dropBrowserOrigin: ProxyOptions['configure'] = (proxy) => {
   proxy.on('proxyReq', (proxyRequest) => {
     proxyRequest.removeHeader('origin');
   });
+  proxy.on('proxyReqWs', (proxyRequest) => {
+    proxyRequest.removeHeader('origin');
+  });
 };
 
 export default defineConfig({
@@ -28,6 +31,7 @@ export default defineConfig({
         ws: true,
         changeOrigin: true,
         rewrite: (path) => path.replace(/^\/ws/, '/websocket'),
+        configure: dropBrowserOrigin,
       },
     },
   },
