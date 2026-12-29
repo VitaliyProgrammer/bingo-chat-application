@@ -11,7 +11,9 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.dto.request.AddParticipantsRequestDto;
 import org.example.dto.request.GroupChatRequestDto;
+import org.example.dto.response.ChatDetailsResponseDto;
 import org.example.dto.response.ChatListItemResponseDto;
+import org.example.dto.response.ChatMemberResponseDto;
 import org.example.dto.response.ChatResponseDto;
 import org.example.entity.BlockedGroup;
 import org.example.entity.Chat;
@@ -477,6 +479,31 @@ public class ChatServiceImpl implements ChatService {
     }
 
     @Override
+    @Transactional(readOnly = true)
+    public ChatDetailsResponseDto getChatDetails(Long chatId) {
+
+        User currentUser = currentUserProvider.getAuthenticatedUser();
+
+        Locale locale = currentLocale();
+
+        Chat chat = getChatOrThrow(chatId);
+
+        boolean isMember = chat.getParticipants().stream()
+                .anyMatch(user -> user.getId().equals(currentUser.getId()));
+
+        if (!isMember) {
+            throw new ForbiddenActionException("You are not a participant of this chat!");
+        }
+
+        List<ChatMemberResponseDto> members = chat.getParticipants().stream()
+                .map(user -> toMember(chat, user, locale))
+                .sorted(memberComparator())
+                .toList();
+
+        return new ChatDetailsResponseDto(chat.getId(), chat.getCreatedAt(), members);
+    }
+
+    @Override
     @Transactional
     public ChatResponseDto createSelfChat() {
 
@@ -528,6 +555,30 @@ public class ChatServiceImpl implements ChatService {
                 .thenComparing(ChatListItemResponseDto::isOnline, Comparator.reverseOrder())
                 .thenComparing(ChatListItemResponseDto::lastActivityTime,
                         Comparator.nullsLast(Comparator.reverseOrder()));
+    }
+
+    private ChatMemberResponseDto toMember(Chat chat, User user, Locale locale) {
+
+        boolean isOnline = redisService.isUserOnline(user.getId());
+
+        return new ChatMemberResponseDto(
+                user.getId(),
+                user.fullName(),
+                user.getNickname(),
+                user.getAvatarUrl(),
+                isOnline,
+                getPresenceUser(user.getId(), isOnline, locale),
+                chat.getChatType() == ChatType.GROUP && user.getId().equals(chat.getOwnerId())
+        );
+    }
+
+    private Comparator<ChatMemberResponseDto> memberComparator() {
+
+        return Comparator
+                .comparing(ChatMemberResponseDto::isAdmin, Comparator.reverseOrder())
+                .thenComparing(ChatMemberResponseDto::isOnline, Comparator.reverseOrder())
+                .thenComparing(ChatMemberResponseDto::fullName,
+                        Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));
     }
 
     private String getPresenceUser(Long userId, boolean isOnline, Locale locale) {

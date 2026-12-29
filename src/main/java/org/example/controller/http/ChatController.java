@@ -7,6 +7,7 @@ import java.util.List;
 import lombok.RequiredArgsConstructor;
 import org.example.dto.request.AddParticipantsRequestDto;
 import org.example.dto.request.GroupChatRequestDto;
+import org.example.dto.response.ChatDetailsResponseDto;
 import org.example.dto.response.ChatListItemResponseDto;
 import org.example.dto.response.ChatResponseDto;
 import org.example.service.ChatService;
@@ -114,6 +115,15 @@ public class ChatController {
     public void openChat(@PathVariable Long chatId) {
 
         messageService.openChat(chatId);
+    }
+
+    @GetMapping("/{chatId}/details")
+    @ResponseStatus(HttpStatus.OK)
+    @Operation(summary = "Get chat details",
+            description = "Members of the chat with their presence, plus when it was created.")
+    public ChatDetailsResponseDto getChatDetails(@PathVariable Long chatId) {
+
+        return chatService.getChatDetails(chatId);
     }
 
     @GetMapping("/sidebar")

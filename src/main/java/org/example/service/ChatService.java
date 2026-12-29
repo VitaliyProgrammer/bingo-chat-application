@@ -3,6 +3,7 @@ package org.example.service;
 import java.util.List;
 import org.example.dto.request.AddParticipantsRequestDto;
 import org.example.dto.request.GroupChatRequestDto;
+import org.example.dto.response.ChatDetailsResponseDto;
 import org.example.dto.response.ChatListItemResponseDto;
 import org.example.dto.response.ChatResponseDto;
 import org.springframework.web.multipart.MultipartFile;
@@ -12,6 +13,8 @@ public interface ChatService {
     ChatResponseDto createPrivateChat(Long userId);
 
     List<ChatListItemResponseDto> getMyChatList();
+
+    ChatDetailsResponseDto getChatDetails(Long chatId);
 
     ChatResponseDto createSelfChat();
 
