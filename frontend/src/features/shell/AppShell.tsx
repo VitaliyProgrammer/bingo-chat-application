@@ -1,6 +1,8 @@
 import './AppShell.css';
 import { useRef, useState } from 'react';
 import type { CurrentUser } from '../auth/authApi';
+import { useChatList } from '../chats/useChatList';
+import { ChatWindow } from '../messages/ChatWindow';
 import { AppMenu } from './AppMenu';
 import { ChatListPane } from './ChatListPane';
 import { EmptyChatState } from './EmptyChatState';
@@ -18,6 +20,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const listWidth = useListWidth(bodyRef);
   const [selectedChatId, setSelectedChatId] = useState<number | null>(null);
+  const selectedChat = useChatList().data?.find((chat) => chat.chatId === selectedChatId);
 
   return (
     <div className="app-window">
@@ -48,7 +51,11 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
           onReset={listWidth.reset}
         />
         <main className="app-main">
-          <EmptyChatState />
+          {selectedChat ? (
+            <ChatWindow key={selectedChat.chatId} chat={selectedChat} currentUserId={user.id} />
+          ) : (
+            <EmptyChatState />
+          )}
         </main>
         <div
           aria-hidden="true"

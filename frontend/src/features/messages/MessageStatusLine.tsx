@@ -1,0 +1,46 @@
+import type { ChatMessage } from './messagesApi';
+
+export function MessageStatusLine({ message }: { message: ChatMessage }) {
+  if (message.isPending) {
+    return <span className="pr-1 text-small font-semibold text-muted">Надсилаємо…</span>;
+  }
+  if (message.status === 'READ') {
+    return (
+      <span className="inline-flex items-center gap-1.5 pr-1 text-small font-semibold text-seen">
+        <svg
+          width="18.5"
+          height="18.5"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="2"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+        >
+          <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
+          <circle cx="12" cy="12" r="3" />
+        </svg>
+        Прочитано
+      </span>
+    );
+  }
+  return (
+    <span className="inline-flex items-center gap-1.5 pr-1 text-small font-semibold text-delivered">
+      <svg
+        width="18.5"
+        height="18.5"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="2.6"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+      >
+        <path d="M5 12.5l4.5 4.5L19 7.5" />
+      </svg>
+      {message.status === 'DELIVERED' ? 'Доставлено' : 'Надіслано'}
+    </span>
+  );
+}

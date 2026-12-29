@@ -11,6 +11,12 @@ const dateFormat = new Intl.DateTimeFormat(LOCALE, {
   year: '2-digit',
 });
 const relativeDays = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' });
+const dayMonthFormat = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long' });
+const fullDateFormat = new Intl.DateTimeFormat(LOCALE, {
+  day: 'numeric',
+  month: 'long',
+  year: 'numeric',
+});
 
 export function parseServerDateTime(value: string | null | undefined) {
   if (!value || !SERVER_DATE_TIME.test(value)) {
@@ -32,6 +38,30 @@ export function formatChatTime(date: Date, now = new Date()) {
     return weekdayFormat.format(date);
   }
   return dateFormat.format(date);
+}
+
+export function formatMessageTime(date: Date) {
+  return timeFormat.format(date);
+}
+
+export function formatDayLabel(date: Date, now = new Date()) {
+  const daysAgo = calendarDaysBetween(date, now);
+
+  if (daysAgo <= 1) {
+    return capitalize(relativeDays.format(-Math.max(daysAgo, 0), 'day'));
+  }
+  if (date.getFullYear() === now.getFullYear()) {
+    return dayMonthFormat.format(date);
+  }
+  return fullDateFormat.format(date);
+}
+
+export function localDayKey(date: Date) {
+  return `${date.getFullYear()}-${date.getMonth() + 1}-${date.getDate()}`;
+}
+
+function capitalize(text: string) {
+  return text.charAt(0).toLocaleUpperCase(LOCALE) + text.slice(1);
 }
 
 function calendarDaysBetween(from: Date, to: Date) {

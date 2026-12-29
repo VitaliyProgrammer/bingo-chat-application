@@ -5,12 +5,22 @@ import { renderWithQuery } from '../../test/renderWithQuery';
 import type { CurrentUser } from '../auth/authApi';
 import { fetchChatList } from '../chats/chatsApi';
 import { GROUP_CHAT, OLENA_CHAT } from '../chats/testChats';
+import { fetchMessagePage, markChatOpened } from '../messages/messagesApi';
+import { messagePage } from '../messages/testMessages';
 import { AppShell } from './AppShell';
 
 vi.mock('../chats/chatsApi', () => ({ fetchChatList: vi.fn() }));
+vi.mock('../messages/messagesApi', () => ({
+  fetchMessagePage: vi.fn(),
+  markChatOpened: vi.fn(),
+  sendMessage: vi.fn(),
+  MESSAGE_MAX_LENGTH: 2000,
+}));
 
 beforeEach(() => {
   vi.mocked(fetchChatList).mockResolvedValue([GROUP_CHAT, OLENA_CHAT]);
+  vi.mocked(fetchMessagePage).mockResolvedValue(messagePage([]));
+  vi.mocked(markChatOpened).mockResolvedValue(undefined);
 });
 
 const VITALIY: CurrentUser = {
@@ -83,15 +93,17 @@ describe('AppShell', () => {
     expect(screen.getByText('ВП')).toBeInTheDocument();
   });
 
-  it('highlights the chosen chat and goes back home from the logo', async () => {
+  it('opens the chosen chat and goes back home from the logo', async () => {
     const { user } = renderShell();
     const olena = await screen.findByRole('button', { name: /^Олена Коваль/ });
 
     await user.click(olena);
     expect(olena).toHaveAttribute('aria-current', 'true');
+    expect(screen.getByRole('region', { name: 'Чат: Олена Коваль' })).toBeInTheDocument();
 
     await user.click(screen.getByRole('button', { name: 'BingoChat: на головний екран' }));
     expect(olena).not.toHaveAttribute('aria-current');
+    expect(screen.getByRole('heading', { name: 'Обери чат або почни нову розмову' })).toBeVisible();
   });
 
   it('logs out from the menu', async () => {

@@ -96,10 +96,10 @@ function ChatListSkeleton() {
 function ChatListError({ onRetry }: { onRetry: () => void }) {
   return (
     <div role="alert" className="grid justify-items-center gap-3 px-7 py-6 text-center">
-      <p className="m-0 text-preview text-muted">Не вдалося завантажити чати.</p>
+      <p className="m-0 text-label text-muted">Не вдалося завантажити чати.</p>
       <button
         type="button"
-        className="glass-chip rounded-full px-4 py-2 text-small font-semibold text-ink"
+        className="glass-chip rounded-full px-4 py-2 text-hint font-semibold text-ink"
         onClick={onRetry}
       >
         Спробувати ще

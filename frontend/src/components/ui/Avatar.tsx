@@ -6,7 +6,7 @@ import { initialsOf } from '../../lib/names';
 export type AvatarColor = 'theme' | 'muted' | 'personal';
 
 const THEME_GRADIENT = 'linear-gradient(135deg, var(--fill-start), var(--fill-end))';
-const MUTED_GRADIENT = 'linear-gradient(135deg, #3a3f5c, #1d2033)';
+const MUTED_GRADIENT = 'linear-gradient(135deg, #6b7299, #444a6c)';
 const PERSONAL_GRADIENTS = [
   'linear-gradient(135deg, #12b89a, #0b6e8c)',
   'linear-gradient(135deg, #f5a524, #c2610c)',

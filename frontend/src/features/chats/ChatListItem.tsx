@@ -1,14 +1,8 @@
-import { Avatar, type AvatarColor } from '../../components/ui/Avatar';
 import { UnreadBadge } from '../../components/ui/UnreadBadge';
 import { formatChatTime, parseServerDateTime } from '../../lib/dates';
+import { ChatAvatar } from './ChatAvatar';
 import type { ChatSummary } from './chatsApi';
-import { chatKind, chatTitle, type ChatKind } from './chatView';
-
-const AVATAR_COLOR: Record<ChatKind, AvatarColor> = {
-  notes: 'muted',
-  group: 'theme',
-  person: 'personal',
-};
+import { chatTitle, isChatOnline } from './chatView';
 
 interface ChatListItemProps {
   chat: ChatSummary;
@@ -17,10 +11,9 @@ interface ChatListItemProps {
 }
 
 export function ChatListItem({ chat, isSelected, onSelect }: ChatListItemProps) {
-  const kind = chatKind(chat);
   const title = chatTitle(chat);
   const lastActivity = parseServerDateTime(chat.lastActivityTime);
-  const isOnline = kind === 'person' && chat.isOnline;
+  const isOnline = isChatOnline(chat);
 
   return (
     <li>
@@ -30,13 +23,7 @@ export function ChatListItem({ chat, isSelected, onSelect }: ChatListItemProps) 
         className="chat-list-item"
         onClick={() => onSelect(chat.chatId)}
       >
-        <Avatar
-          name={title}
-          imageUrl={kind === 'notes' ? null : chat.avatarUrl}
-          shape={kind === 'person' ? 'round' : 'square'}
-          color={AVATAR_COLOR[kind]}
-          isOnline={isOnline}
-        />
+        <ChatAvatar chat={chat} />
         <span className="grid min-w-0 flex-1 gap-0.5">
           <span className="flex items-center justify-between gap-2">
             <span className="truncate font-[650]">{title}</span>

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { formatChatTime, parseServerDateTime } from './dates';
+import { formatChatTime, formatDayLabel, parseServerDateTime } from './dates';
 
 const NOW = new Date(2026, 11, 29, 15, 30);
 
@@ -31,5 +31,17 @@ describe('formatChatTime', () => {
 
   it('shows the date for older chats', () => {
     expect(formatChatTime(new Date(2026, 9, 2, 12, 0), NOW)).toBe('02.10.26');
+  });
+});
+
+describe('formatDayLabel', () => {
+  it('names today and yesterday', () => {
+    expect(formatDayLabel(new Date(2026, 11, 29, 8, 0), NOW)).toBe('Сьогодні');
+    expect(formatDayLabel(new Date(2026, 11, 28, 23, 0), NOW)).toBe('Учора');
+  });
+
+  it('shows the day and month this year and adds the year before that', () => {
+    expect(formatDayLabel(new Date(2026, 11, 24, 12, 0), NOW)).toBe('24 грудня');
+    expect(formatDayLabel(new Date(2025, 4, 3, 12, 0), NOW)).toBe('3 травня 2025 р.');
   });
 });
