@@ -7,5 +7,6 @@ public enum OutboxEventStatus {
     MESSAGE_REMINDED,
     MESSAGE_EDITED,
     MESSAGE_PINNED,
-    MESSAGE_REACTED
+    MESSAGE_REACTED,
+    MESSAGE_DELETED
 }

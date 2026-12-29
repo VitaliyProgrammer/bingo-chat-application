@@ -9,6 +9,7 @@ import static org.mockito.Mockito.when;
 import java.util.List;
 import java.util.Map;
 import org.example.dto.response.MessageResponseDto;
+import org.example.event.MessageDeletedEvent;
 import org.example.event.MessageSentEvent;
 import org.example.service.PushNotificationService;
 import org.example.service.RedisService;
@@ -52,5 +53,15 @@ class MessageEventListenerTest {
         verify(messagingTemplate).convertAndSendToUser("9", "/queue/messages", message);
         verify(messagingTemplate, never())
                 .convertAndSendToUser(eq("1"), eq("/queue/messages"), any(Object.class));
+    }
+
+    @Test
+    void handleMessageDeleted_notifiesChat() {
+        when(redisService.setIfAbsent(any(), any(), any())).thenReturn(true);
+
+        listener.handleMessageDeleted(new MessageDeletedEvent(CHAT_ID, 100L));
+
+        verify(messagingTemplate).convertAndSend("/topic/chat/30",
+                Map.of("type", "DELETED", "chatId", CHAT_ID, "messageId", 100L));
     }
 }

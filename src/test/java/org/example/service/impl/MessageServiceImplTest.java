@@ -24,6 +24,7 @@ import org.example.entity.Message;
 import org.example.entity.MessageReaction;
 import org.example.entity.User;
 import org.example.entity.type.ChatType;
+import org.example.event.MessageDeletedEvent;
 import org.example.exception.BadRequestException;
 import org.example.exception.ForbiddenActionException;
 import org.example.mapper.MessageMapper;
@@ -215,6 +216,26 @@ MessageServiceImplTest {
                 .isInstanceOf(ForbiddenActionException.class);
 
         verify(messageRepository, never()).save(any());
+    }
+
+    @Test
+    void deleteMessage_ownMessage_notifiesChat() {
+        message.setSender(currentUser);
+
+        messageService.deleteMessage(MESSAGE_ID);
+
+        verify(messageRepository).delete(message);
+        verify(outBoxEventFactory).messageDeleted(new MessageDeletedEvent(CHAT_ID, MESSAGE_ID));
+    }
+
+    @Test
+    void deleteMessage_foreignMessage_throwsForbidden() {
+        message.setSender(user(7L));
+
+        assertThatThrownBy(() -> messageService.deleteMessage(MESSAGE_ID))
+                .isInstanceOf(ForbiddenActionException.class);
+
+        verify(messageRepository, never()).delete(any(Message.class));
     }
 
     @Test
