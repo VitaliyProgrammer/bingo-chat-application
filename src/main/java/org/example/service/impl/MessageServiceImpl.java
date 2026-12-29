@@ -139,6 +139,8 @@ public class MessageServiceImpl implements MessageService {
 
         message.setEditedAt(LocalDateTime.now());
 
+        refreshChatPreview(message.getChat());
+
         MessageResponseDto response = messageMapper.toDto(message);
 
         outboxEventPublisher.publish(outBoxEventFactory.messageEdited(
@@ -246,6 +248,8 @@ public class MessageServiceImpl implements MessageService {
         validateMessageOwner(message, user);
 
         messageRepository.delete(message);
+
+        refreshChatPreview(message.getChat());
 
         outboxEventPublisher.publish(outBoxEventFactory.messageDeleted(
                 new MessageDeletedEvent(message.getChat().getId(), messageId)
@@ -428,6 +432,15 @@ public class MessageServiceImpl implements MessageService {
                 .map(entry -> new ReactionSummaryDto(entry.getKey(), entry.getValue().size(),
                         entry.getValue()))
                 .toList();
+    }
+
+    private void refreshChatPreview(Chat chat) {
+
+        String previewText = messageRepository.findFirstByChat_IdOrderBySequenceDesc(chat.getId())
+                .map(Message::getContent)
+                .orElse(null);
+
+        chat.setLastMessageText(previewText);
     }
 
     private MessageResponseDto sendMessageInternal(MessageRequestDto request, User senderUser) {

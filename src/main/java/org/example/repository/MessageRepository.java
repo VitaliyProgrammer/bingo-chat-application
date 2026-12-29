@@ -1,6 +1,7 @@
 package org.example.repository;
 
 import java.util.List;
+import java.util.Optional;
 import org.example.entity.Message;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
@@ -31,6 +32,8 @@ public interface MessageRepository extends JpaRepository<Message, Long> {
     Page<Message> findAllByChatIdOrdered(Long chatId, Pageable pageable);
 
     List<Message> findAllByChatIdAndIsPinnedTrue(Long chatId);
+
+    Optional<Message> findFirstByChat_IdOrderBySequenceDesc(Long chatId);
 
     @Query(value = "SELECT id FROM messages WHERE id = :messageId FOR UPDATE", nativeQuery = true)
     Long lockMessageForUpdate(@Param("messageId") Long messageId);

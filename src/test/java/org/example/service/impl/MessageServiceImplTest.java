@@ -240,6 +240,30 @@ MessageServiceImplTest {
     }
 
     @Test
+    void deleteMessage_latestMessage_showsPreviousInPreview() {
+        message.setSender(currentUser);
+        Message previous = new Message();
+        previous.setContent("Earlier");
+        when(messageRepository.findFirstByChat_IdOrderBySequenceDesc(CHAT_ID))
+                .thenReturn(Optional.of(previous));
+
+        messageService.deleteMessage(MESSAGE_ID);
+
+        assertThat(message.getChat().getLastMessageText()).isEqualTo("Earlier");
+    }
+
+    @Test
+    void editMessage_latestMessage_updatesPreview() {
+        message.setSender(currentUser);
+        when(messageRepository.findFirstByChat_IdOrderBySequenceDesc(CHAT_ID))
+                .thenReturn(Optional.of(message));
+
+        messageService.editMessage(MESSAGE_ID, "Edited");
+
+        assertThat(message.getChat().getLastMessageText()).isEqualTo("Edited");
+    }
+
+    @Test
     void deleteMessage_foreignMessage_throwsForbidden() {
         message.setSender(user(7L));
 
