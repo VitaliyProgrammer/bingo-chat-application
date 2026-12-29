@@ -91,6 +91,15 @@ public class MessageController {
         return messageService.pinMessage(id);
     }
 
+    @DeleteMapping("/{id}/pin")
+    @ResponseStatus(HttpStatus.OK)
+    @Operation(summary = "Unpin message",
+            description = "Unpin a message in the chat")
+    public MessageResponseDto unpinMessage(@PathVariable Long id) {
+
+        return messageService.unpinMessage(id);
+    }
+
     @PostMapping("/{id}/reactions")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Add or replace reaction",

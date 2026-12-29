@@ -33,6 +33,8 @@ public interface MessageService {
 
     MessageResponseDto pinMessage(Long messageId);
 
+    MessageResponseDto unpinMessage(Long messageId);
+
     MessageResponseDto setReminder(Long messageId, MessageReminderRequestDto request);
 
     MessageResponseDto addReaction(Long messageId, ReactionRequestDto request);

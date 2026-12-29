@@ -1,5 +1,6 @@
 package org.example.service.impl;
 
+import static org.assertj.core.api.Assertions.assertThat;
 import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
@@ -216,6 +217,16 @@ MessageServiceImplTest {
                 .isInstanceOf(ForbiddenActionException.class);
 
         verify(messageRepository, never()).save(any());
+    }
+
+    @Test
+    void unpinMessage_clearsPin() {
+        message.setIsPinned(true);
+
+        messageService.unpinMessage(MESSAGE_ID);
+
+        assertThat(message.getIsPinned()).isFalse();
+        verify(outBoxEventFactory).messagePinned(any());
     }
 
     @Test
