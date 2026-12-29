@@ -2,6 +2,10 @@ import './ChatWindow.css';
 import type { CurrentUser } from '../auth/authApi';
 import type { ChatSummary } from '../chats/chatsApi';
 import { chatKind, chatTitle } from '../chats/chatView';
+import { TypingIndicator } from '../realtime/TypingIndicator';
+import { useChatTopic } from '../realtime/useChatTopic';
+import { useTypingIndicator } from '../realtime/useTypingIndicator';
+import { useTypingNotifier } from '../realtime/useTypingNotifier';
 import { ChatHeader } from './ChatHeader';
 import { MessageComposer } from './MessageComposer';
 import { MessageFeed } from './MessageFeed';
@@ -18,7 +22,10 @@ export function ChatWindow({ chat, currentUser }: ChatWindowProps) {
   const currentUserId = currentUser.id;
   const history = useChatMessages(chat.chatId);
   const send = useSendMessage(chat.chatId, currentUserId);
+  const typingNames = useTypingIndicator(chat.chatId, currentUserId);
+  const typing = useTypingNotifier(chat.chatId);
   useMarkChatOpened(chat.chatId);
+  useChatTopic(chat.chatId);
 
   return (
     <section aria-label={`Чат: ${chatTitle(chat)}`} className="flex min-h-0 flex-1 flex-col">
@@ -50,7 +57,13 @@ export function ChatWindow({ chat, currentUser }: ChatWindowProps) {
           onLoadOlder={() => void history.fetchNextPage()}
         />
       )}
-      <MessageComposer isDisabled={!history.isSuccess} onSend={send} />
+      <TypingIndicator names={typingNames} />
+      <MessageComposer
+        isDisabled={!history.isSuccess}
+        onSend={send}
+        onTyping={typing.noteTyping}
+        onTypingStop={typing.stopTyping}
+      />
     </section>
   );
 }

@@ -1,4 +1,5 @@
-const NOTE = { E6: 1318.51, A6: 1760 };
+const NOTE = { C6: 1046.5, E6: 1318.51, A6: 1760 };
+const MARIMBA_OVERTONE = 3.98;
 const MASTER_VOLUME = 0.5;
 const SILENCE = 0.0001;
 const RELEASE_TAIL_SECONDS = 0.05;
@@ -16,6 +17,21 @@ let output: GainNode | null = null;
 export function playChirp() {
   playTone(NOTE.E6, { duration: 0.09, peakVolume: 0.2 });
   playTone(NOTE.A6, { startDelay: 0.075, duration: 0.12, peakVolume: 0.2 });
+}
+
+export function playDing() {
+  playMalletNote(NOTE.C6, 0);
+  playMalletNote(NOTE.E6, 0.12);
+}
+
+function playMalletNote(frequency: number, startDelay: number) {
+  playTone(frequency, { startDelay, duration: 0.45, peakVolume: 0.24, attack: 0.003 });
+  playTone(frequency * MARIMBA_OVERTONE, {
+    startDelay,
+    duration: 0.08,
+    peakVolume: 0.084,
+    attack: 0.002,
+  });
 }
 
 function playTone(
