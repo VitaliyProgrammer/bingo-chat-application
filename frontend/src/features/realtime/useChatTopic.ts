@@ -39,7 +39,8 @@ export function useChatTopic(chatId: number) {
           return removeMessage(pages, event.messageId);
       }
     });
-    if ('type' in event && event.type === 'DELETED') {
+    const changesPreview = 'type' in event ? event.type === 'DELETED' : event.editedAt !== null;
+    if (changesPreview) {
       void queryClient.invalidateQueries({ queryKey: CHATS_QUERY_KEY });
     }
   });

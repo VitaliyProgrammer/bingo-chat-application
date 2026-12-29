@@ -25,7 +25,10 @@ export function useMessageActions(chatId: number) {
 
   const edit = useMutation({
     mutationFn: ({ messageId, content }: MessageEdit) => editMessage(messageId, content),
-    onSuccess: storeMessage,
+    onSuccess: (message) => {
+      storeMessage(message);
+      void queryClient.invalidateQueries({ queryKey: CHATS_QUERY_KEY });
+    },
   });
 
   const remove = useMutation({
