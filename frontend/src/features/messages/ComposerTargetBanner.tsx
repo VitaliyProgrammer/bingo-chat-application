@@ -31,7 +31,7 @@ export function ComposerTargetBanner({ target, onCancel }: ComposerTargetBannerP
         )}
       </svg>
       <p className="m-0 grid min-w-0 flex-1">
-        <b className="truncate text-small font-semibold text-accent-text">
+        <b className="truncate text-preview font-semibold text-accent-text">
           {isEdit ? 'Редагування' : `Відповідь · ${target.message.senderName}`}
         </b>
         <span className="truncate text-preview text-muted">{snippet(target.message.content)}</span>
