@@ -14,7 +14,7 @@ export function ChatFilterBar({ value, unreadChatCount, onChange }: ChatFilterBa
           key={filter.id}
           type="button"
           aria-pressed={filter.id === value}
-          className="rounded-full border border-transparent px-3.25 py-1.75 text-small font-semibold text-muted transition-colors aria-pressed:border-border aria-pressed:bg-glass-active aria-pressed:text-ink"
+          className="rounded-full border border-transparent px-3.25 py-1.75 text-label font-semibold text-muted transition-colors aria-pressed:border-border aria-pressed:bg-glass-active aria-pressed:text-ink"
           onClick={() => onChange(filter.id)}
         >
           {filter.id === 'unread' && unreadChatCount > 0
