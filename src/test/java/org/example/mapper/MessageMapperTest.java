@@ -39,6 +39,18 @@ class MessageMapperTest {
         assertThat(messageMapper.toDto(message).isSenderAdmin()).isFalse();
     }
 
+    @Test
+    void message_carriesSenderFullName() {
+
+        User sender = user(OTHER_USER_ID);
+        sender.setFirstName("Olena");
+        sender.setLastName("Koval");
+
+        Message message = message(chat(ChatType.GROUP, OWNER_ID), sender);
+
+        assertThat(messageMapper.toDto(message).senderName()).isEqualTo("Olena Koval");
+    }
+
     private Chat chat(ChatType type, Long ownerId) {
 
         Chat chat = new Chat();
