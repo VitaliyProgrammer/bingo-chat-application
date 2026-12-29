@@ -247,6 +247,7 @@ public class MessageServiceImpl implements MessageService {
     }
 
     @Override
+    @Transactional(readOnly = true)
     public MessagePageResponseDto getChatMessages(Long chatId, int page, int size) {
 
         User currentUser = currentUserProvider.getAuthenticatedUser();
