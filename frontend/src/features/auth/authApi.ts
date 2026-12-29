@@ -15,6 +15,7 @@ export interface CurrentUser {
   nickName: string;
   email: string;
   avatarUrl: string | null;
+  demo: boolean;
 }
 
 export async function logIn(values: LoginValues) {

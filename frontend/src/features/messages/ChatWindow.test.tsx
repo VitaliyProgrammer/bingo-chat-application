@@ -3,6 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { playChirp } from '../../lib/sounds/brandSounds';
 import { renderWithQuery } from '../../test/renderWithQuery';
+import type { CurrentUser } from '../auth/authApi';
 import { GROUP_CHAT, OLENA_CHAT } from '../chats/testChats';
 import { ChatWindow } from './ChatWindow';
 import { fetchMessagePage, markChatOpened, sendMessage } from './messagesApi';
@@ -17,6 +18,15 @@ vi.mock('./messagesApi', async (importOriginal) => ({
 vi.mock('../../lib/sounds/brandSounds', () => ({ playChirp: vi.fn() }));
 
 const CURRENT_USER_ID = 1;
+const VITALIY: CurrentUser = {
+  id: CURRENT_USER_ID,
+  firstName: 'Віталій',
+  lastName: 'Петренко',
+  nickName: 'vitaliy.dev',
+  email: 'vitaliy@example.com',
+  avatarUrl: null,
+  demo: false,
+};
 const FROM_OLENA = chatMessage({ id: 10, senderId: 7, content: 'Привіт! Як справи?' });
 const MY_REPLY = chatMessage({
   id: 11,
@@ -33,9 +43,9 @@ beforeEach(() => {
   vi.mocked(fetchMessagePage).mockResolvedValue(messagePage([MY_REPLY, FROM_OLENA]));
 });
 
-function renderWindow(chat = OLENA_CHAT) {
+function renderWindow(chat = OLENA_CHAT, currentUser = VITALIY) {
   const user = userEvent.setup();
-  renderWithQuery(<ChatWindow chat={chat} currentUserId={CURRENT_USER_ID} />);
+  renderWithQuery(<ChatWindow chat={chat} currentUser={currentUser} />);
   return { user, field: screen.getByRole('textbox', { name: 'Повідомлення' }) };
 }
 
@@ -128,5 +138,13 @@ describe('ChatWindow', () => {
     renderWindow();
 
     expect(await screen.findByText('Повідомлень ще немає. Напишіть першим!')).toBeInTheDocument();
+  });
+
+  it('shows a demo visitor their own name in the demo room', async () => {
+    renderWindow(GROUP_CHAT, { ...VITALIY, lastName: 'Демо', demo: true });
+
+    expect(screen.getByRole('heading', { level: 2, name: 'Віталій Демо' })).toBeInTheDocument();
+    expect(screen.getByText(GROUP_CHAT.userName)).toBeInTheDocument();
+    await screen.findAllByRole('listitem');
   });
 });

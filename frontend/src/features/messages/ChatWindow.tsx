@@ -1,4 +1,5 @@
 import './ChatWindow.css';
+import type { CurrentUser } from '../auth/authApi';
 import type { ChatSummary } from '../chats/chatsApi';
 import { chatKind, chatTitle } from '../chats/chatView';
 import { ChatHeader } from './ChatHeader';
@@ -10,17 +11,18 @@ import { useSendMessage } from './useSendMessage';
 
 interface ChatWindowProps {
   chat: ChatSummary;
-  currentUserId: number;
+  currentUser: CurrentUser;
 }
 
-export function ChatWindow({ chat, currentUserId }: ChatWindowProps) {
+export function ChatWindow({ chat, currentUser }: ChatWindowProps) {
+  const currentUserId = currentUser.id;
   const history = useChatMessages(chat.chatId);
   const send = useSendMessage(chat.chatId, currentUserId);
   useMarkChatOpened(chat.chatId);
 
   return (
     <section aria-label={`Чат: ${chatTitle(chat)}`} className="flex min-h-0 flex-1 flex-col">
-      <ChatHeader chat={chat} />
+      <ChatHeader chat={chat} currentUser={currentUser} />
       {history.isPending && (
         <p role="status" className="m-0 grid flex-1 place-items-center text-muted">
           Завантажуємо повідомлення…

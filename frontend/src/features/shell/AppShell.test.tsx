@@ -30,6 +30,7 @@ const VITALIY: CurrentUser = {
   nickName: 'vitaliy.dev',
   email: 'vitaliy@example.com',
   avatarUrl: null,
+  demo: false,
 };
 
 function renderShell(onLogOut = vi.fn(() => Promise.resolve())) {
