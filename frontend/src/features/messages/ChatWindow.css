@@ -21,6 +21,7 @@
 }
 
 .message-stack {
+  position: relative;
   display: grid;
   gap: 6px;
   min-width: 0;
@@ -79,6 +80,303 @@
   line-height: 1.5;
   white-space: pre-wrap;
   overflow-wrap: anywhere;
+}
+
+.message-actions {
+  position: absolute;
+  top: 50%;
+  z-index: 2;
+  display: flex;
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--base) 65%, transparent);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-50%);
+  transition: opacity 0.15s;
+}
+
+.message-row[data-own='false'] .message-actions {
+  left: calc(100% + 12px);
+}
+
+.message-row[data-own='true'] .message-actions {
+  right: calc(100% + 12px);
+}
+
+.message-row:hover .message-actions,
+.message-row:focus-within .message-actions,
+.message-row[data-picking='true'] .message-actions {
+  opacity: 1;
+  pointer-events: auto;
+}
+
+.action-button {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 50%;
+  color: var(--muted);
+  background: transparent;
+  cursor: pointer;
+}
+
+.action-button:hover,
+.action-button[aria-expanded='true'] {
+  color: var(--ink);
+  background: var(--glass-active);
+}
+
+.action-button[aria-expanded='true'] {
+  color: var(--accent-text);
+}
+
+.message-reactions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.reaction-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  height: 28px;
+  padding: 0 10px 0 7px;
+  border: 0;
+  border-radius: 999px;
+  font-size: var(--text-small);
+  font-weight: 700;
+  cursor: pointer;
+  animation: reaction-pop 0.32s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.reaction-emoji {
+  font-size: 16px;
+  line-height: 1;
+}
+
+.message-row[data-own='false'] .reaction-chip {
+  color: var(--ink);
+  background: var(--reaction-in);
+}
+
+.message-row[data-own='false'] .reaction-chip[data-mine='true'] {
+  color: var(--on-fill);
+  background: linear-gradient(135deg, var(--fill-start), var(--fill-end));
+  box-shadow: 0 4px 12px -6px color-mix(in srgb, var(--glow) 55%, transparent);
+}
+
+.message-row[data-own='true'] .reaction-chip {
+  color: var(--on-fill);
+  background: var(--reaction-own);
+}
+
+.message-row[data-own='true'] .reaction-chip[data-mine='true'] {
+  color: var(--fill-start);
+  background: var(--on-fill);
+  box-shadow: 0 4px 12px -6px rgba(0, 0, 0, 0.4);
+}
+
+@keyframes reaction-pop {
+  from {
+    opacity: 0;
+    transform: scale(0.4);
+  }
+}
+
+.reaction-picker {
+  position: fixed;
+  z-index: 50;
+  padding: 6px;
+  border: 1px solid var(--border);
+  border-radius: 22px;
+  background: color-mix(in srgb, var(--base) 72%, transparent);
+  box-shadow:
+    inset 0 1px 0 var(--border-highlight),
+    0 20px 44px -14px rgba(0, 0, 0, 0.65),
+    0 0 0 1px color-mix(in srgb, var(--glow) 18%, transparent);
+  backdrop-filter: blur(22px) saturate(150%);
+  animation: picker-in 0.16s ease-out;
+}
+
+[data-tone='light'] .reaction-picker {
+  background: rgba(255, 255, 255, 0.82);
+}
+
+.reaction-picker[data-side='bottom'] {
+  animation-name: picker-in-down;
+}
+
+@keyframes picker-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+}
+
+@keyframes picker-in-down {
+  from {
+    opacity: 0;
+    transform: translateY(-6px) scale(0.97);
+  }
+}
+
+.reaction-picker[data-mode='quick'] {
+  display: flex;
+  align-items: center;
+  gap: 2px;
+  border-radius: 999px;
+}
+
+.reaction-picker[data-mode='full'] {
+  display: grid;
+  gap: 8px;
+  width: 372px;
+  padding: 10px;
+}
+
+.picker-emoji,
+.picker-expand {
+  display: grid;
+  place-items: center;
+  width: 38px;
+  height: 38px;
+  border: 0;
+  border-radius: 50%;
+  background: transparent;
+  font-size: 22px;
+  line-height: 1;
+  cursor: pointer;
+  transition:
+    transform 0.14s,
+    background 0.14s;
+}
+
+.picker-expand {
+  color: var(--muted);
+}
+
+.picker-emoji:hover,
+.picker-emoji:focus-visible,
+.picker-expand:hover {
+  outline: none;
+  background: var(--glass-active);
+  transform: scale(1.2);
+}
+
+.picker-emoji[data-picked='true'] {
+  background: var(--glass-active);
+  box-shadow: inset 0 0 0 1.5px color-mix(in srgb, var(--glow) 65%, transparent);
+}
+
+.picker-emoji[aria-disabled='true'] {
+  opacity: 0.28;
+  cursor: not-allowed;
+  transform: none;
+}
+
+.picker-search {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  padding: 9px 12px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--muted);
+  background: var(--glass-chip);
+}
+
+.picker-search input {
+  flex: 1;
+  min-width: 0;
+  border: 0;
+  outline: 0;
+  color: var(--ink);
+  background: transparent;
+  font-size: var(--text-hint);
+}
+
+.picker-search input::placeholder {
+  color: var(--faint);
+}
+
+.picker-tabs {
+  display: flex;
+  justify-content: space-between;
+  gap: 2px;
+}
+
+.picker-tab {
+  width: 40px;
+  height: 34px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  font-size: 18px;
+  opacity: 0.6;
+  cursor: pointer;
+}
+
+.picker-tab[aria-selected='true'] {
+  background: var(--glass-active);
+  box-shadow: inset 0 -2px 0 var(--glow);
+  opacity: 1;
+}
+
+.picker-title {
+  margin: 0;
+  padding: 0 4px;
+  color: var(--muted);
+  font-size: var(--text-kbd);
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.picker-note {
+  margin: 0;
+  padding: 6px 8px;
+  border-radius: 10px;
+  color: var(--muted);
+  background: var(--glass-chip);
+  font-size: var(--text-meta);
+}
+
+.picker-grid {
+  display: grid;
+  grid-template-columns: repeat(8, minmax(0, 1fr));
+  gap: 2px;
+  max-height: 236px;
+  padding-right: 4px;
+  overflow: hidden auto;
+}
+
+.picker-grid .picker-emoji {
+  width: 100%;
+  height: 40px;
+  border-radius: 12px;
+}
+
+.picker-empty {
+  grid-column: 1 / -1;
+  margin: 0;
+  padding: 18px 0;
+  color: var(--muted);
+  text-align: center;
+  font-size: var(--text-hint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reaction-chip,
+  .reaction-picker {
+    animation: none;
+  }
 }
 
 .typing-line {

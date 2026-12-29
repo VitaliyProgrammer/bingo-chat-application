@@ -60,6 +60,7 @@ function pendingMessage({ chatId, content }: NewMessage, senderId: number): Chat
     replyToMessageId: null,
     isPinned: false,
     editedAt: null,
+    reactions: [],
     isPending: true,
   };
 }
