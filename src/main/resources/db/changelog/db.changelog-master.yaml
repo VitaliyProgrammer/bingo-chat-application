@@ -43,3 +43,5 @@ databaseChangeLog:
       file: db/changelog/changes/023-add-user-preferred-language.yaml
   - include:
       file: db/changelog/changes/024-add-demo-accounts.yaml
+  - include:
+      file: db/changelog/changes/025-seed-demo-room-cast.yaml

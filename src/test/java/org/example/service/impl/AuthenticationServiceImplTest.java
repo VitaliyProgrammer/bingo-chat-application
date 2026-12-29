@@ -211,4 +211,39 @@ class AuthenticationServiceImplTest {
         assertThat(demoUser.getDemoExpiresAt())
                 .isBetween(LocalDateTime.now().plusHours(23), LocalDateTime.now().plusHours(25));
     }
+
+    @Test
+    void startDemo_fullRoom_oldestVisitorLeaves() {
+
+        Role userRole = new Role();
+        userRole.setRoleName(RoleName.USER);
+        User host = new User();
+        host.setId(1L);
+        Chat demoRoom = new Chat();
+        demoRoom.getParticipants().add(host);
+        for (long id = 2; id <= 6; id++) {
+            User visitor = new User();
+            visitor.setId(id);
+            visitor.setDemoExpiresAt(LocalDateTime.now().plusHours(id));
+            demoRoom.getParticipants().add(visitor);
+        }
+
+        when(roleRepository.findByRoleName(RoleName.USER)).thenReturn(Optional.of(userRole));
+        when(passwordEncoder.encode(anyString())).thenReturn("hashed-random-password");
+        when(userRepository.save(any(User.class))).thenAnswer(invocation -> {
+            User saved = invocation.getArgument(0);
+            saved.setId(42L);
+            return saved;
+        });
+        when(userRepository.findByEmail("host@demo.bingochat")).thenReturn(Optional.of(host));
+        when(chatRepository.findByOwnerIdAndChatType(1L, ChatType.GROUP))
+                .thenReturn(Optional.of(demoRoom));
+        when(jwtUtil.generateToken(anyString(), any())).thenReturn("jwt-token");
+
+        authenticationService.startDemo(new DemoAccountRequestDto("Віталій"));
+
+        assertThat(demoRoom.getParticipants())
+                .extracting(User::getId)
+                .containsExactlyInAnyOrder(1L, 3L, 4L, 5L, 6L, 42L);
+    }
 }

@@ -7,6 +7,8 @@ import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.LocalDateTime;
 import java.util.Base64;
+import java.util.Comparator;
+import java.util.List;
 import java.util.UUID;
 import lombok.RequiredArgsConstructor;
 import org.example.configuration.metrics.service.ApplicationMetricsService;
@@ -50,6 +52,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     private static final String DEMO_NICKNAME_PREFIX = "demo_";
     private static final String DEMO_NICKNAME_ALPHABET = "abcdefghijkmnpqrstuvwxyz23456789";
     private static final int DEMO_NICKNAME_SUFFIX_LENGTH = 8;
+    private static final int DEMO_ROOM_VISITOR_LIMIT = 5;
 
     private final UserRepository userRepository;
 
@@ -232,7 +235,28 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         userRepository.findByEmail(DEMO_HOST_EMAIL)
                 .flatMap(host -> chatRepository.findByOwnerIdAndChatType(
                         host.getId(), ChatType.GROUP))
-                .ifPresent(demoRoom -> demoRoom.getParticipants().add(demoUser));
+                .ifPresent(demoRoom -> {
+                    demoRoom.getParticipants().add(demoUser);
+                    makeRoomForNewVisitor(demoRoom, demoUser);
+                });
+    }
+
+    private void makeRoomForNewVisitor(Chat demoRoom, User newVisitor) {
+
+        List<Long> oldestVisitorIds = demoRoom.getParticipants().stream()
+                .filter(participant -> participant.getDemoExpiresAt() != null)
+                .filter(participant -> !participant.getId().equals(newVisitor.getId()))
+                .sorted(Comparator.comparing(User::getDemoExpiresAt))
+                .map(User::getId)
+                .toList();
+
+        int overflow = oldestVisitorIds.size() + 1 - DEMO_ROOM_VISITOR_LIMIT;
+
+        if (overflow > 0) {
+            List<Long> leavingIds = oldestVisitorIds.subList(0, overflow);
+            demoRoom.getParticipants()
+                    .removeIf(participant -> leavingIds.contains(participant.getId()));
+        }
     }
 
     private void createSelfChat(User savedUser) {
