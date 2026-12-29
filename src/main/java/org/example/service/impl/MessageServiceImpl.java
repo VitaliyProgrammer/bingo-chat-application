@@ -2,6 +2,7 @@ package org.example.service.impl;
 
 import java.security.Principal;
 import java.time.Duration;
+import java.time.Instant;
 import java.time.LocalDateTime;
 import java.util.LinkedHashMap;
 import java.util.List;
@@ -306,17 +307,29 @@ public class MessageServiceImpl implements MessageService {
     @Transactional
     public MessageResponseDto pinMessage(Long messageId) {
 
+        return changePin(messageId, true);
+    }
+
+    @Override
+    @Transactional
+    public MessageResponseDto unpinMessage(Long messageId) {
+
+        return changePin(messageId, false);
+    }
+
+    private MessageResponseDto changePin(Long messageId, boolean isPinned) {
+
         Message message = getMessageOrThrow(messageId);
 
         Long currentUserId = currentUserProvider.getAuthenticatedUser().getId();
         validateUserInChat(message.getChat().getId(), currentUserId);
 
-        message.setIsPinned(true);
+        message.setIsPinned(isPinned);
 
         MessageResponseDto response = messageMapper.toDto(message);
 
         outboxEventPublisher.publish(outBoxEventFactory.messagePinned(
-                new MessagePinnedEvent(message.getChat().getId(), response)
+                new MessagePinnedEvent(message.getChat().getId(), response, Instant.now())
         ));
 
         return response;

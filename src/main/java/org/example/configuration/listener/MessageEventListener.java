@@ -132,7 +132,7 @@ public class MessageEventListener {
 
     public void handleMessagePinned(MessagePinnedEvent event) {
 
-        String key = "event:pinned:" + event.message().id();
+        String key = "event:pinned:" + event.message().id() + ":" + event.changedAt();
 
         if (!redisService.setIfAbsent(key, "1", IDEMPOTENCY_TTL)) {
             log.debug("Duplicate PINNED event skipped: {}", key);
