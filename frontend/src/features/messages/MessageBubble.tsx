@@ -1,7 +1,8 @@
 import { Avatar } from '../../components/ui/Avatar';
+import { EmojiText } from '../../components/ui/EmojiText';
 import { formatMessageTime, parseServerDateTime } from '../../lib/dates';
 import type { ChatMessage } from './messagesApi';
-import { authorColorClass, isEmojiOnly, splitEmoji } from './messageView';
+import { authorColorClass, isEmojiOnly } from './messageView';
 import { MessageStatusLine } from './MessageStatusLine';
 
 interface MessageBubbleProps {
@@ -41,7 +42,7 @@ export function MessageBubble({ message, isOwn, showsAuthor, showsStatus }: Mess
               </p>
             )}
             <p className="message-text m-0">
-              <MessageText text={message.content} />
+              <EmojiText text={message.content} emojiClassName="inline-emoji" />
             </p>
             <p className="m-0 mt-1.5 flex items-center justify-end gap-1.25 text-meta opacity-75">
               {message.editedAt && <span>змінено</span>}
@@ -52,17 +53,5 @@ export function MessageBubble({ message, isOwn, showsAuthor, showsStatus }: Mess
         {showsStatus && <MessageStatusLine message={message} />}
       </div>
     </li>
-  );
-}
-
-function MessageText({ text }: { text: string }) {
-  return splitEmoji(text).map((part, index) =>
-    part.isEmoji ? (
-      <span key={index} className="inline-emoji">
-        {part.text}
-      </span>
-    ) : (
-      part.text
-    ),
   );
 }

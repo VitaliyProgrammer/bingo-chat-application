@@ -11,6 +11,12 @@
   list-style: none;
 }
 
+.preview-emoji {
+  font-size: 1.12em;
+  line-height: 1;
+  vertical-align: -0.06em;
+}
+
 .chat-list-item {
   display: flex;
   align-items: center;
