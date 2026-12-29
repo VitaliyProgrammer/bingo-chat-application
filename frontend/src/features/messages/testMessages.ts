@@ -13,6 +13,7 @@ export function chatMessage(overrides: Partial<ChatMessage> = {}): ChatMessage {
     replyToMessageId: null,
     isPinned: false,
     editedAt: null,
+    reactions: [],
     ...overrides,
   };
 }

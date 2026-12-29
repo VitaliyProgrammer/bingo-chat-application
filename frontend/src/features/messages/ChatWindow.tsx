@@ -9,6 +9,7 @@ import { useTypingNotifier } from '../realtime/useTypingNotifier';
 import { ChatHeader } from './ChatHeader';
 import { MessageComposer } from './MessageComposer';
 import { MessageFeed } from './MessageFeed';
+import { useMessageReactions } from './reactions/useMessageReactions';
 import { useChatMessages } from './useChatMessages';
 import { useMarkChatOpened } from './useMarkChatOpened';
 import { useSendMessage } from './useSendMessage';
@@ -22,6 +23,7 @@ export function ChatWindow({ chat, currentUser }: ChatWindowProps) {
   const currentUserId = currentUser.id;
   const history = useChatMessages(chat.chatId);
   const send = useSendMessage(chat.chatId, currentUserId);
+  const react = useMessageReactions(chat.chatId);
   const typingNames = useTypingIndicator(chat.chatId, currentUserId);
   const typing = useTypingNotifier(chat.chatId);
   useMarkChatOpened(chat.chatId);
@@ -55,6 +57,7 @@ export function ChatWindow({ chat, currentUser }: ChatWindowProps) {
           hasOlder={history.hasNextPage}
           isLoadingOlder={history.isFetchingNextPage}
           onLoadOlder={() => void history.fetchNextPage()}
+          onReact={react}
         />
       )}
       <TypingIndicator names={typingNames} />

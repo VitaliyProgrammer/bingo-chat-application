@@ -13,6 +13,7 @@ interface MessageFeedProps {
   hasOlder: boolean;
   isLoadingOlder: boolean;
   onLoadOlder: () => void;
+  onReact: (messageId: number, emoji: string | null) => void;
 }
 
 export function MessageFeed({
@@ -22,6 +23,7 @@ export function MessageFeed({
   hasOlder,
   isLoadingOlder,
   onLoadOlder,
+  onReact,
 }: MessageFeedProps) {
   const feedRef = useRef<HTMLDivElement>(null);
   const heightBeforeOlderRef = useRef<number | null>(null);
@@ -83,7 +85,9 @@ export function MessageFeed({
               <MessageBubble
                 key={message.id}
                 message={message}
-                isOwn={message.senderId === currentUserId}
+                currentUserId={currentUserId}
+                isGroup={isGroup}
+                onReact={onReact}
                 showsAuthor={isGroup && message.senderId !== currentUserId}
                 showsStatus={message.id === statusMessageId}
               />

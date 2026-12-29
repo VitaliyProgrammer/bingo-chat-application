@@ -2,6 +2,12 @@ import { apiRequest } from '../../lib/api/apiClient';
 
 export type MessageStatus = 'SENT' | 'DELIVERED' | 'READ';
 
+export interface Reaction {
+  emoji: string;
+  count: number;
+  userIds: number[];
+}
+
 export interface ChatMessage {
   id: number;
   senderId: number;
@@ -14,6 +20,7 @@ export interface ChatMessage {
   replyToMessageId: number | null;
   isPinned: boolean;
   editedAt: string | null;
+  reactions: Reaction[];
   isPending?: boolean;
 }
 
@@ -39,6 +46,17 @@ export function fetchMessagePage(chatId: number, page: number) {
 
 export function sendMessage(message: NewMessage) {
   return apiRequest<ChatMessage>('/messages', { method: 'POST', body: message });
+}
+
+export function reactToMessage(messageId: number, emoji: string) {
+  return apiRequest<ChatMessage>(`/messages/${messageId}/reactions`, {
+    method: 'POST',
+    body: { emoji },
+  });
+}
+
+export function removeReaction(messageId: number) {
+  return apiRequest<ChatMessage>(`/messages/${messageId}/reactions`, { method: 'DELETE' });
 }
 
 export function markChatOpened(chatId: number) {
