@@ -4,6 +4,7 @@ import java.util.List;
 import org.example.entity.Message;
 import org.springframework.data.domain.Page;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.jpa.repository.EntityGraph;
 import org.springframework.data.jpa.repository.JpaRepository;
 import org.springframework.data.jpa.repository.Modifying;
 import org.springframework.data.jpa.repository.Query;
@@ -13,6 +14,7 @@ import org.springframework.stereotype.Repository;
 @Repository
 public interface MessageRepository extends JpaRepository<Message, Long> {
 
+    @EntityGraph(attributePaths = {"sender", "chat"})
     Page<Message> findAllByChatId(Long chatId, Pageable pageable);
 
     @Modifying
