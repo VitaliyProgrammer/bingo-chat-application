@@ -25,6 +25,7 @@ import org.example.entity.MessageReaction;
 import org.example.entity.User;
 import org.example.entity.status.MessageStatus;
 import org.example.entity.type.ChatType;
+import org.example.event.MessageDeletedEvent;
 import org.example.event.MessageDeliveredEvent;
 import org.example.event.MessageEditedEvent;
 import org.example.event.MessagePinnedEvent;
@@ -244,6 +245,10 @@ public class MessageServiceImpl implements MessageService {
         validateMessageOwner(message, user);
 
         messageRepository.delete(message);
+
+        outboxEventPublisher.publish(outBoxEventFactory.messageDeleted(
+                new MessageDeletedEvent(message.getChat().getId(), messageId)
+        ));
     }
 
     @Override

@@ -5,6 +5,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.configuration.listener.MessageEventListener;
 import org.example.configuration.outbox.status.OutboxEventStatus;
+import org.example.event.MessageDeletedEvent;
 import org.example.event.MessageDeliveredEvent;
 import org.example.event.MessageEditedEvent;
 import org.example.event.MessagePinnedEvent;
@@ -60,6 +61,9 @@ public class OutboxRabbitConsumer {
 
             case MESSAGE_REACTED -> messageEventListener.handleMessageReacted(
                     objectMapper.readValue(message.payload(), MessageReactedEvent.class));
+
+            case MESSAGE_DELETED -> messageEventListener.handleMessageDeleted(
+                    objectMapper.readValue(message.payload(), MessageDeletedEvent.class));
 
             default -> throw new IllegalStateException(
                     "Unknown outbox event type: " + message.eventType());

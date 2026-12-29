@@ -5,6 +5,7 @@ import java.time.LocalDateTime;
 import lombok.RequiredArgsConstructor;
 import org.example.configuration.outbox.entity.OutboxEvent;
 import org.example.configuration.outbox.status.OutboxEventStatus;
+import org.example.event.MessageDeletedEvent;
 import org.example.event.MessageDeliveredEvent;
 import org.example.event.MessageEditedEvent;
 import org.example.event.MessagePinnedEvent;
@@ -81,6 +82,15 @@ public class OutBoxEventFactory {
         return build(
                 event.message().id(),
                 OutboxEventStatus.MESSAGE_REACTED,
+                event
+        );
+    }
+
+    public OutboxEvent messageDeleted(MessageDeletedEvent event) {
+
+        return build(
+                event.messageId(),
+                OutboxEventStatus.MESSAGE_DELETED,
                 event
         );
     }

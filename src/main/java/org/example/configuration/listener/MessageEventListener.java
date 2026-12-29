@@ -6,6 +6,7 @@ import lombok.RequiredArgsConstructor;
 import lombok.extern.slf4j.Slf4j;
 import org.example.dto.response.MessageResponseDto;
 import org.example.dto.response.UnreadMessagesResponseDto;
+import org.example.event.MessageDeletedEvent;
 import org.example.event.MessageDeliveredEvent;
 import org.example.event.MessageEditedEvent;
 import org.example.event.MessagePinnedEvent;
@@ -157,5 +158,25 @@ public class MessageEventListener {
                 event.chatId(), event.message().id());
 
         messagingTemplate.convertAndSend("/topic/chat/" + event.chatId(), event.message());
+    }
+
+    public void handleMessageDeleted(MessageDeletedEvent event) {
+
+        String key = "event:deleted:" + event.messageId();
+
+        if (!redisService.setIfAbsent(key, "1", IDEMPOTENCY_TTL)) {
+            log.debug("Duplicate DELETED event skipped: {}", key);
+            return;
+        }
+
+        log.debug("Event: message deleted -> chatId={}, messageId={}",
+                event.chatId(), event.messageId());
+
+        messagingTemplate.convertAndSend("/topic/chat/" + event.chatId(),
+                Map.of("type", "DELETED",
+                        "chatId", event.chatId(),
+                        "messageId", event.messageId()
+                )
+        );
     }
 }

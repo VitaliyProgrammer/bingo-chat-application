@@ -74,7 +74,7 @@ public class MessageController {
     }
 
     @DeleteMapping("/{id}")
-    @ResponseStatus(HttpStatus.CREATED)
+    @ResponseStatus(HttpStatus.NO_CONTENT)
     @Operation(summary = "Delete message",
             description = "Delete your message")
     public void deleteMessage(@PathVariable Long id) {
