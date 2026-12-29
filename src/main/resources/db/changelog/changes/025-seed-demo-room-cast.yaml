@@ -1,0 +1,46 @@
+databaseChangeLog:
+  - changeSet:
+      id: seed-demo-room-cast
+      author: vitaliy
+      changes:
+
+        - sql:
+            sql: >
+              INSERT INTO users (email, nickname, password, first_name, last_name,
+                                 account_creation_date, preferred_language)
+              VALUES
+                ('cast-marta_boiko@demo.bingochat', 'marta_boiko', '!demo-cast-has-no-password',
+                 'Марта', 'Бойко', NOW(), 'UK'),
+                ('cast-taras_ilchenko@demo.bingochat', 'taras_ilchenko', '!demo-cast-has-no-password',
+                 'Тарас', 'Ільченко', NOW(), 'UK'),
+                ('cast-iryna_savchuk@demo.bingochat', 'iryna_savchuk', '!demo-cast-has-no-password',
+                 'Ірина', 'Савчук', NOW(), 'UK'),
+                ('cast-andriy_melnyk@demo.bingochat', 'andriy_melnyk', '!demo-cast-has-no-password',
+                 'Андрій', 'Мельник', NOW(), 'UK'),
+                ('cast-oleh_shevchuk@demo.bingochat', 'oleh_shevchuk', '!demo-cast-has-no-password',
+                 'Олег', 'Шевчук', NOW(), 'UK'),
+                ('cast-sofiia_tkachenko@demo.bingochat', 'sofiia_tkachenko', '!demo-cast-has-no-password',
+                 'Софія', 'Ткаченко', NOW(), 'UK'),
+                ('cast-nazar_kravets@demo.bingochat', 'nazar_kravets', '!demo-cast-has-no-password',
+                 'Назар', 'Кравець', NOW(), 'UK'),
+                ('cast-daryna_lysenko@demo.bingochat', 'daryna_lysenko', '!demo-cast-has-no-password',
+                 'Дарина', 'Лисенко', NOW(), 'UK'),
+                ('cast-maksym_hnatiuk@demo.bingochat', 'maksym_hnatiuk', '!demo-cast-has-no-password',
+                 'Максим', 'Гнатюк', NOW(), 'UK')
+
+        - sql:
+            sql: >
+              INSERT INTO users_roles (user_id, role_id)
+              SELECT member.id, role.id
+              FROM users member
+              JOIN roles role ON role.role_name = 'USER'
+              WHERE member.email LIKE 'cast-%@demo.bingochat'
+
+        - sql:
+            sql: >
+              INSERT INTO chat_participants (chat_id, user_id)
+              SELECT room.id, member.id
+              FROM chats room
+              JOIN users host ON host.id = room.owner_id
+              JOIN users member ON member.email LIKE 'cast-%@demo.bingochat'
+              WHERE host.email = 'host@demo.bingochat' AND room.chat_type = 'GROUP'

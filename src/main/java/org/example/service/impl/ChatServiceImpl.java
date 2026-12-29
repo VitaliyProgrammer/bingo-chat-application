@@ -496,8 +496,8 @@ public class ChatServiceImpl implements ChatService {
         }
 
         List<ChatMemberResponseDto> members = chat.getParticipants().stream()
-                .map(user -> toMember(chat, user, locale))
-                .sorted(memberComparator())
+                .map(user -> toMember(chat, user, currentUser, locale))
+                .sorted(memberComparator(currentUser.getId()))
                 .toList();
 
         return new ChatDetailsResponseDto(chat.getId(), chat.getCreatedAt(), members);
@@ -557,9 +557,10 @@ public class ChatServiceImpl implements ChatService {
                         Comparator.nullsLast(Comparator.reverseOrder()));
     }
 
-    private ChatMemberResponseDto toMember(Chat chat, User user, Locale locale) {
+    private ChatMemberResponseDto toMember(Chat chat, User user, User currentUser, Locale locale) {
 
-        boolean isOnline = redisService.isUserOnline(user.getId());
+        boolean isOnline = user.getId().equals(currentUser.getId())
+                || redisService.isUserOnline(user.getId());
 
         return new ChatMemberResponseDto(
                 user.getId(),
@@ -572,10 +573,12 @@ public class ChatServiceImpl implements ChatService {
         );
     }
 
-    private Comparator<ChatMemberResponseDto> memberComparator() {
+    private Comparator<ChatMemberResponseDto> memberComparator(Long currentUserId) {
 
         return Comparator
                 .comparing(ChatMemberResponseDto::isAdmin, Comparator.reverseOrder())
+                .thenComparing((ChatMemberResponseDto member) -> member.id().equals(currentUserId),
+                        Comparator.reverseOrder())
                 .thenComparing(ChatMemberResponseDto::isOnline, Comparator.reverseOrder())
                 .thenComparing(ChatMemberResponseDto::fullName,
                         Comparator.nullsLast(String.CASE_INSENSITIVE_ORDER));

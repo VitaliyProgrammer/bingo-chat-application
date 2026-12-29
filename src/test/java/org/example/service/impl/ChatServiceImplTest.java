@@ -91,7 +91,7 @@ class ChatServiceImplTest {
     }
 
     @Test
-    void getChatDetails_member_listsAdminThenOnline() {
+    void getChatDetails_member_putsAdminAndMeFirst() {
         Chat group = groupWithOwner(2L);
         group.getParticipants().addAll(List.of(currentUser, named(2L, "Marta"), named(3L, "Taras")));
         when(chatRepository.findById(CHAT_ID)).thenReturn(Optional.of(group));
@@ -104,9 +104,10 @@ class ChatServiceImplTest {
 
         List<ChatMemberResponseDto> members = chatService.getChatDetails(CHAT_ID).members();
 
-        assertThat(members).extracting(ChatMemberResponseDto::id).containsExactly(2L, 3L, 1L);
+        assertThat(members).extracting(ChatMemberResponseDto::id).containsExactly(2L, 1L, 3L);
         assertThat(members.get(0).isAdmin()).isTrue();
-        assertThat(members.get(1).presenceStatus()).isEqualTo("online");
+        assertThat(members.get(1).isOnline()).isTrue();
+        assertThat(members.get(2).presenceStatus()).isEqualTo("online");
     }
 
     @Test
