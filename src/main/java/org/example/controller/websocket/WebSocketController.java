@@ -1,14 +1,15 @@
 package org.example.controller.websocket;
 
+import jakarta.validation.Valid;
 import java.security.Principal;
 import lombok.RequiredArgsConstructor;
 import org.example.dto.request.ChatAsReadRequestDto;
 import org.example.dto.request.MessageAckRequestDto;
 import org.example.dto.request.MessageRequestDto;
-import org.example.dto.response.TypingEventResponseDto;
+import org.example.dto.request.TypingRequestDto;
 import org.example.service.MessageService;
+import org.example.service.TypingService;
 import org.springframework.messaging.handler.annotation.MessageMapping;
-import org.springframework.messaging.simp.SimpMessagingTemplate;
 import org.springframework.stereotype.Controller;
 
 @Controller
@@ -17,7 +18,7 @@ public class WebSocketController {
 
     private final MessageService messageService;
 
-    private final SimpMessagingTemplate messagingTemplate;
+    private final TypingService typingService;
 
     @MessageMapping("/chat.send")
     public void sendMessage(MessageRequestDto request, Principal principal) {
@@ -26,10 +27,9 @@ public class WebSocketController {
     }
 
     @MessageMapping("/chat.typing")
-    public void senderUserIsTyping(TypingEventResponseDto response) {
+    public void senderUserIsTyping(@Valid TypingRequestDto request, Principal principal) {
 
-        messagingTemplate.convertAndSend("/topic/chat/" + response.chatId() + "/typing",
-                response);
+        typingService.broadcastTyping(request, principal);
     }
 
     @MessageMapping("/chat.read")
