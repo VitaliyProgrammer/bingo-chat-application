@@ -31,7 +31,7 @@ export function ChatWindow({ chat, currentUserId }: ChatWindowProps) {
           <p className="m-0 text-muted">Не вдалося завантажити повідомлення.</p>
           <button
             type="button"
-            className="glass-chip rounded-full px-4 py-2 text-small font-semibold text-ink"
+            className="glass-chip rounded-full px-4 py-2 text-hint font-semibold text-ink"
             onClick={() => void history.refetch()}
           >
             Спробувати ще

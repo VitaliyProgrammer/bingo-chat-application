@@ -13,12 +13,13 @@
   --font-sans: 'Onest', 'Segoe UI', system-ui, sans-serif;
   --font-display: 'Unbounded', 'Onest', 'Segoe UI', sans-serif;
 
-  --text-kbd: 11px;
+  --text-kbd: 11.5px;
   --text-caption: 12px;
   --text-meta: 12.5px;
   --text-small: 13px;
   --text-separator: 13.5px;
   --text-preview: 13.5px;
+  --text-footnote: 13.5px;
   --text-error: 14px;
   --text-hint: 14px;
   --text-label: 14.5px;

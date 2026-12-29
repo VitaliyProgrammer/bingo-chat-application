@@ -99,7 +99,7 @@ function ChatListError({ onRetry }: { onRetry: () => void }) {
       <p className="m-0 text-preview text-muted">Не вдалося завантажити чати.</p>
       <button
         type="button"
-        className="glass-chip rounded-full px-4 py-2 text-small font-semibold text-ink"
+        className="glass-chip rounded-full px-4 py-2 text-hint font-semibold text-ink"
         onClick={onRetry}
       >
         Спробувати ще

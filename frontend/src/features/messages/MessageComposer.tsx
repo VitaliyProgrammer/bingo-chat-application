@@ -72,9 +72,9 @@ export function MessageComposer({ isDisabled, onSend }: MessageComposerProps) {
           </svg>
         </button>
       </div>
-      <p className="m-0 flex flex-wrap justify-between gap-2.5 px-2 text-caption text-faint">
-        <span>Enter надіслати · Shift Enter новий рядок</span>
-        <span>
+      <p className="m-0 flex gap-3 text-footnote text-faint">
+        <span className="flex-1 px-2">Enter надіслати · Shift Enter новий рядок</span>
+        <span className="flex w-14 flex-none justify-center whitespace-nowrap tabular-nums">
           {draft.length} / {MESSAGE_MAX_LENGTH}
         </span>
       </p>
