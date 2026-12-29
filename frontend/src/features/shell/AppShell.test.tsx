@@ -1,8 +1,17 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
-import { afterEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { renderWithQuery } from '../../test/renderWithQuery';
 import type { CurrentUser } from '../auth/authApi';
+import { fetchChatList } from '../chats/chatsApi';
+import { GROUP_CHAT, OLENA_CHAT } from '../chats/testChats';
 import { AppShell } from './AppShell';
+
+vi.mock('../chats/chatsApi', () => ({ fetchChatList: vi.fn() }));
+
+beforeEach(() => {
+  vi.mocked(fetchChatList).mockResolvedValue([GROUP_CHAT, OLENA_CHAT]);
+});
 
 const VITALIY: CurrentUser = {
   id: 1,
@@ -15,7 +24,7 @@ const VITALIY: CurrentUser = {
 
 function renderShell(onLogOut = vi.fn(() => Promise.resolve())) {
   const user = userEvent.setup();
-  render(<AppShell user={VITALIY} onLogOut={onLogOut} />);
+  renderWithQuery(<AppShell user={VITALIY} onLogOut={onLogOut} />);
 
   return {
     user,
@@ -74,6 +83,17 @@ describe('AppShell', () => {
     expect(screen.getByText('ВП')).toBeInTheDocument();
   });
 
+  it('highlights the chosen chat and goes back home from the logo', async () => {
+    const { user } = renderShell();
+    const olena = await screen.findByRole('button', { name: /^Олена Коваль/ });
+
+    await user.click(olena);
+    expect(olena).toHaveAttribute('aria-current', 'true');
+
+    await user.click(screen.getByRole('button', { name: 'BingoChat: на головний екран' }));
+    expect(olena).not.toHaveAttribute('aria-current');
+  });
+
   it('logs out from the menu', async () => {
     const { user, onLogOut, menuToggle } = renderShell();
 
@@ -90,7 +110,7 @@ describe('chat list width', () => {
       DOMRect.fromRect({ width: bodyWidth }),
     );
     const user = userEvent.setup();
-    render(<AppShell user={VITALIY} onLogOut={() => Promise.resolve()} />);
+    renderWithQuery(<AppShell user={VITALIY} onLogOut={() => Promise.resolve()} />);
 
     return { user, resizer: screen.getByRole('separator', { name: 'Ширина списку чатів' }) };
   }

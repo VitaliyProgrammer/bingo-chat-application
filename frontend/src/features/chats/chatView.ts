@@ -1,0 +1,46 @@
+import type { ChatSummary } from './chatsApi';
+
+export type ChatKind = 'notes' | 'group' | 'person';
+
+export const NOTES_TITLE = 'Нотатки';
+
+export const CHAT_FILTERS = [
+  { id: 'all', label: 'Усі' },
+  { id: 'unread', label: 'Нові' },
+  { id: 'groups', label: 'Групи' },
+] as const;
+
+export type ChatFilter = (typeof CHAT_FILTERS)[number]['id'];
+
+const MATCHES_FILTER: Record<ChatFilter, (chat: ChatSummary) => boolean> = {
+  all: () => true,
+  unread: (chat) => chat.unreadCount > 0,
+  groups: (chat) => chatKind(chat) === 'group',
+};
+
+export function chatKind(chat: ChatSummary): ChatKind {
+  if (chat.selfChat) {
+    return 'notes';
+  }
+  return chat.companionId === null ? 'group' : 'person';
+}
+
+export function chatTitle(chat: ChatSummary) {
+  return chat.selfChat ? NOTES_TITLE : chat.userName;
+}
+
+export function visibleChats(chats: ChatSummary[], filter: ChatFilter, searchText: string) {
+  const needle = normalize(searchText);
+
+  return chats.filter(
+    (chat) => MATCHES_FILTER[filter](chat) && normalize(chatTitle(chat)).includes(needle),
+  );
+}
+
+export function countUnreadChats(chats: ChatSummary[]) {
+  return chats.filter((chat) => chat.unreadCount > 0).length;
+}
+
+function normalize(text: string) {
+  return text.trim().toLocaleLowerCase('uk');
+}
