@@ -11,6 +11,7 @@ public record UserProfileResponseDto(
         boolean isOnline,
         String avatarUrl,
         int unreadFeedbackReplies,
-        Language preferredLanguage
+        Language preferredLanguage,
+        boolean demo
 ) {
 }

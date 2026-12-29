@@ -21,6 +21,7 @@ public interface UserMapper {
     @Mapping(target = "isOnline", source = "isOnline")
     @Mapping(target = "avatarUrl", source = "user.avatarUrl")
     @Mapping(target = "unreadFeedbackReplies", source = "unreadFeedbackReplies")
+    @Mapping(target = "demo", expression = "java(user.getDemoExpiresAt() != null)")
     UserProfileResponseDto toProfileDto(User user, boolean isOnline, int unreadFeedbackReplies);
 
     @Mapping(target = "nickName", source = "nickname")
