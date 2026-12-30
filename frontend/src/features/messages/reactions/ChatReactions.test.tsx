@@ -104,7 +104,7 @@ describe('message reactions', () => {
 
     await user.click(within(message).getByRole('button', { name: 'Додати реакцію' }));
     const picker = screen.getByRole('dialog', { name: 'Вибір реакції' });
-    await user.click(within(picker).getByRole('button', { name: 'вогонь круто' }));
+    await user.click(await within(picker).findByLabelText('вогонь'));
 
     expect(reactToMessage).toHaveBeenCalledWith(10, '🔥');
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -117,9 +117,9 @@ describe('message reactions', () => {
 
     await user.click(within(message).getByRole('button', { name: 'Додати реакцію' }));
     await user.click(screen.getByRole('button', { name: 'Усі реакції' }));
-    await user.type(screen.getByPlaceholderText(/Пошук/), 'ракета');
+    await user.type(await screen.findByPlaceholderText(/Пошук/), 'ракета');
 
-    expect(screen.getByRole('button', { name: 'ракета реліз' })).toBeInTheDocument();
+    expect(await screen.findByLabelText('ракета')).toBeInTheDocument();
     expect(screen.queryAllByRole('button', { name: /серце/ })).toHaveLength(0);
   });
 
@@ -134,14 +134,11 @@ describe('message reactions', () => {
 
     await user.click(within(message).getByRole('button', { name: 'Додати реакцію' }));
     await user.click(screen.getByRole('button', { name: 'Усі реакції' }));
-    await user.type(screen.getByPlaceholderText(/Пошук/), 'ракета');
-    await user.click(screen.getByRole('button', { name: 'ракета реліз' }));
+    await user.type(await screen.findByPlaceholderText(/Пошук/), 'ракета');
+    await user.click(await screen.findByLabelText('ракета'));
 
     expect(reactToMessage).not.toHaveBeenCalled();
-    expect(screen.getByRole('button', { name: 'ракета реліз' })).toHaveAttribute(
-      'aria-disabled',
-      'true',
-    );
+    expect(screen.getByLabelText('ракета')).toHaveAttribute('aria-disabled', 'true');
   });
 
   it('closes the picker with Escape', async () => {

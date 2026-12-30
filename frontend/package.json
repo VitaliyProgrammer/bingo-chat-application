@@ -21,6 +21,7 @@
     "@hookform/resolvers": "^7.0.37",
     "@stomp/stompjs": "^7.5.0",
     "@tanstack/react-query": "^5.109.0",
+    "emojibase-data": "^18.0.0",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "react-hook-form": "^7.94.0",
