@@ -115,7 +115,9 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
             <EmptyChatState />
           )}
         </main>
-        {showsSidePanel && <SidePanel key={selectedChat.chatId} chat={selectedChat} />}
+        {selectedChat && (
+          <SidePanel key={selectedChat.chatId} chat={selectedChat} isOpen={sidePanel.isOpen} />
+        )}
         <div
           aria-hidden="true"
           data-open={menu.isOpen}

@@ -7,10 +7,10 @@ export function chatDetailsQueryKey(chatId: number) {
   return ['chat-details', chatId] as const;
 }
 
-export function useChatDetails(chatId: number) {
+export function useChatDetails(chatId: number, isVisible = true) {
   return useQuery({
     queryKey: chatDetailsQueryKey(chatId),
     queryFn: () => fetchChatDetails(chatId),
-    refetchInterval: PRESENCE_REFRESH_MS,
+    refetchInterval: isVisible ? PRESENCE_REFRESH_MS : false,
   });
 }
