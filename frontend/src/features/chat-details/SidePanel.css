@@ -4,13 +4,13 @@
   overflow: hidden;
   border-left: 1px solid var(--divider);
   transition:
-    opacity 0.26s ease-out,
+    opacity 0.22s ease-out,
     border-color 0.26s ease-out;
 }
 
 .side-panel[data-open='true'] {
   transition:
-    opacity 0.44s var(--ease-smooth) 0.14s,
+    opacity 0.36s var(--ease-smooth) 0.1s,
     border-color 0.26s ease-out;
 }
 
