@@ -394,4 +394,13 @@ export const en: Messages = {
     blocked: 'Support has blocked this group, so management is unavailable.',
     actionFailed: 'Something went wrong. Please try again.',
   },
+  photo: {
+    open: (name: string) => `Open photo: ${name}`,
+    viewer: 'Photo',
+    cropTitle: 'Crop photo',
+    cropSubtitle: 'Drag and zoom — the circle shows exactly what others will see',
+    zoom: 'Zoom',
+    save: 'Save',
+    saving: 'Saving…',
+  },
 };

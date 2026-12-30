@@ -1,0 +1,48 @@
+.avatar-crop-dialog {
+  width: min(480px, calc(100vw - 32px));
+}
+
+.avatar-crop-area {
+  position: relative;
+  height: 340px;
+  overflow: hidden;
+  border-radius: 18px;
+  background: rgb(0 0 0 / 0.55);
+}
+
+.avatar-crop-area .reactEasyCrop_CropArea {
+  border: 2px solid rgb(255 255 255 / 0.9);
+  color: rgb(8 10 20 / 0.6);
+}
+
+.avatar-crop-zoom {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-top: 16px;
+  color: var(--muted);
+  font-size: 14px;
+}
+
+.avatar-crop-zoom input {
+  flex: 1;
+  accent-color: var(--fill-end);
+}
+
+.avatar-crop-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.avatar-crop-save {
+  padding: 10px 22px;
+  font-size: 14px;
+  font-weight: 700;
+}
+
+.avatar-crop-save:disabled {
+  cursor: wait;
+  opacity: 0.75;
+}

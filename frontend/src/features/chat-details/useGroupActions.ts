@@ -1,6 +1,5 @@
 import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { CHATS_QUERY_KEY } from '../chats/useChatList';
-import { toSquareAvatar } from '../profile/squareImage';
 import {
   addGroupMembers,
   deleteGroupAvatar,
@@ -39,7 +38,7 @@ export function useGroupActions(chatId: number) {
       onSuccess: () => queryClient.invalidateQueries({ queryKey: CHATS_QUERY_KEY }),
     }),
     changeAvatar: useMutation({
-      mutationFn: async (file: File) => uploadGroupAvatar(chatId, await toSquareAvatar(file)),
+      mutationFn: (image: Blob) => uploadGroupAvatar(chatId, image),
       onSuccess: refresh,
     }),
     removeAvatar: useMutation({

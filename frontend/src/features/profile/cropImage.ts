@@ -1,9 +1,10 @@
-const AVATAR_SIZE = 512;
+import type { Area } from 'react-easy-crop';
+
+const AVATAR_SIZE = 1024;
 const AVATAR_QUALITY = 0.9;
 
-export async function toSquareAvatar(file: Blob): Promise<Blob> {
+export async function cropToAvatar(file: Blob, area: Area): Promise<Blob> {
   const bitmap = await createImageBitmap(file);
-  const side = Math.min(bitmap.width, bitmap.height);
   const canvas = document.createElement('canvas');
   canvas.width = AVATAR_SIZE;
   canvas.height = AVATAR_SIZE;
@@ -13,10 +14,10 @@ export async function toSquareAvatar(file: Blob): Promise<Blob> {
   }
   context.drawImage(
     bitmap,
-    (bitmap.width - side) / 2,
-    (bitmap.height - side) / 2,
-    side,
-    side,
+    area.x,
+    area.y,
+    area.width,
+    area.height,
     0,
     0,
     AVATAR_SIZE,

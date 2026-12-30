@@ -48,3 +48,7 @@ export function countUnreadChats(chats: ChatSummary[]) {
 function normalize(text: string) {
   return text.trim().toLocaleLowerCase();
 }
+
+export function chatPhoto(chat: ChatSummary) {
+  return chatKind(chat) === 'notes' ? null : chat.avatarUrl;
+}

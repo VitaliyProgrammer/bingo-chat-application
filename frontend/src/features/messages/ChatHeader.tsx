@@ -1,8 +1,9 @@
+import { PhotoButton } from '../../components/ui/PhotoButton';
 import { fullName } from '../../lib/names';
 import type { CurrentUser } from '../auth/authApi';
 import { ChatAvatar } from '../chats/ChatAvatar';
 import type { ChatSummary } from '../chats/chatsApi';
-import { chatKind, chatTitle, isChatOnline } from '../chats/chatView';
+import { chatKind, chatPhoto, chatTitle, isChatOnline } from '../chats/chatView';
 import type { Messages } from '../../lib/i18n/messages/uk';
 import { useI18n } from '../../lib/i18n/useI18n';
 
@@ -25,7 +26,9 @@ export function ChatHeader({
 
   return (
     <header className="flex items-center gap-3.5 border-b border-divider px-5 py-3.5">
-      <ChatAvatar chat={chat} size={46} />
+      <PhotoButton imageUrl={chatPhoto(chat)} name={chatTitle(chat, t.chats.notes)}>
+        <ChatAvatar chat={chat} size={46} />
+      </PhotoButton>
       <div className="min-w-0 flex-1">
         <h2 className="m-0 truncate font-display text-title leading-tight font-semibold">
           {isDemoRoom ? fullName(currentUser) : chatTitle(chat, t.chats.notes)}

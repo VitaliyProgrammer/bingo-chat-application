@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Avatar } from '../../components/ui/Avatar';
+import { PhotoButton } from '../../components/ui/PhotoButton';
 import type { ChatMember } from './chatDetailsApi';
 import { useI18n } from '../../lib/i18n/useI18n';
 
@@ -53,14 +54,16 @@ export function ChatMembersCard({ members, isError, onRetry, management }: ChatM
       <ul className="member-list">
         {visibleMembers.map((member, index) => (
           <li key={member.id} className="member" data-open={openMemberId === member.id}>
-            <Avatar
-              name={member.fullName}
-              imageUrl={member.avatarUrl}
-              color="personal"
-              isOnline={member.isOnline}
-              size={36}
-              paletteIndex={index}
-            />
+            <PhotoButton imageUrl={member.avatarUrl} name={member.fullName}>
+              <Avatar
+                name={member.fullName}
+                imageUrl={member.avatarUrl}
+                color="personal"
+                isOnline={member.isOnline}
+                size={36}
+                paletteIndex={index}
+              />
+            </PhotoButton>
             <div className="min-w-0">
               <span className="block truncate">{member.fullName}</span>
               <small data-online={member.isOnline}>
