@@ -6,6 +6,7 @@ import { useChatList } from '../chats/useChatList';
 import { ChatWindow } from '../messages/ChatWindow';
 import { ThemeDialog } from '../appearance/ThemeDialog';
 import { NewChatDialog } from '../new-chat/NewChatDialog';
+import { ReminderToasts } from '../reminders/ReminderToasts';
 import { SettingsDialog } from '../settings/SettingsDialog';
 import { useThemesHint } from '../appearance/useThemesHint';
 import { useMessageFeed } from '../realtime/useMessageFeed';
@@ -30,7 +31,8 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const listWidth = useListWidth(bodyRef);
   const sidePanel = useSidePanel();
   const [selectedChatId, setSelectedChatId] = useState<number | null>(null);
-  const selectedChat = useChatList().data?.find((chat) => chat.chatId === selectedChatId);
+  const chats = useChatList().data;
+  const selectedChat = chats?.find((chat) => chat.chatId === selectedChatId);
   useMessageFeed(selectedChat?.chatId ?? null);
   const showsSidePanel = selectedChat !== undefined && sidePanel.isOpen;
   const themesHint = useThemesHint();
@@ -59,6 +61,14 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   function closeSettings() {
     setIsSettingsOpen(false);
     menu.toggleRef.current?.focus({ preventScroll: true });
+  }
+
+  function openNotes() {
+    const notesChat = chats?.find((chat) => chat.selfChat);
+    menu.close(false);
+    if (notesChat) {
+      setSelectedChatId(notesChat.chatId);
+    }
   }
 
   function closeNewChat() {
@@ -91,6 +101,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
           onClose={menu.close}
           onOpenThemes={openThemes}
           onOpenSettings={openSettings}
+          onOpenNotes={openNotes}
           onLogOut={onLogOut}
         />
         <ChatListPane
@@ -140,6 +151,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
         />
       </div>
       {isThemeDialogOpen && <ThemeDialog onClose={closeThemes} />}
+      <ReminderToasts onOpenChat={setSelectedChatId} />
       {isNewChatOpen && <NewChatDialog onClose={closeNewChat} onCreated={openCreatedChat} />}
       {isSettingsOpen && (
         <SettingsDialog user={user} onClose={closeSettings} onOpenThemes={openThemes} />

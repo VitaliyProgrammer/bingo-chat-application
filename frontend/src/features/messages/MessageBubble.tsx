@@ -61,6 +61,7 @@ export function MessageBubble({
     },
     ...(isOwn
       ? [
+          { label: t.reminders.action, onSelect: () => handlers.remind(message) },
           { label: t.messages.edit, onSelect: () => handlers.edit(message) },
           { label: t.messages.delete, isDanger: true, onSelect: () => handlers.remove(message) },
         ]

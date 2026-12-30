@@ -91,6 +91,7 @@ export const uk = {
     unreachable: "Не вдалося з'єднатися з сервером. Спробуйте ще раз.",
   },
   menu: {
+    notes: 'Нотатки',
     label: 'Меню',
     collapse: 'Згорнути',
     collapseLabel: 'Згорнути меню',
@@ -283,6 +284,27 @@ export const uk = {
     createGroup: 'Створити групу',
     creating: 'Створюємо…',
     createFailed: 'Не вдалося створити розмову. Спробуйте ще раз.',
+  },
+  reminders: {
+    action: 'Нагадати…',
+    title: 'Нагадати про повідомлення',
+    quickLabel: 'Швидкий вибір',
+    quick: {
+      inHour: 'Через годину',
+      thisEvening: 'Сьогодні ввечері',
+      tomorrowMorning: 'Завтра зранку',
+    },
+    custom: 'Свій час',
+    set: 'Нагадати',
+    saving: 'Зберігаємо…',
+    pastTime: 'Оберіть час у майбутньому',
+    failed: 'Не вдалося створити нагадування. Спробуйте ще раз.',
+    saved: (moment: string) => `Нагадаємо: ${moment}`,
+    done: 'Готово',
+    toastsLabel: 'Нагадування',
+    toastTitle: 'Нагадування',
+    open: 'Відкрити чат',
+    dismiss: 'Закрити нагадування',
   },
 };
 

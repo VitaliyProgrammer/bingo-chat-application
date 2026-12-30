@@ -21,6 +21,7 @@ import { useMarkChatOpened } from './useMarkChatOpened';
 import { useMessageActions } from './useMessageActions';
 import { useSendMessage } from './useSendMessage';
 import { useI18n } from '../../lib/i18n/useI18n';
+import { ReminderDialog } from '../reminders/ReminderDialog';
 
 interface ChatWindowProps {
   chat: ChatSummary;
@@ -45,6 +46,7 @@ export function ChatWindow({
   const typing = useTypingNotifier(chat.chatId);
   const [target, setTarget] = useState<ComposerTarget | null>(null);
   const [messageToDelete, setMessageToDelete] = useState<ChatMessage | null>(null);
+  const [messageToRemind, setMessageToRemind] = useState<ChatMessage | null>(null);
   useMarkChatOpened(chat.chatId);
   useChatTopic(chat.chatId);
 
@@ -54,6 +56,7 @@ export function ChatWindow({
       reply: (message) => setTarget({ kind: 'reply', message }),
       edit: (message) => setTarget({ kind: 'edit', message }),
       remove: setMessageToDelete,
+      remind: setMessageToRemind,
       setPinned: actions.setPinned,
       jumpTo: scrollToMessage,
     }),
@@ -148,6 +151,9 @@ export function ChatWindow({
           onConfirm={() => confirmDeletion(messageToDelete)}
           onCancel={() => setMessageToDelete(null)}
         />
+      )}
+      {messageToRemind && (
+        <ReminderDialog message={messageToRemind} onClose={() => setMessageToRemind(null)} />
       )}
     </section>
   );
