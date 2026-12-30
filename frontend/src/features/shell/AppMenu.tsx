@@ -74,7 +74,6 @@ export function AppMenu({
           onSelect={onOpenAdmin}
         />
       )}
-      <div className="flex-1" />
       <MenuItem
         label={t.menu.appearance}
         accessibleLabel={t.menu.appearanceLabel}
@@ -104,6 +103,7 @@ export function AppMenu({
         }
         onSelect={onOpenSettings}
       />
+      <div className="flex-1" />
       <MenuItem
         label={t.menu.logOut}
         icon={
