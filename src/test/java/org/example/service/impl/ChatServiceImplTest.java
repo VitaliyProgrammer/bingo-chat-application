@@ -111,6 +111,19 @@ class ChatServiceImplTest {
     }
 
     @Test
+    void getChatDetails_blockedGroup_isMarked() {
+        Chat group = groupWithOwner(2L);
+        group.getParticipants().addAll(List.of(currentUser, named(2L, "Marta")));
+        when(chatRepository.findById(CHAT_ID)).thenReturn(Optional.of(group));
+        when(blockedGroupRepository.existsByChat_IdAndUnblockedAtIsNull(CHAT_ID)).thenReturn(true);
+        when(redisService.getLastSeen(any())).thenReturn(null);
+        when(messageSource.getMessage(eq("user.offline"), isNull(), any(Locale.class)))
+                .thenReturn("offline");
+
+        assertThat(chatService.getChatDetails(CHAT_ID).blocked()).isTrue();
+    }
+
+    @Test
     void getChatDetails_stranger_throwsForbidden() {
         Chat group = groupWithOwner(2L);
         group.getParticipants().add(named(2L, "Marta"));
