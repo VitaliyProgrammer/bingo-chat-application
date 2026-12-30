@@ -104,6 +104,7 @@ export function AppMenu({
         onSelect={onOpenSettings}
       />
       <div className="flex-1" />
+      <hr className="menu-divider" />
       <MenuItem
         label={t.menu.logOut}
         icon={
