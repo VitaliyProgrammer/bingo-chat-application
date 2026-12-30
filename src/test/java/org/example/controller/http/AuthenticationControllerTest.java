@@ -1,6 +1,8 @@
 package org.example.controller.http;
 
 import static org.mockito.ArgumentMatchers.any;
+import static org.mockito.Mockito.doThrow;
+import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 import static org.springframework.test.web.servlet.request.MockMvcRequestBuilders.post;
 import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.jsonPath;
@@ -9,10 +11,12 @@ import static org.springframework.test.web.servlet.result.MockMvcResultMatchers.
 import org.example.dto.response.UserLoginResponseDto;
 import org.example.dto.response.UserRegistrationResponseDto;
 import org.example.exception.AuthenticationException;
+import org.example.exception.BadRequestException;
 import org.example.exception.RegistrationException;
 import org.example.security.AuthRateLimitFilter;
 import org.example.security.jwt.JwtAuthenticationFilter;
 import org.example.service.AuthenticationService;
+import org.example.service.PasswordResetService;
 import org.junit.jupiter.api.Test;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.boot.test.autoconfigure.web.servlet.AutoConfigureMockMvc;
@@ -36,6 +40,9 @@ class AuthenticationControllerTest {
 
     @MockBean
     private AuthenticationService authenticationService;
+
+    @MockBean
+    private PasswordResetService passwordResetService;
 
     @Test
     void registration_validRequest_returnsCreated() throws Exception {
@@ -207,5 +214,26 @@ class AuthenticationControllerTest {
                     "nickName": "johnny"
                 }
                 """.formatted(email, password, repeatPassword);
+    }
+
+    @Test
+    void forgotPassword_anyEmail_returnsNoContent() throws Exception {
+        mockMvc.perform(post("/auth/password/forgot")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"email\":\"olena@example.com\"}"))
+                .andExpect(status().isNoContent());
+
+        verify(passwordResetService).requestReset("olena@example.com");
+    }
+
+    @Test
+    void resetPassword_expiredLink_returnsBadRequest() throws Exception {
+        doThrow(new BadRequestException("The reset link is invalid or has expired!"))
+                .when(passwordResetService).resetPassword("old-token", "new-secret-123");
+
+        mockMvc.perform(post("/auth/password/reset")
+                        .contentType(MediaType.APPLICATION_JSON)
+                        .content("{\"token\":\"old-token\",\"newPassword\":\"new-secret-123\"}"))
+                .andExpect(status().isBadRequest());
     }
 }

@@ -14,6 +14,8 @@ public interface AuthenticationService {
 
     UserLoginResponseDto refresh(RefreshTokenRequestDto request);
 
+    void endAllSessions(Long userId);
+
     void logout(RefreshTokenRequestDto request);
 
     UserLoginResponseDto startDemo(DemoAccountRequestDto request);

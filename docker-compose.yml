@@ -39,6 +39,12 @@ services:
       retries: 10
       start_period: 100s
 
+  mailpit:
+    image: axllent/mailpit:latest
+    ports:
+      - "127.0.0.1:1025:1025"
+      - "127.0.0.1:8025:8025"
+
   app:
     build: .
     ports:
@@ -58,6 +64,14 @@ services:
       CORS_ALLOWED_ORIGINS: http://localhost:8080
       SERVER_FORWARD_HEADERS_STRATEGY: native
       BINGO_ADMIN_EMAILS: ${BINGO_ADMIN_EMAILS:-}
+      MAIL_HOST: ${MAIL_HOST:-mailpit}
+      MAIL_PORT: ${MAIL_PORT:-1025}
+      MAIL_USERNAME: ${MAIL_USERNAME:-}
+      MAIL_PASSWORD: ${MAIL_PASSWORD:-}
+      MAIL_SMTP_AUTH: ${MAIL_SMTP_AUTH:-false}
+      MAIL_STARTTLS: ${MAIL_STARTTLS:-false}
+      MAIL_FROM: ${MAIL_FROM:-BingoChat <no-reply@bingochat.local>}
+      FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5280}
     volumes:
       - uploads-data:/app/uploads
     depends_on:
