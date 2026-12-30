@@ -409,6 +409,27 @@ export const uk = {
     save: 'Зберегти',
     saving: 'Зберігаємо…',
   },
+  passwordReset: {
+    forgotLink: 'Забули пароль?',
+    forgotTitle: 'Відновлення пароля',
+    forgotSubtitle: 'Надішлемо посилання на вашу пошту',
+    forgotHint: 'Вкажіть email, з яким ви реєструвалися. Посилання діятиме 30 хвилин.',
+    sendLink: 'Надіслати посилання',
+    sendingLink: 'Надсилаємо…',
+    sentTitle: 'Перевірте пошту',
+    sentText:
+      'Якщо акаунт з цим email існує, ми надіслали лист із посиланням. Не бачите листа? Загляньте в «Спам».',
+    done: 'Зрозуміло',
+    resetTitle: 'Новий пароль',
+    resetSubtitle: 'Придумайте пароль, який не використовували раніше.',
+    newPassword: 'Новий пароль',
+    saveNewPassword: 'Зберегти пароль',
+    savingNewPassword: 'Зберігаємо…',
+    resetDoneTitle: 'Пароль змінено',
+    resetDoneText: 'Ми завершили всі старі сесії. Увійдіть з новим паролем.',
+    linkExpired: 'Посилання недійсне або застаріло. Попросіть нове.',
+    toLogin: 'До входу',
+  },
 };
 
 export type Messages = typeof uk;
