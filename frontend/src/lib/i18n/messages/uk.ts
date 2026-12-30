@@ -152,6 +152,8 @@ export const uk = {
     blockConfirm: 'Заблокувати',
   },
   messages: {
+    emoji: 'Емодзі',
+    emojiPicker: 'Вибір емодзі',
     chatLabel: (title: string) => `Чат: ${title}`,
     loading: 'Завантажуємо повідомлення…',
     loadFailed: 'Не вдалося завантажити повідомлення.',

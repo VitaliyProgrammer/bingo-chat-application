@@ -155,6 +155,8 @@ export const ru: Messages = {
     blockConfirm: 'Заблокировать',
   },
   messages: {
+    emoji: 'Эмодзи',
+    emojiPicker: 'Выбор эмодзи',
     chatLabel: (title: string) => `Чат: ${title}`,
     loading: 'Загружаем сообщения…',
     loadFailed: 'Не удалось загрузить сообщения.',

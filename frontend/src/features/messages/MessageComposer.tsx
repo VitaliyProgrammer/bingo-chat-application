@@ -1,7 +1,9 @@
 import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react';
+import { ComposerEmojiPicker } from './ComposerEmojiPicker';
 import { ComposerTargetBanner } from './ComposerTargetBanner';
 import type { ComposerTarget } from './composerTarget';
 import { MESSAGE_MAX_LENGTH } from './messagesApi';
+import { rememberReaction } from './reactions/recentReactions';
 import { useI18n } from '../../lib/i18n/useI18n';
 
 interface MessageComposerProps {
@@ -25,6 +27,9 @@ export function MessageComposer({
 }: MessageComposerProps) {
   const { t } = useI18n();
   const fieldRef = useRef<HTMLTextAreaElement>(null);
+  const fieldBoxRef = useRef<HTMLLabelElement>(null);
+  const emojiButtonRef = useRef<HTMLButtonElement>(null);
+  const [isEmojiOpen, setIsEmojiOpen] = useState(false);
   const [draft, setDraft] = useState(initialDraft);
   const [hasFailed, setHasFailed] = useState(false);
   const content = draft.trim();
@@ -49,6 +54,31 @@ export function MessageComposer({
     });
   }
 
+  function insertEmoji(emoji: string) {
+    const field = fieldRef.current;
+    const start = field?.selectionStart ?? draft.length;
+    const end = field?.selectionEnd ?? draft.length;
+    const next = draft.slice(0, start) + emoji + draft.slice(end);
+    if (next.length > MESSAGE_MAX_LENGTH) {
+      return;
+    }
+    const caret = start + emoji.length;
+    setDraft(next);
+    rememberReaction(emoji);
+    onTyping();
+    requestAnimationFrame(() => {
+      field?.focus({ preventScroll: true });
+      field?.setSelectionRange(caret, caret);
+    });
+  }
+
+  function closeEmojiPicker(returnFocus: boolean) {
+    setIsEmojiOpen(false);
+    if (returnFocus) {
+      fieldRef.current?.focus();
+    }
+  }
+
   function handleSubmit(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     submit();
@@ -58,6 +88,11 @@ export function MessageComposer({
     if (event.key === 'Enter' && !event.shiftKey && !event.nativeEvent.isComposing) {
       event.preventDefault();
       submit();
+    }
+    if (event.key === 'Escape' && isEmojiOpen) {
+      event.preventDefault();
+      setIsEmojiOpen(false);
+      return;
     }
     if (event.key === 'Escape' && target) {
       event.preventDefault();
@@ -75,7 +110,10 @@ export function MessageComposer({
         </p>
       )}
       <div className="flex items-end gap-3">
-        <label className="glass-chip flex min-h-14 flex-1 items-center rounded-[28px] px-4.5 py-2 focus-within:border-glow">
+        <label
+          ref={fieldBoxRef}
+          className="glass-chip flex min-h-14 flex-1 items-center gap-2.5 rounded-[28px] py-1.5 pr-2 pl-4.5 focus-within:border-glow"
+        >
           <span className="sr-only">{t.messages.message}</span>
           <textarea
             ref={fieldRef}
@@ -92,6 +130,29 @@ export function MessageComposer({
             onBlur={onTypingStop}
             onKeyDown={handleKeyDown}
           />
+          <button
+            ref={emojiButtonRef}
+            type="button"
+            className="composer-emoji-button"
+            aria-label={t.messages.emoji}
+            aria-haspopup="dialog"
+            aria-expanded={isEmojiOpen}
+            onClick={() => setIsEmojiOpen((isOpen) => !isOpen)}
+          >
+            <svg
+              width="21"
+              height="21"
+              viewBox="0 0 24 24"
+              fill="none"
+              stroke="currentColor"
+              strokeWidth="1.8"
+              strokeLinecap="round"
+              aria-hidden="true"
+            >
+              <circle cx="12" cy="12" r="9" />
+              <path d="M8.5 14.5a4.5 4.5 0 0 0 7 0M9 9.5h.01M15 9.5h.01" />
+            </svg>
+          </button>
         </label>
         <button
           type="submit"
@@ -119,6 +180,14 @@ export function MessageComposer({
           {draft.length} / {MESSAGE_MAX_LENGTH}
         </span>
       </p>
+      {isEmojiOpen && (
+        <ComposerEmojiPicker
+          anchorRef={fieldBoxRef}
+          triggerRef={emojiButtonRef}
+          onPick={insertEmoji}
+          onClose={closeEmojiPicker}
+        />
+      )}
     </form>
   );
 }
