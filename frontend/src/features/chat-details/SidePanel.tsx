@@ -7,7 +7,7 @@ import type { Messages } from '../../lib/i18n/messages/uk';
 import { chatKind, chatTitle, isChatOnline } from '../chats/chatView';
 import { BlockUserAction } from './BlockUserAction';
 import type { ChatDetails } from './chatDetailsApi';
-import { ChatMembersCard } from './ChatMembersCard';
+import { GroupPanel } from './GroupPanel';
 import { PinnedMessagesCard } from './PinnedMessagesCard';
 import { useChatDetails } from './useChatDetails';
 import { useI18n } from '../../lib/i18n/useI18n';
@@ -16,10 +16,11 @@ const BIG_AVATAR_SIZE = 68;
 
 interface SidePanelProps {
   chat: ChatSummary;
+  currentUserId: number;
   isOpen: boolean;
 }
 
-export function SidePanel({ chat, isOpen }: SidePanelProps) {
+export function SidePanel({ chat, currentUserId, isOpen }: SidePanelProps) {
   const { t } = useI18n();
   const details = useChatDetails(chat.chatId, isOpen);
   const kind = chatKind(chat);
@@ -39,9 +40,11 @@ export function SidePanel({ chat, isOpen }: SidePanelProps) {
         )}
         <div className="side-panel-body">
           {kind === 'group' && (
-            <ChatMembersCard
-              members={details.data?.members}
+            <GroupPanel
+              chat={chat}
+              details={details.data}
               isError={details.isError}
+              currentUserId={currentUserId}
               onRetry={() => void details.refetch()}
             />
           )}
