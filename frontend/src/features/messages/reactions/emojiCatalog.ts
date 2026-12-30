@@ -1,5 +1,8 @@
+import type { LanguageCode } from '../../../lib/i18n/language';
+
 export interface EmojiOption {
   emoji: string;
+  label: string;
   keywords: string;
 }
 
@@ -9,217 +12,75 @@ export interface EmojiCategory {
   emojis: EmojiOption[];
 }
 
+export interface EmojiCatalog {
+  categories: EmojiCategory[];
+  labelOf: (emoji: string) => string;
+  search: (query: string) => EmojiOption[];
+}
+
+interface DatasetEmoji {
+  unicode: string;
+  label: string;
+  group?: number;
+  order?: number;
+  tags?: string[];
+}
+
 export const QUICK_REACTIONS = ['👍', '❤️', '🔥', '😂', '😮', '😢', '🙏'];
 
 export const GROUP_REACTION_LIMIT = 8;
 
-export const EMOJI_CATEGORIES: EmojiCategory[] = [
-  {
-    id: 'smileys',
-    icon: '😀',
-    emojis: [
-      { emoji: '😀', keywords: 'усмішка радість' },
-      { emoji: '😃', keywords: 'радість' },
-      { emoji: '😄', keywords: 'сміх' },
-      { emoji: '😁', keywords: 'посмішка зуби' },
-      { emoji: '😆', keywords: 'регіт' },
-      { emoji: '😅', keywords: 'піт полегшення' },
-      { emoji: '🤣', keywords: 'регіт до сліз' },
-      { emoji: '😂', keywords: 'сміх сльози' },
-      { emoji: '🙂', keywords: 'усмішка' },
-      { emoji: '😉', keywords: 'підморгує' },
-      { emoji: '😊', keywords: 'рум’янець' },
-      { emoji: '😇', keywords: 'ангел' },
-      { emoji: '🥰', keywords: 'закоханий серця' },
-      { emoji: '😍', keywords: 'закоханий очі серця' },
-      { emoji: '🤩', keywords: 'зірки захват' },
-      { emoji: '😘', keywords: 'поцілунок' },
-      { emoji: '😋', keywords: 'смачно' },
-      { emoji: '😜', keywords: 'язик жарт' },
-      { emoji: '🤪', keywords: 'божевільний' },
-      { emoji: '🤗', keywords: 'обійми' },
-      { emoji: '🤔', keywords: 'думає' },
-      { emoji: '🤨', keywords: 'підозра' },
-      { emoji: '😐', keywords: 'нейтрально' },
-      { emoji: '🙄', keywords: 'закочує очі' },
-      { emoji: '😏', keywords: 'хитро' },
-      { emoji: '😬', keywords: 'незручно' },
-      { emoji: '😌', keywords: 'спокій' },
-      { emoji: '😴', keywords: 'спить сон' },
-      { emoji: '🤯', keywords: 'вибух мозку шок' },
-      { emoji: '😎', keywords: 'круто окуляри' },
-      { emoji: '🤓', keywords: 'ботан' },
-      { emoji: '🥳', keywords: 'свято вечірка' },
-      { emoji: '😮', keywords: 'здивування' },
-      { emoji: '😲', keywords: 'шок' },
-      { emoji: '😳', keywords: 'збентеження' },
-      { emoji: '🥺', keywords: 'прохання' },
-      { emoji: '😢', keywords: 'сумно сльоза' },
-      { emoji: '😭', keywords: 'плач' },
-      { emoji: '😤', keywords: 'роздратування' },
-      { emoji: '😡', keywords: 'злий' },
-      { emoji: '🤬', keywords: 'лайка' },
-      { emoji: '🤡', keywords: 'клоун' },
-      { emoji: '💀', keywords: 'череп помер від сміху' },
-      { emoji: '👻', keywords: 'привид' },
-      { emoji: '🤖', keywords: 'робот бот' },
-      { emoji: '💩', keywords: 'какашка' },
-    ],
-  },
-  {
-    id: 'hands',
-    icon: '👍',
-    emojis: [
-      { emoji: '👍', keywords: 'подобається лайк клас' },
-      { emoji: '👎', keywords: 'не подобається дизлайк' },
-      { emoji: '👏', keywords: 'оплески' },
-      { emoji: '🙌', keywords: 'ура' },
-      { emoji: '🤝', keywords: 'угода рукостискання' },
-      { emoji: '🙏', keywords: 'дякую прошу' },
-      { emoji: '✌️', keywords: 'перемога мир' },
-      { emoji: '🤞', keywords: 'удачі' },
-      { emoji: '🤟', keywords: 'люблю' },
-      { emoji: '🤘', keywords: 'рок' },
-      { emoji: '👌', keywords: 'ок добре' },
-      { emoji: '🤌', keywords: 'італійський' },
-      { emoji: '👈', keywords: 'ліворуч' },
-      { emoji: '👉', keywords: 'праворуч' },
-      { emoji: '👆', keywords: 'вгору' },
-      { emoji: '👇', keywords: 'вниз' },
-      { emoji: '☝️', keywords: 'увага' },
-      { emoji: '✋', keywords: 'стоп' },
-      { emoji: '👋', keywords: 'привіт бувай' },
-      { emoji: '💪', keywords: 'сила' },
-      { emoji: '🫡', keywords: 'салют так точно' },
-      { emoji: '🫶', keywords: 'серце руки' },
-      { emoji: '👀', keywords: 'дивлюсь' },
-      { emoji: '🧠', keywords: 'мозок розумно' },
-    ],
-  },
-  {
-    id: 'hearts',
-    icon: '❤️',
-    emojis: [
-      { emoji: '❤️', keywords: 'серце любов' },
-      { emoji: '🧡', keywords: 'помаранчеве серце' },
-      { emoji: '💛', keywords: 'жовте серце' },
-      { emoji: '💚', keywords: 'зелене серце' },
-      { emoji: '💙', keywords: 'синє серце' },
-      { emoji: '💜', keywords: 'фіолетове серце' },
-      { emoji: '🖤', keywords: 'чорне серце' },
-      { emoji: '🤍', keywords: 'біле серце' },
-      { emoji: '🤎', keywords: 'коричневе серце' },
-      { emoji: '💔', keywords: 'розбите серце' },
-      { emoji: '❣️', keywords: 'серце знак' },
-      { emoji: '💕', keywords: 'два серця' },
-      { emoji: '💞', keywords: 'серця' },
-      { emoji: '💓', keywords: 'серцебиття' },
-      { emoji: '💗', keywords: 'серце росте' },
-      { emoji: '💖', keywords: 'серце блиск' },
-      { emoji: '💘', keywords: 'серце стріла' },
-      { emoji: '💝', keywords: 'серце подарунок' },
-      { emoji: '❤️‍🔥', keywords: 'палке серце вогонь' },
-    ],
-  },
-  {
-    id: 'animals',
-    icon: '🦆',
-    emojis: [
-      { emoji: '🦆', keywords: 'качка гусак' },
-      { emoji: '🐶', keywords: 'собака' },
-      { emoji: '🐱', keywords: 'кіт' },
-      { emoji: '🐭', keywords: 'миша' },
-      { emoji: '🐹', keywords: 'хом’як' },
-      { emoji: '🐰', keywords: 'кролик' },
-      { emoji: '🦊', keywords: 'лис' },
-      { emoji: '🐻', keywords: 'ведмідь' },
-      { emoji: '🐼', keywords: 'панда' },
-      { emoji: '🐨', keywords: 'коала' },
-      { emoji: '🐯', keywords: 'тигр' },
-      { emoji: '🦁', keywords: 'лев' },
-      { emoji: '🐮', keywords: 'корова' },
-      { emoji: '🐷', keywords: 'свиня' },
-      { emoji: '🐸', keywords: 'жаба' },
-      { emoji: '🐵', keywords: 'мавпа' },
-      { emoji: '🐔', keywords: 'курка' },
-      { emoji: '🐧', keywords: 'пінгвін' },
-      { emoji: '🦉', keywords: 'сова' },
-      { emoji: '🦄', keywords: 'єдиноріг' },
-      { emoji: '🐝', keywords: 'бджола' },
-      { emoji: '🦋', keywords: 'метелик' },
-      { emoji: '🐢', keywords: 'черепаха' },
-      { emoji: '🐳', keywords: 'кит' },
-    ],
-  },
-  {
-    id: 'food',
-    icon: '🍕',
-    emojis: [
-      { emoji: '🍕', keywords: 'піца' },
-      { emoji: '🍔', keywords: 'бургер' },
-      { emoji: '🍟', keywords: 'картопля фрі' },
-      { emoji: '🌭', keywords: 'хот-дог' },
-      { emoji: '🌮', keywords: 'тако' },
-      { emoji: '🍣', keywords: 'суші' },
-      { emoji: '🍜', keywords: 'локшина' },
-      { emoji: '🍩', keywords: 'пончик' },
-      { emoji: '🍪', keywords: 'печиво' },
-      { emoji: '🎂', keywords: 'торт день народження' },
-      { emoji: '🍰', keywords: 'тістечко' },
-      { emoji: '🍫', keywords: 'шоколад' },
-      { emoji: '🍿', keywords: 'попкорн' },
-      { emoji: '☕', keywords: 'кава' },
-      { emoji: '🍵', keywords: 'чай' },
-      { emoji: '🍺', keywords: 'пиво' },
-      { emoji: '🍷', keywords: 'вино' },
-      { emoji: '🥂', keywords: 'тост келихи' },
-      { emoji: '🍎', keywords: 'яблуко' },
-      { emoji: '🍓', keywords: 'полуниця' },
-      { emoji: '🍉', keywords: 'кавун' },
-      { emoji: '🥑', keywords: 'авокадо' },
-    ],
-  },
-  {
-    id: 'symbols',
-    icon: '✨',
-    emojis: [
-      { emoji: '🔥', keywords: 'вогонь круто' },
-      { emoji: '⭐', keywords: 'зірка' },
-      { emoji: '✨', keywords: 'блиск' },
-      { emoji: '⚡', keywords: 'блискавка' },
-      { emoji: '💯', keywords: 'сто відсотків' },
-      { emoji: '✅', keywords: 'готово так' },
-      { emoji: '❌', keywords: 'ні хрестик' },
-      { emoji: '⚠️', keywords: 'увага' },
-      { emoji: '❓', keywords: 'питання' },
-      { emoji: '❗', keywords: 'оклик' },
-      { emoji: '💡', keywords: 'ідея' },
-      { emoji: '🎉', keywords: 'свято вітаю' },
-      { emoji: '🎊', keywords: 'конфеті' },
-      { emoji: '🏆', keywords: 'кубок перемога' },
-      { emoji: '🚀', keywords: 'ракета реліз' },
-      { emoji: '🎯', keywords: 'ціль' },
-      { emoji: '📌', keywords: 'закріпити' },
-      { emoji: '🐛', keywords: 'баг' },
-      { emoji: '🛠️', keywords: 'ремонт' },
-      { emoji: '💻', keywords: 'код ноутбук' },
-      { emoji: '🧪', keywords: 'тест' },
-      { emoji: '📈', keywords: 'ріст' },
-      { emoji: '🔔', keywords: 'дзвоник' },
-      { emoji: '🇺🇦', keywords: 'україна прапор' },
-    ],
-  },
+const SEARCH_LIMIT = 120;
+
+const CATEGORY_GROUPS = [
+  { id: 'smileys', icon: '😀', group: 0 },
+  { id: 'people', icon: '👋', group: 1 },
+  { id: 'animals', icon: '🐻', group: 3 },
+  { id: 'food', icon: '🍕', group: 4 },
+  { id: 'travel', icon: '✈️', group: 5 },
+  { id: 'activities', icon: '⚽', group: 6 },
+  { id: 'objects', icon: '💡', group: 7 },
+  { id: 'symbols', icon: '❤️', group: 8 },
+  { id: 'flags', icon: '🏁', group: 9 },
 ];
 
-export const ALL_EMOJIS = EMOJI_CATEGORIES.flatMap((category) => category.emojis);
+const DATASETS: Record<LanguageCode, () => Promise<{ default: DatasetEmoji[] }>> = {
+  uk: () => import('emojibase-data/uk/compact.json'),
+  en: () => import('emojibase-data/en/compact.json'),
+  ru: () => import('emojibase-data/ru/compact.json'),
+};
 
-export function emojiLabel(emoji: string) {
-  return ALL_EMOJIS.find((option) => option.emoji === emoji)?.keywords ?? emoji;
+export async function loadEmojiCatalog(language: LanguageCode): Promise<EmojiCatalog> {
+  const { default: dataset } = await DATASETS[language]();
+  const sorted = [...dataset].sort((first, second) => (first.order ?? 0) - (second.order ?? 0));
+
+  const categories = CATEGORY_GROUPS.map(({ id, icon, group }) => ({
+    id,
+    icon,
+    emojis: sorted.filter((item) => item.group === group).map(toOption),
+  }));
+  const options = categories.flatMap((category) => category.emojis);
+  const labels = new Map(options.map((option) => [option.emoji, option.label]));
+
+  return {
+    categories,
+    labelOf: (emoji) => labels.get(emoji) ?? emoji,
+    search(query) {
+      const normalized = query.trim().toLowerCase();
+      if (!normalized) {
+        return [];
+      }
+      return options
+        .filter((option) => option.emoji === normalized || option.keywords.includes(normalized))
+        .slice(0, SEARCH_LIMIT);
+    },
+  };
 }
 
-export function searchEmojis(query: string) {
-  const normalized = query.trim().toLowerCase();
-  return ALL_EMOJIS.filter(
-    (option) => option.keywords.includes(normalized) || option.emoji === normalized,
-  );
+function toOption({ unicode, label, tags = [] }: DatasetEmoji): EmojiOption {
+  return {
+    emoji: unicode,
+    label,
+    keywords: [label, ...tags].join(' ').toLowerCase(),
+  };
 }

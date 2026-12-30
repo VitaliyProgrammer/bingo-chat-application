@@ -57,12 +57,12 @@ export function ComposerEmojiPicker({
     >
       <EmojiBrowser
         browser={browser}
-        renderEmoji={({ emoji, keywords }) => (
+        renderEmoji={({ emoji, label }) => (
           <button
             key={emoji}
             type="button"
             className="picker-emoji"
-            aria-label={keywords}
+            aria-label={label}
             onClick={() => onPick(emoji)}
           >
             {emoji}

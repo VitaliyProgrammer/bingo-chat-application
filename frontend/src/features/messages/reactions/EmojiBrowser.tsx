@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { useI18n } from '../../../lib/i18n/useI18n';
-import { EMOJI_CATEGORIES, type EmojiOption } from './emojiCatalog';
+import type { EmojiOption } from './emojiCatalog';
 import { RECENT_CATEGORY, type EmojiBrowserState } from './useEmojiBrowser';
 
 interface EmojiBrowserProps {
@@ -41,7 +41,7 @@ export function EmojiBrowser({ browser, notice, renderEmoji }: EmojiBrowserProps
         />
       </label>
       <div role="tablist" className="picker-tabs">
-        {[{ id: RECENT_CATEGORY, icon: '🕒' }, ...EMOJI_CATEGORIES].map((tab) => (
+        {[{ id: RECENT_CATEGORY, icon: '🕒' }, ...browser.categories].map((tab) => (
           <button
             key={tab.id}
             type="button"
@@ -62,7 +62,9 @@ export function EmojiBrowser({ browser, notice, renderEmoji }: EmojiBrowserProps
         {browser.emojis.length > 0 ? (
           browser.emojis.map(renderEmoji)
         ) : (
-          <p className="picker-empty">{t.reactions.nothingFound}</p>
+          <p className="picker-empty">
+            {browser.isLoading ? t.reactions.loading : t.reactions.nothingFound}
+          </p>
         )}
       </div>
     </>

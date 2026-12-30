@@ -1,11 +1,12 @@
-import { render, screen } from '@testing-library/react';
+import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
+import { renderWithQuery } from '../../test/renderWithQuery';
 import { MessageComposer } from './MessageComposer';
 
 function renderComposer() {
   const onSend = vi.fn(() => Promise.resolve());
-  render(
+  renderWithQuery(
     <MessageComposer
       isDisabled={false}
       target={null}
@@ -25,9 +26,9 @@ describe('MessageComposer emoji', () => {
 
     await user.type(field, 'Привіт!');
     await user.click(screen.getByRole('button', { name: 'Емодзі' }));
-    await user.click(screen.getByRole('tab', { name: 'Смайли' }));
-    await user.click(screen.getByRole('button', { name: 'усмішка' }));
-    await user.click(screen.getByRole('button', { name: 'сміх сльози' }));
+    await user.click(await screen.findByLabelText('Смайли та емоції'));
+    await user.click(screen.getByLabelText('трохи всміхнене обличчя'));
+    await user.click(screen.getByLabelText('обличчя в сльозах радості'));
 
     expect(field).toHaveValue('Привіт!🙂😂');
     expect(screen.getByRole('dialog', { name: 'Вибір емодзі' })).toBeVisible();

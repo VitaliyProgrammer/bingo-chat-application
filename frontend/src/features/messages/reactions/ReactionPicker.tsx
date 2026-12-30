@@ -9,13 +9,13 @@ import {
 import { createPortal } from 'react-dom';
 import type { Reaction } from '../messagesApi';
 import { EmojiBrowser } from './EmojiBrowser';
-import { EMOJI_GRID_COLUMNS, moveEmojiFocus, useEmojiBrowser } from './useEmojiBrowser';
 import {
-  GROUP_REACTION_LIMIT,
-  emojiLabel,
-  QUICK_REACTIONS,
-  type EmojiOption,
-} from './emojiCatalog';
+  EMOJI_GRID_COLUMNS,
+  moveEmojiFocus,
+  useEmojiBrowser,
+  useEmojiCatalog,
+} from './useEmojiBrowser';
+import { GROUP_REACTION_LIMIT, QUICK_REACTIONS, type EmojiOption } from './emojiCatalog';
 import { isReactionBlocked } from './reactionRules';
 import { useDismiss } from '../useDismiss';
 import { usePopoverPosition } from '../usePopoverPosition';
@@ -47,6 +47,7 @@ export function ReactionPicker({
   const dismiss = useCallback(() => onClose(false), [onClose]);
   const [isExpanded, setIsExpanded] = useState(false);
   const browser = useEmojiBrowser();
+  const catalog = useEmojiCatalog();
   const position = usePopoverPosition(
     anchorRef,
     pickerRef,
@@ -74,7 +75,7 @@ export function ReactionPicker({
     moveEmojiFocus(event, pickerRef.current, isExpanded ? EMOJI_GRID_COLUMNS : quickColumns);
   }
 
-  function renderEmoji({ emoji, keywords }: EmojiOption) {
+  function renderEmoji({ emoji, label }: EmojiOption) {
     const isBlocked = isReactionBlocked(reactions, emoji, isGroup);
     return (
       <button
@@ -82,7 +83,7 @@ export function ReactionPicker({
         type="button"
         className="picker-emoji"
         data-picked={emoji === myEmoji}
-        aria-label={keywords}
+        aria-label={label}
         aria-disabled={isBlocked || undefined}
         title={isBlocked ? t.reactions.limitHint : undefined}
         onClick={() => {
@@ -121,7 +122,10 @@ export function ReactionPicker({
         />
       ) : (
         <>
-          {QUICK_REACTIONS.map((emoji) => renderEmoji({ emoji, keywords: emojiLabel(emoji) }))}
+          {QUICK_REACTIONS.map((emoji) => {
+            const label = catalog?.labelOf(emoji) ?? emoji;
+            return renderEmoji({ emoji, label, keywords: label });
+          })}
           <button
             type="button"
             className="picker-expand"
