@@ -350,4 +350,16 @@ export const en: Messages = {
     next: 'Next page',
     page: (page: number, total: number) => `Page ${page} of ${total}`,
   },
+  profile: {
+    addPhoto: 'Add photo',
+    changePhoto: 'Change photo',
+    removePhoto: 'Remove photo',
+    choosePhoto: 'Choose a profile photo',
+    uploading: 'Uploading…',
+    uploadFailed: 'Could not upload the photo. Please try again.',
+    removeFailed: 'Could not remove the photo.',
+    wrongType: 'Only JPEG, PNG or WebP images',
+    tooLarge: 'The photo must be up to 10 MB',
+    demoHint: 'A profile photo is available after signing up',
+  },
 };

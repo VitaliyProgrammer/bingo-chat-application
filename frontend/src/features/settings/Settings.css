@@ -60,6 +60,15 @@
   background: var(--glass-active);
 }
 
+.settings-action[data-tone='danger'] {
+  color: var(--danger);
+}
+
+.settings-action:disabled {
+  cursor: wait;
+  opacity: 0.6;
+}
+
 .settings-language:focus-visible,
 .settings-action:focus-visible {
   outline: 2px solid var(--accent-text);

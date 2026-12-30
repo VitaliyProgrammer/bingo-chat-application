@@ -11,6 +11,7 @@ export interface AuthContextValue {
   register: (values: RegisterValues) => Promise<void>;
   startDemo: (name: string) => Promise<void>;
   logOut: () => Promise<void>;
+  updateUser: (changes: Partial<CurrentUser>) => void;
 }
 
 export const AuthContext = createContext<AuthContextValue | null>(null);

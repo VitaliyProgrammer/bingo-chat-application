@@ -349,6 +349,18 @@ export const uk = {
     next: 'Наступна сторінка',
     page: (page: number, total: number) => `Сторінка ${page} з ${total}`,
   },
+  profile: {
+    addPhoto: 'Додати фото',
+    changePhoto: 'Змінити фото',
+    removePhoto: 'Видалити фото',
+    choosePhoto: 'Вибрати фото профілю',
+    uploading: 'Завантажуємо…',
+    uploadFailed: 'Не вдалося завантажити фото. Спробуйте ще раз.',
+    removeFailed: 'Не вдалося видалити фото.',
+    wrongType: 'Підходять лише JPEG, PNG або WebP',
+    tooLarge: 'Фото має бути до 10 МБ',
+    demoHint: 'Фото профілю доступне після реєстрації',
+  },
 };
 
 export type Messages = typeof uk;
