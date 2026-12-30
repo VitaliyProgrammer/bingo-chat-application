@@ -13,3 +13,8 @@ input[type='password'] {
   line-height: 22.5px;
   letter-spacing: 0.04em;
 }
+
+input[type='password']::placeholder {
+  font-size: var(--text-body);
+  letter-spacing: normal;
+}
