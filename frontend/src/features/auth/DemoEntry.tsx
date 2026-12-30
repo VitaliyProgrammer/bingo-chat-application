@@ -41,7 +41,7 @@ export function DemoEntry({ onStart }: DemoEntryProps) {
       className="grid gap-2.5"
       onSubmit={(event) => void handleSubmit(submit)(event)}
     >
-      <div className="flex items-center gap-3 text-separator text-faint before:h-px before:flex-1 before:bg-divider after:h-px after:flex-1 after:bg-divider">
+      <div className="flex items-center gap-3 text-demo-divider text-faint before:h-px before:flex-1 before:bg-divider after:h-px after:flex-1 after:bg-divider">
         {t.auth.demoDivider}
       </div>
       <div className="flex items-center gap-3">
