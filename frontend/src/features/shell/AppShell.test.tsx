@@ -8,9 +8,13 @@ import { fetchChatList } from '../chats/chatsApi';
 import { GROUP_CHAT, OLENA_CHAT } from '../chats/testChats';
 import { fetchMessagePage, markChatOpened } from '../messages/messagesApi';
 import { messagePage } from '../messages/testMessages';
+import { updateServerLanguage } from '../settings/settingsApi';
 import { AppShell } from './AppShell';
 
 vi.mock('../chats/chatsApi', () => ({ fetchChatList: vi.fn() }));
+vi.mock('../settings/settingsApi', () => ({
+  updateServerLanguage: vi.fn(() => Promise.resolve()),
+}));
 vi.mock('../messages/messagesApi', () => ({
   fetchMessagePage: vi.fn(),
   markChatOpened: vi.fn(),
@@ -234,5 +238,65 @@ describe('AppShell appearance', () => {
 
     expect(screen.getByRole('dialog', { name: 'Оформлення' })).toBeVisible();
     expect(screen.queryByText('14 тем оформлення')).not.toBeInTheDocument();
+  });
+});
+
+describe('AppShell settings', () => {
+  afterEach(() => {
+    window.localStorage.clear();
+    delete document.documentElement.dataset.theme;
+    delete document.documentElement.dataset.tone;
+  });
+
+  async function openSettings() {
+    const shell = renderShell();
+    await shell.user.click(shell.menuToggle);
+    await shell.user.click(screen.getByRole('button', { name: 'Налаштування' }));
+    return shell;
+  }
+
+  it('shows the profile in the settings', async () => {
+    await openSettings();
+
+    const dialog = screen.getByRole('dialog', { name: 'Налаштування' });
+    expect(dialog).toHaveTextContent('Віталій Петренко');
+    expect(dialog).toHaveTextContent('@vitaliy.dev');
+  });
+
+  it('turns message sounds off and on', async () => {
+    const { user } = await openSettings();
+    const soundSwitch = screen.getByRole('switch', { name: 'Звуки повідомлень' });
+
+    await user.click(soundSwitch);
+
+    expect(soundSwitch).not.toBeChecked();
+    expect(window.localStorage.getItem('bingo.sounds')).toBe('off');
+    expect(screen.getByText('BingoChat працює беззвучно')).toBeVisible();
+
+    await user.click(soundSwitch);
+
+    expect(window.localStorage.getItem('bingo.sounds')).toBeNull();
+  });
+
+  it('saves the chosen language and tells the server', async () => {
+    const { user } = await openSettings();
+
+    await user.click(screen.getByRole('button', { name: /^EN\s*English$/ }));
+
+    expect(screen.getByRole('button', { name: /^EN\s*English$/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(window.localStorage.getItem('bingo.language')).toBe('en');
+    expect(updateServerLanguage).toHaveBeenCalledWith('en');
+  });
+
+  it('opens the theme picker from the settings', async () => {
+    const { user } = await openSettings();
+
+    await user.click(screen.getByRole('button', { name: 'Змінити тему' }));
+
+    expect(screen.getByRole('dialog', { name: 'Оформлення' })).toBeVisible();
+    expect(screen.queryByRole('dialog', { name: 'Налаштування' })).not.toBeInTheDocument();
   });
 });

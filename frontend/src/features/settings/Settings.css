@@ -1,0 +1,67 @@
+.settings-dialog {
+  width: min(560px, calc(100vw - 32px));
+}
+
+.settings-card {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--glass-chip);
+}
+
+.settings-languages {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 10px;
+}
+
+.settings-language {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--glass-chip);
+  cursor: pointer;
+  transition:
+    background 0.2s,
+    border-color 0.2s;
+}
+
+.settings-language:hover {
+  background: var(--glass-active);
+}
+
+.settings-language[aria-pressed='true'] {
+  border-color: var(--accent-text);
+  box-shadow:
+    0 0 0 1px var(--accent-text),
+    0 0 18px -6px var(--glow-soft);
+}
+
+.settings-action {
+  flex: none;
+  padding: 9px 14px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  background: transparent;
+  font-size: var(--text-footnote);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.settings-action:hover {
+  background: var(--glass-active);
+}
+
+.settings-language:focus-visible,
+.settings-action:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}

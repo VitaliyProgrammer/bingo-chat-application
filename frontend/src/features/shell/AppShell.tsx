@@ -4,7 +4,9 @@ import type { CurrentUser } from '../auth/authApi';
 import { SidePanel } from '../chat-details/SidePanel';
 import { useChatList } from '../chats/useChatList';
 import { ChatWindow } from '../messages/ChatWindow';
+import { readLanguage, type LanguageCode } from '../../lib/i18n/language';
 import { ThemeDialog } from '../appearance/ThemeDialog';
+import { SettingsDialog } from '../settings/SettingsDialog';
 import { useThemesHint } from '../appearance/useThemesHint';
 import { useMessageFeed } from '../realtime/useMessageFeed';
 import { AppMenu } from './AppMenu';
@@ -31,6 +33,8 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const showsSidePanel = selectedChat !== undefined && sidePanel.isOpen;
   const themesHint = useThemesHint();
   const [isThemeDialogOpen, setIsThemeDialogOpen] = useState(false);
+  const [isSettingsOpen, setIsSettingsOpen] = useState(false);
+  const [language, setLanguage] = useState<LanguageCode>(readLanguage);
 
   function openMenu() {
     themesHint.dismiss();
@@ -40,7 +44,18 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   function openThemes() {
     themesHint.dismiss();
     menu.close(false);
+    setIsSettingsOpen(false);
     setIsThemeDialogOpen(true);
+  }
+
+  function openSettings() {
+    menu.close(false);
+    setIsSettingsOpen(true);
+  }
+
+  function closeSettings() {
+    setIsSettingsOpen(false);
+    menu.toggleRef.current?.focus({ preventScroll: true });
   }
 
   function closeThemes() {
@@ -62,6 +77,8 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
           currentItemRef={menu.currentItemRef}
           onClose={menu.close}
           onOpenThemes={openThemes}
+          language={language}
+          onOpenSettings={openSettings}
           onLogOut={onLogOut}
         />
         <ChatListPane
@@ -107,6 +124,15 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
         />
       </div>
       {isThemeDialogOpen && <ThemeDialog onClose={closeThemes} />}
+      {isSettingsOpen && (
+        <SettingsDialog
+          user={user}
+          language={language}
+          onLanguageChange={setLanguage}
+          onClose={closeSettings}
+          onOpenThemes={openThemes}
+        />
+      )}
     </div>
   );
 }
