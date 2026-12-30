@@ -500,7 +500,9 @@ public class ChatServiceImpl implements ChatService {
                 .sorted(memberComparator(currentUser.getId()))
                 .toList();
 
-        return new ChatDetailsResponseDto(chat.getId(), chat.getCreatedAt(), members);
+        boolean blocked = blockedGroupRepository.existsByChat_IdAndUnblockedAtIsNull(chat.getId());
+
+        return new ChatDetailsResponseDto(chat.getId(), chat.getCreatedAt(), blocked, members);
     }
 
     @Override
