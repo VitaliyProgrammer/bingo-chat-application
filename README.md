@@ -269,6 +269,22 @@ MAIL_FROM="BingoChat <you@example.com>"
 FRONTEND_URL=https://your-domain
 ```
 
+### Push notifications
+
+Turn them on in **Settings → Notifications**. The browser asks for permission once; after that a
+new message shows a system notification whenever you are not in the app (tab closed or the
+computer asleep), and clicking it opens that chat. Logging out removes the subscription from this
+device.
+
+The server signs pushes with a VAPID key pair. Generate one and put it in `.env` next to
+`docker-compose.yml` (never commit it):
+
+```bash
+node -e "const c=require('crypto');const k=c.generateKeyPairSync('ec',{namedCurve:'prime256v1'}).privateKey.export({format:'jwk'});const b=(v)=>Buffer.from(v,'base64url');console.log('VAPID_PUBLIC_KEY='+Buffer.concat([Buffer.from([4]),b(k.x),b(k.y)]).toString('base64url'));console.log('VAPID_PRIVATE_KEY='+b(k.d).toString('base64url'))"
+```
+
+Without keys the app works as usual and the switch explains that push is not set up on the server.
+
 ### Admin access
 
 Admins are set at deploy time, never by hand in the database. List their emails in

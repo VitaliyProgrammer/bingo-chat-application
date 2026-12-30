@@ -61,3 +61,11 @@
     transition: none;
   }
 }
+
+.switch:has(input:disabled) {
+  opacity: 0.5;
+}
+
+.switch input:disabled {
+  cursor: not-allowed;
+}

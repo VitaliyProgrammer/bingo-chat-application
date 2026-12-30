@@ -6,6 +6,7 @@ import {
   startSession,
   type SessionTokens,
 } from '../../lib/api/session';
+import { forgetPushOnThisDevice } from '../../lib/push/pushSubscription';
 import type { LoginValues, RegisterValues } from './authSchemas';
 
 export interface CurrentUser {
@@ -43,6 +44,7 @@ export async function registerAndLogIn(values: RegisterValues) {
 }
 
 export async function logOut() {
+  await forgetPushOnThisDevice();
   const refreshToken = getRefreshToken();
   clearSession();
   if (!refreshToken) {

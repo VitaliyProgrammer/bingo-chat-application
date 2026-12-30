@@ -7,6 +7,7 @@ import { useI18n } from '../../lib/i18n/useI18n';
 import { fullName } from '../../lib/names';
 import { isSoundEnabled, setSoundEnabled } from '../../lib/sounds/soundSettings';
 import { useTheme } from '../../theme/useTheme';
+import { usePushNotifications } from './usePushNotifications';
 import { ThemeSwatch } from '../appearance/ThemeSwatch';
 import type { CurrentUser } from '../auth/authApi';
 import { AvatarActions } from '../profile/AvatarActions';
@@ -30,6 +31,7 @@ export function SettingsDialog({ user, onClose, onOpenThemes }: SettingsDialogPr
     >
       <ProfileSection user={user} />
       <SoundSection />
+      <PushSection />
       <LanguageSection />
       <AppearanceSection onOpenThemes={onOpenThemes} />
     </ModalDialog>
@@ -89,6 +91,40 @@ function SoundSection() {
           labelledBy="settings-sound-label"
           describedBy="settings-sound-state"
           onChange={changeSound}
+        />
+      </div>
+    </section>
+  );
+}
+
+function PushSection() {
+  const { t } = useI18n();
+  const { status, toggle } = usePushNotifications();
+  const canChange = status === 'on' || status === 'off';
+  const hint = toggle.isError ? t.settings.pushFailed : t.settings.pushStatus[status ?? 'off'];
+
+  return (
+    <section aria-labelledby="settings-push">
+      <h3 id="settings-push" className="modal-section-title">
+        {t.settings.notifications}
+      </h3>
+      <div className="settings-card">
+        <span className="grid min-w-0 flex-1">
+          <b id="settings-push-label" className="text-body font-semibold">
+            {t.settings.pushNotifications}
+          </b>
+          <small id="settings-push-state" className="text-hint text-muted">
+            {hint}
+          </small>
+        </span>
+        <Switch
+          checked={status === 'on'}
+          disabled={!canChange || toggle.isPending}
+          labelledBy="settings-push-label"
+          describedBy="settings-push-state"
+          onChange={(shouldEnable) => {
+            toggle.mutate(shouldEnable);
+          }}
         />
       </div>
     </section>
