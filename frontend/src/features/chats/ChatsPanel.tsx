@@ -55,7 +55,7 @@ interface ChatListProps {
 function ChatList({ chats, emptyText, selectedChatId, onSelectChat }: ChatListProps) {
   const { t } = useI18n();
   if (chats.length === 0) {
-    return <p className="m-0 px-7 py-6 text-center text-preview text-muted">{emptyText}</p>;
+    return <p className="m-0 px-7 py-6 text-center text-hint text-muted">{emptyText}</p>;
   }
 
   return (

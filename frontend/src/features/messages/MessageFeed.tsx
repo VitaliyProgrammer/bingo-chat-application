@@ -84,7 +84,7 @@ export function MessageFeed({
       )}
       {groupByDay(messages).map((day) => (
         <section key={day.key} aria-label={day.label} className="flex flex-col gap-4">
-          <h3 className="glass-chip m-0 self-center rounded-full px-3.5 py-1.25 text-small font-semibold text-muted">
+          <h3 className="glass-chip m-0 self-center rounded-full px-3.5 py-1.25 text-separator font-semibold text-muted">
             {day.label}
           </h3>
           <ol className="m-0 flex list-none flex-col gap-4 p-0">
