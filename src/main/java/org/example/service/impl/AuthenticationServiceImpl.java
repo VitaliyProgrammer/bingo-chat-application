@@ -30,6 +30,7 @@ import org.example.mapper.UserMapper;
 import org.example.repository.ChatRepository;
 import org.example.repository.RoleRepository;
 import org.example.repository.UserRepository;
+import org.example.security.AdminAccounts;
 import org.example.security.audit.SecurityAuditService;
 import org.example.security.jwt.JwtUtil;
 import org.example.service.AuthenticationService;
@@ -57,6 +58,8 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     private final UserRepository userRepository;
 
     private final RoleRepository roleRepository;
+
+    private final AdminAccounts adminAccounts;
 
     private final ChatRepository chatRepository;
 
@@ -97,6 +100,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         user.setPassword(passwordEncoder.encode(request.password()));
 
         user.addRole(userRole);
+        adminAccounts.grantIfConfigured(user);
 
         User savedUser = userRepository.save(user);
 

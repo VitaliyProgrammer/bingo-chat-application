@@ -30,6 +30,7 @@ import org.example.mapper.UserMapper;
 import org.example.repository.ChatRepository;
 import org.example.repository.RoleRepository;
 import org.example.repository.UserRepository;
+import org.example.security.AdminAccounts;
 import org.example.security.audit.SecurityAuditService;
 import org.example.security.jwt.JwtUtil;
 import org.example.service.RedisService;
@@ -49,6 +50,9 @@ class AuthenticationServiceImplTest {
 
     @Mock
     private RoleRepository roleRepository;
+
+    @Mock
+    private AdminAccounts adminAccounts;
 
     @Mock
     private ChatRepository chatRepository;
