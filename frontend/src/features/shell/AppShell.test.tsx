@@ -6,7 +6,7 @@ import { I18nProvider } from '../../lib/i18n/I18nProvider';
 import { ThemeProvider } from '../../theme/ThemeProvider';
 import type { CurrentUser } from '../auth/authApi';
 import { fetchChatList } from '../chats/chatsApi';
-import { GROUP_CHAT, NOTES_CHAT, OLENA_CHAT } from '../chats/testChats';
+import { GROUP_CHAT, OLENA_CHAT } from '../chats/testChats';
 import { fetchMessagePage, markChatOpened } from '../messages/messagesApi';
 import { messagePage } from '../messages/testMessages';
 import { updateServerLanguage } from '../settings/settingsApi';
@@ -37,6 +37,8 @@ const VITALIY: CurrentUser = {
   email: 'vitaliy@example.com',
   avatarUrl: null,
   demo: false,
+  admin: false,
+  unreadFeedbackReplies: 1,
 };
 
 function renderShell(onLogOut = vi.fn(() => Promise.resolve())) {
@@ -185,16 +187,14 @@ describe('chat list width', () => {
   });
 });
 
-describe('AppShell notes', () => {
-  it('opens the notes chat from the menu', async () => {
-    vi.mocked(fetchChatList).mockResolvedValue([NOTES_CHAT, GROUP_CHAT, OLENA_CHAT]);
+describe('AppShell sections', () => {
+  it('marks a new feedback reply and hides the admin section from users', async () => {
     const { user, menuToggle } = renderShell();
 
     await user.click(menuToggle);
-    await user.click(screen.getByRole('button', { name: 'Нотатки' }));
 
-    expect(await screen.findByRole('region', { name: 'Чат: Нотатки' })).toBeVisible();
-    expect(screen.getByRole('navigation', { name: 'Меню' })).toHaveAttribute('inert');
+    expect(screen.getByRole('button', { name: 'Фідбек, є нова відповідь' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Адмінка' })).not.toBeInTheDocument();
   });
 });
 

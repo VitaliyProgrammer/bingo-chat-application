@@ -13,7 +13,9 @@ interface AppMenuProps {
   onClose: (returnFocus: boolean) => void;
   onOpenThemes: () => void;
   onOpenSettings: () => void;
-  onOpenNotes: () => void;
+  hasFeedbackReply: boolean;
+  onOpenFeedback: () => void;
+  onOpenAdmin: () => void;
   onLogOut: () => Promise<void>;
 }
 
@@ -24,7 +26,9 @@ export function AppMenu({
   onClose,
   onOpenThemes,
   onOpenSettings,
-  onOpenNotes,
+  hasFeedbackReply,
+  onOpenFeedback,
+  onOpenAdmin,
   onLogOut,
 }: AppMenuProps) {
   const { t, language } = useI18n();
@@ -52,15 +56,24 @@ export function AppMenu({
         onSelect={() => onClose(true)}
       />
       <MenuItem
-        label={t.menu.notes}
+        label={t.menu.feedback}
+        accessibleLabel={hasFeedbackReply ? t.menu.feedbackUnread : undefined}
+        hasDot={hasFeedbackReply}
         icon={
           <>
-            <path d="M6 3h9l4 4v14H6z" />
-            <path d="M9 12h7M9 16h5" />
+            <path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z" />
+            <path d="M12 7v4M12 14h.01" />
           </>
         }
-        onSelect={onOpenNotes}
+        onSelect={onOpenFeedback}
       />
+      {user.admin && (
+        <MenuItem
+          label={t.menu.admin}
+          icon={<path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" />}
+          onSelect={onOpenAdmin}
+        />
+      )}
       <div className="flex-1" />
       <MenuItem
         label={t.menu.appearance}
@@ -112,6 +125,7 @@ interface MenuItemProps {
   icon?: ReactNode;
   code?: string;
   isCurrent?: boolean;
+  hasDot?: boolean;
   onSelect: () => void;
   ref?: Ref<HTMLButtonElement>;
 }
@@ -122,6 +136,7 @@ function MenuItem({
   icon,
   code,
   isCurrent = false,
+  hasDot = false,
   onSelect,
   ref,
 }: MenuItemProps) {
@@ -158,6 +173,7 @@ function MenuItem({
         </svg>
       )}
       <span className="truncate text-label font-semibold">{label}</span>
+      {hasDot && <span aria-hidden="true" className="menu-item-dot" />}
     </button>
   );
 }

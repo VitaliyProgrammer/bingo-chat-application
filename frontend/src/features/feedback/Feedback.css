@@ -1,0 +1,139 @@
+.feedback-dialog {
+  width: min(600px, calc(100vw - 32px));
+}
+
+.feedback-types {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 4px;
+  padding: 4px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--glass-chip);
+}
+
+.feedback-type {
+  padding: 10px;
+  border: 1px solid transparent;
+  border-radius: 12px;
+  color: var(--muted);
+  background: transparent;
+  font-size: var(--text-body);
+  font-weight: 700;
+}
+
+.feedback-type[aria-pressed='true'] {
+  border-color: var(--border);
+  color: var(--ink);
+  background: var(--glass-active);
+}
+
+.feedback-sent,
+.feedback-note {
+  margin: 0;
+  color: var(--muted);
+  font-size: var(--text-hint);
+}
+
+.feedback-sent {
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  color: var(--ink);
+  background: var(--glass-chip);
+  font-weight: 600;
+}
+
+.feedback-list {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.feedback-card {
+  display: grid;
+  gap: 10px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--glass-chip);
+}
+
+.feedback-card-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px;
+}
+
+.feedback-chip {
+  padding: 3px 10px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.feedback-chip[data-status='NEW'] {
+  color: var(--accent-text);
+}
+
+.feedback-chip[data-status='RESOLVED'] {
+  color: var(--online);
+}
+
+.feedback-chip[data-status='REJECTED'] {
+  color: var(--danger);
+}
+
+.feedback-email {
+  min-width: 0;
+  overflow: hidden;
+  color: var(--ink);
+  font-size: var(--text-small);
+  font-weight: 600;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.feedback-date {
+  margin-left: auto;
+  color: var(--faint);
+  font-size: var(--text-small);
+}
+
+.feedback-message {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: var(--text-body);
+}
+
+.feedback-reply {
+  display: grid;
+  gap: 4px;
+  padding: 10px 12px;
+  border-left: 3px solid var(--accent-text);
+  border-radius: 4px 12px 12px 4px;
+  background: var(--glass-active);
+}
+
+.feedback-reply b {
+  color: var(--accent-text);
+  font-size: var(--text-small);
+}
+
+.feedback-reply p {
+  margin: 0;
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+  font-size: var(--text-hint);
+}
+
+.feedback-type:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}

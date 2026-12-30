@@ -5,6 +5,8 @@ import { SidePanel } from '../chat-details/SidePanel';
 import { useChatList } from '../chats/useChatList';
 import { ChatWindow } from '../messages/ChatWindow';
 import { ThemeDialog } from '../appearance/ThemeDialog';
+import { AdminDialog } from '../admin/AdminDialog';
+import { FeedbackDialog } from '../feedback/FeedbackDialog';
 import { NewChatDialog } from '../new-chat/NewChatDialog';
 import { ReminderToasts } from '../reminders/ReminderToasts';
 import { SettingsDialog } from '../settings/SettingsDialog';
@@ -31,14 +33,16 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const listWidth = useListWidth(bodyRef);
   const sidePanel = useSidePanel();
   const [selectedChatId, setSelectedChatId] = useState<number | null>(null);
-  const chats = useChatList().data;
-  const selectedChat = chats?.find((chat) => chat.chatId === selectedChatId);
+  const selectedChat = useChatList().data?.find((chat) => chat.chatId === selectedChatId);
   useMessageFeed(selectedChat?.chatId ?? null);
   const showsSidePanel = selectedChat !== undefined && sidePanel.isOpen;
   const themesHint = useThemesHint();
   const [isThemeDialogOpen, setIsThemeDialogOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
   const [isNewChatOpen, setIsNewChatOpen] = useState(false);
+  const [activeSection, setActiveSection] = useState<'feedback' | 'admin' | null>(null);
+  const [hasSeenFeedbackReply, setHasSeenFeedbackReply] = useState(false);
+  const hasFeedbackReply = user.unreadFeedbackReplies > 0 && !hasSeenFeedbackReply;
   const newChatButtonRef = useRef<HTMLButtonElement>(null);
 
   function openMenu() {
@@ -63,12 +67,17 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
     menu.toggleRef.current?.focus({ preventScroll: true });
   }
 
-  function openNotes() {
-    const notesChat = chats?.find((chat) => chat.selfChat);
+  function openSection(section: 'feedback' | 'admin') {
     menu.close(false);
-    if (notesChat) {
-      setSelectedChatId(notesChat.chatId);
+    if (section === 'feedback') {
+      setHasSeenFeedbackReply(true);
     }
+    setActiveSection(section);
+  }
+
+  function closeSection() {
+    setActiveSection(null);
+    menu.toggleRef.current?.focus({ preventScroll: true });
   }
 
   function closeNewChat() {
@@ -101,7 +110,9 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
           onClose={menu.close}
           onOpenThemes={openThemes}
           onOpenSettings={openSettings}
-          onOpenNotes={openNotes}
+          hasFeedbackReply={hasFeedbackReply}
+          onOpenFeedback={() => openSection('feedback')}
+          onOpenAdmin={() => openSection('admin')}
           onLogOut={onLogOut}
         />
         <ChatListPane
@@ -152,6 +163,8 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
       </div>
       {isThemeDialogOpen && <ThemeDialog onClose={closeThemes} />}
       <ReminderToasts onOpenChat={setSelectedChatId} />
+      {activeSection === 'feedback' && <FeedbackDialog user={user} onClose={closeSection} />}
+      {activeSection === 'admin' && <AdminDialog onClose={closeSection} />}
       {isNewChatOpen && <NewChatDialog onClose={closeNewChat} onCreated={openCreatedChat} />}
       {isSettingsOpen && (
         <SettingsDialog user={user} onClose={closeSettings} onOpenThemes={openThemes} />

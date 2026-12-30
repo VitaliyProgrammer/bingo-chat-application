@@ -31,6 +31,8 @@ const VITALIY: CurrentUser = {
   email: 'vitaliy@example.com',
   avatarUrl: null,
   demo: false,
+  admin: false,
+  unreadFeedbackReplies: 0,
 };
 
 function showMessages(...newestFirst: ChatMessage[]) {
