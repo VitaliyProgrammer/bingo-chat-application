@@ -45,3 +45,9 @@ jobs:
 
       - name: Production build
         run: npm run build
+
+      - name: Docker image
+        run: docker build -t bingochat-web .
+
+      - name: nginx config
+        run: docker run --rm --add-host app:127.0.0.1 bingochat-web nginx -t

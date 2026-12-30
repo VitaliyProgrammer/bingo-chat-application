@@ -1,6 +1,7 @@
-# 💬 Bingo Chat Application — Spring Boot Back-End
+# 💬 Bingo Chat Application — Spring Boot + React
 
 [![CI](https://github.com/VitaliyProgrammer/bingo-chat-application/actions/workflows/ci.yml/badge.svg)](https://github.com/VitaliyProgrammer/bingo-chat-application/actions/workflows/ci.yml)
+[![Frontend](https://github.com/VitaliyProgrammer/bingo-chat-application/actions/workflows/frontend.yml/badge.svg)](https://github.com/VitaliyProgrammer/bingo-chat-application/actions/workflows/frontend.yml)
 ![Java](https://img.shields.io/badge/Java-17-orange?logo=openjdk&logoColor=white)
 ![Spring Boot](https://img.shields.io/badge/Spring%20Boot-3.2.4-6DB33F?logo=springboot&logoColor=white)
 ![WebSocket](https://img.shields.io/badge/Spring%20WebSocket-6.1.5-009688?logo=websocket&logoColor=white)
@@ -30,6 +31,10 @@ production: guaranteed message delivery even if a broker or the app itself crash
 mid-flight, correct behavior under concurrent writers, rate limiting against abuse,
 and a security layer that was tested against real attack-shaped inputs, not just
 happy paths.
+
+The web client lives in [`frontend/`](frontend): React 19, TypeScript, Tailwind CSS v4 and
+TanStack Query, with 14 themes, three interface languages (UK / EN / RU) and real-time updates over
+STOMP. Its design system is described in [`docs/05-frontend-design-system.md`](docs/05-frontend-design-system.md).
 
 The full technical breakdown lives in [`docs/`](docs/01-overview.md) - this README
 is the map, not the territory.
@@ -190,9 +195,13 @@ Full stack breakdown with the reasoning behind every choice:
 
 ## 🐳 Infrastructure & Deployment
 
-Docker Compose orchestrates the entire stack - app, MySQL, Redis, and RabbitMQ -
+Docker Compose orchestrates the entire stack - web client, app, MySQL, Redis, and RabbitMQ -
 with dependency-aware healthchecks, so the app container only starts once every
 dependency is actually ready, not just "started".
+
+The web client ships as an nginx image: it serves the built React app and proxies `/api` and
+`/ws` to the Spring app, so the browser sees a single origin in production exactly as it does
+with the Vite dev server.
 
 ## 🛠 Getting started
 
@@ -208,6 +217,7 @@ Once it's up:
 
 | What | Where |
 |---|---|
+| **BingoChat** | `http://localhost:5280` |
 | Swagger UI | `http://localhost:8080/swagger-ui/index.html` |
 | Health check | `http://localhost:8080/actuator/health` |
 | STOMP test page | `http://localhost:8080/stomp-test.html` |
@@ -215,6 +225,28 @@ Once it's up:
 ```bash
 docker-compose down   # stop everything
 ```
+
+### Try it in 30 seconds
+
+No registration needed: on the welcome screen type any name under **"or try without signing up"**.
+You join the shared demo room as a guest; the account disappears after 24 hours.
+
+To see real-time delivery, open a **new tab, an incognito window or another browser**, enter a
+different name and write to each other: messages, "typing…", read receipts and the unread counter
+update live.
+
+### Admin access
+
+Admins are set at deploy time, never by hand in the database. List their emails in
+`BINGO_ADMIN_EMAILS` (comma-separated, e.g. in a `.env` file next to `docker-compose.yml`):
+
+```bash
+BINGO_ADMIN_EMAILS=you@example.com
+```
+
+Register with that email (or restart the app for an existing account) and the menu shows
+**Admin**: the queue of user feedback with statuses and replies. Admins answer what users send
+them; they cannot read private chats.
 
 ### Frontend (React)
 
