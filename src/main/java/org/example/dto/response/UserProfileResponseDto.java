@@ -12,6 +12,7 @@ public record UserProfileResponseDto(
         String avatarUrl,
         int unreadFeedbackReplies,
         Language preferredLanguage,
-        boolean demo
+        boolean demo,
+        boolean admin
 ) {
 }

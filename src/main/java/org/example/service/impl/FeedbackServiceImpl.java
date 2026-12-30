@@ -97,6 +97,7 @@ public class FeedbackServiceImpl implements FeedbackService {
 
         if (request.adminReply() != null) {
             feedback.setAdminReply(request.adminReply());
+            feedback.setReplySeen(false);
             feedback.setRespondedAt(LocalDateTime.now());
         }
 
