@@ -158,6 +158,13 @@
     color 0.2s;
 }
 
+.menu-divider {
+  height: 1px;
+  margin: 6px 12px;
+  border: 0;
+  background: var(--border);
+}
+
 .menu-item-dot {
   width: 8px;
   height: 8px;
