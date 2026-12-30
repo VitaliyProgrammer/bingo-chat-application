@@ -167,7 +167,6 @@
 .reaction-emoji {
   font-size: 16px;
   line-height: 1;
-  translate: 0 -0.17em;
 }
 
 .message-row[data-own='false'] .reaction-chip {
