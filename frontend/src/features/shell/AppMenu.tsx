@@ -9,10 +9,18 @@ interface AppMenuProps {
   user: CurrentUser;
   currentItemRef: Ref<HTMLButtonElement>;
   onClose: (returnFocus: boolean) => void;
+  onOpenThemes: () => void;
   onLogOut: () => Promise<void>;
 }
 
-export function AppMenu({ isOpen, user, currentItemRef, onClose, onLogOut }: AppMenuProps) {
+export function AppMenu({
+  isOpen,
+  user,
+  currentItemRef,
+  onClose,
+  onOpenThemes,
+  onLogOut,
+}: AppMenuProps) {
   return (
     <nav id={APP_MENU_ID} aria-label="Меню" className="app-menu" data-open={isOpen} inert={!isOpen}>
       <MenuItem
@@ -29,6 +37,19 @@ export function AppMenu({ isOpen, user, currentItemRef, onClose, onLogOut }: App
         onSelect={() => onClose(true)}
       />
       <div className="flex-1" />
+      <MenuItem
+        label="Оформлення"
+        accessibleLabel="Оформлення: вибрати тему"
+        icon={
+          <>
+            <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z" />
+            <circle cx="7.5" cy="11" r="1" fill="currentColor" />
+            <circle cx="10.5" cy="7.5" r="1" fill="currentColor" />
+            <circle cx="15" cy="8" r="1" fill="currentColor" />
+          </>
+        }
+        onSelect={onOpenThemes}
+      />
       <MenuItem
         label="Вийти"
         icon={

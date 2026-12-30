@@ -4,6 +4,8 @@ import type { CurrentUser } from '../auth/authApi';
 import { SidePanel } from '../chat-details/SidePanel';
 import { useChatList } from '../chats/useChatList';
 import { ChatWindow } from '../messages/ChatWindow';
+import { ThemeDialog } from '../appearance/ThemeDialog';
+import { useThemesHint } from '../appearance/useThemesHint';
 import { useMessageFeed } from '../realtime/useMessageFeed';
 import { AppMenu } from './AppMenu';
 import { ChatListPane } from './ChatListPane';
@@ -27,6 +29,24 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const selectedChat = useChatList().data?.find((chat) => chat.chatId === selectedChatId);
   useMessageFeed(selectedChat?.chatId ?? null);
   const showsSidePanel = selectedChat !== undefined && sidePanel.isOpen;
+  const themesHint = useThemesHint();
+  const [isThemeDialogOpen, setIsThemeDialogOpen] = useState(false);
+
+  function openMenu() {
+    themesHint.dismiss();
+    menu.open();
+  }
+
+  function openThemes() {
+    themesHint.dismiss();
+    menu.close(false);
+    setIsThemeDialogOpen(true);
+  }
+
+  function closeThemes() {
+    setIsThemeDialogOpen(false);
+    menu.toggleRef.current?.focus({ preventScroll: true });
+  }
 
   return (
     <div className="app-window">
@@ -41,12 +61,16 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
           user={user}
           currentItemRef={menu.currentItemRef}
           onClose={menu.close}
+          onOpenThemes={openThemes}
           onLogOut={onLogOut}
         />
         <ChatListPane
           isMenuOpen={menu.isOpen}
           menuToggleRef={menu.toggleRef}
-          onOpenMenu={menu.open}
+          onOpenMenu={openMenu}
+          isThemesHintVisible={themesHint.isVisible}
+          onShowThemes={openThemes}
+          onDismissThemesHint={themesHint.dismiss}
           selectedChatId={selectedChatId}
           onSelectChat={setSelectedChatId}
           onGoHome={() => setSelectedChatId(null)}
@@ -82,6 +106,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
           onClick={() => menu.close(false)}
         />
       </div>
+      {isThemeDialogOpen && <ThemeDialog onClose={closeThemes} />}
     </div>
   );
 }

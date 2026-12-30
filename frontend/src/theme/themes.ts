@@ -130,6 +130,13 @@ export type Theme = (typeof THEMES)[number];
 
 export type ThemeId = Theme['id'];
 
+export const THEME_GROUPS: readonly { id: ThemeGroup; label: string }[] = [
+  { id: 'neon', label: 'Неон' },
+  { id: 'scenes', label: 'Сцени' },
+  { id: 'light', label: 'Світлі' },
+  { id: 'dark', label: 'Темні' },
+];
+
 export const DEFAULT_THEME_ID: ThemeId = 'aurora';
 
 export const THEME_STORAGE_KEY = 'bingo.theme';
@@ -144,4 +151,9 @@ export function getTheme(themeId: ThemeId): Theme {
     throw new Error(`Unknown theme: ${themeId}`);
   }
   return theme;
+}
+
+export function themeSwatchFill(theme: Theme): string {
+  const [start, end] = theme.swatch;
+  return `linear-gradient(135deg, ${start} 50%, ${end} 50%)`;
 }
