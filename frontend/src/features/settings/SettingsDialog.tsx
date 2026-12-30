@@ -48,11 +48,11 @@ function ProfileSection({ user }: { user: CurrentUser }) {
       <div className="settings-card">
         <ProfileAvatar user={user} />
         <span className="grid min-w-0 gap-0.5">
-          <b className="truncate text-body font-semibold">{fullName(user)}</b>
+          <b className="truncate text-status font-semibold">{fullName(user)}</b>
           {user.nickName && (
-            <span className="truncate text-small text-muted">@{user.nickName}</span>
+            <span className="truncate text-footnote text-muted">@{user.nickName}</span>
           )}
-          <span className="truncate text-small text-muted">
+          <span className="truncate text-footnote text-muted">
             {user.demo ? t.settings.demoAccount : user.email}
           </span>
         </span>
@@ -142,7 +142,7 @@ function AppearanceSection({ onOpenThemes }: { onOpenThemes: () => void }) {
         <ThemeSwatch theme={theme} size="large" />
         <span className="grid min-w-0 flex-1 gap-0.5">
           <b className="text-body font-semibold">{themeText.name}</b>
-          <small className="text-small text-muted">{themeText.description}</small>
+          <small className="text-description text-muted">{themeText.description}</small>
         </span>
         <button type="button" className="settings-action" onClick={onOpenThemes}>
           {t.settings.changeTheme}
