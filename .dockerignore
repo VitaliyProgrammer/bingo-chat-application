@@ -4,3 +4,4 @@ uploads/
 .git/
 *.iml
 *.log
+frontend/

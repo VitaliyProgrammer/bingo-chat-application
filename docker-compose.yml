@@ -53,6 +53,8 @@ services:
       RABBITMQ_USERNAME: guest
       RABBITMQ_PASSWORD: guest
       CORS_ALLOWED_ORIGINS: http://localhost:8080
+      SERVER_FORWARD_HEADERS_STRATEGY: native
+      BINGO_ADMIN_EMAILS: ${BINGO_ADMIN_EMAILS:-}
     volumes:
       - uploads-data:/app/uploads
     depends_on:
@@ -68,6 +70,14 @@ services:
       timeout: 5s
       retries: 20
       start_period: 90s
+
+  web:
+    build: ./frontend
+    ports:
+      - "5280:80"
+    depends_on:
+      app:
+        condition: service_healthy
 
 volumes:
   mysql-data:
