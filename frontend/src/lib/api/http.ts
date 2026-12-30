@@ -1,7 +1,7 @@
+import { readLanguage } from '../i18n/language';
 import { ApiError, NETWORK_ERROR_CODE } from './ApiError';
 
 export const API_PREFIX = '/api';
-const UI_LANGUAGE = 'uk';
 
 type HttpMethod = 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE';
 
@@ -17,7 +17,7 @@ interface ErrorBody {
 }
 
 export async function sendRequest<T>(path: string, request: HttpRequest = {}): Promise<T> {
-  const headers = new Headers({ 'Accept-Language': UI_LANGUAGE });
+  const headers = new Headers({ 'Accept-Language': readLanguage() });
   if (request.body !== undefined) {
     headers.set('Content-Type', 'application/json');
   }

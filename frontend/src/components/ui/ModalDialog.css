@@ -1,0 +1,44 @@
+.modal-dialog {
+  width: min(880px, calc(100vw - 32px));
+  max-height: min(88vh, 780px);
+  margin: auto;
+  padding: 0;
+  border-radius: 26px;
+  color: var(--ink);
+  overflow: hidden;
+}
+
+.modal-dialog[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.modal-dialog::backdrop {
+  background: rgba(6, 8, 20, 0.55);
+}
+
+.modal-dialog-head {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 22px 24px 16px;
+  border-bottom: 1px solid var(--divider);
+}
+
+.modal-dialog-body {
+  display: grid;
+  gap: 6px;
+  padding: 4px 24px 24px;
+  overflow: auto;
+}
+
+.modal-section-title {
+  margin: 16px 0 10px;
+  color: var(--muted);
+  font-size: var(--text-caption);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}

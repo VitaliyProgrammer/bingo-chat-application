@@ -1,4 +1,5 @@
 import type { ReactNode, Ref } from 'react';
+import { LANGUAGES, type LanguageCode } from '../../lib/i18n/language';
 import { fullName, initials } from '../../lib/names';
 import type { CurrentUser } from '../auth/authApi';
 
@@ -10,6 +11,8 @@ interface AppMenuProps {
   currentItemRef: Ref<HTMLButtonElement>;
   onClose: (returnFocus: boolean) => void;
   onOpenThemes: () => void;
+  language: LanguageCode;
+  onOpenSettings: () => void;
   onLogOut: () => Promise<void>;
 }
 
@@ -19,8 +22,12 @@ export function AppMenu({
   currentItemRef,
   onClose,
   onOpenThemes,
+  language,
+  onOpenSettings,
   onLogOut,
 }: AppMenuProps) {
+  const currentLanguage = LANGUAGES.find((option) => option.code === language) ?? LANGUAGES[0];
+
   return (
     <nav id={APP_MENU_ID} aria-label="Меню" className="app-menu" data-open={isOpen} inert={!isOpen}>
       <MenuItem
@@ -51,6 +58,22 @@ export function AppMenu({
         onSelect={onOpenThemes}
       />
       <MenuItem
+        label={currentLanguage.name}
+        accessibleLabel={`Мова інтерфейсу: ${currentLanguage.name}`}
+        code={currentLanguage.label}
+        onSelect={onOpenSettings}
+      />
+      <MenuItem
+        label="Налаштування"
+        icon={
+          <>
+            <circle cx="12" cy="12" r="3" />
+            <path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z" />
+          </>
+        }
+        onSelect={onOpenSettings}
+      />
+      <MenuItem
         label="Вийти"
         icon={
           <>
@@ -60,7 +83,7 @@ export function AppMenu({
         }
         onSelect={() => void onLogOut()}
       />
-      <ProfileSummary user={user} />
+      <ProfileSummary user={user} onSelect={onOpenSettings} />
     </nav>
   );
 }
@@ -68,7 +91,8 @@ export function AppMenu({
 interface MenuItemProps {
   label: string;
   accessibleLabel?: string;
-  icon: ReactNode;
+  icon?: ReactNode;
+  code?: string;
   isCurrent?: boolean;
   onSelect: () => void;
   ref?: Ref<HTMLButtonElement>;
@@ -78,6 +102,7 @@ function MenuItem({
   label,
   accessibleLabel,
   icon,
+  code,
   isCurrent = false,
   onSelect,
   ref,
@@ -91,28 +116,42 @@ function MenuItem({
       className="menu-item"
       onClick={onSelect}
     >
-      <svg
-        width="22"
-        height="22"
-        viewBox="0 0 24 24"
-        fill="none"
-        stroke="currentColor"
-        strokeWidth="1.8"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-        aria-hidden="true"
-        className="shrink-0"
-      >
-        {icon}
-      </svg>
+      {code ? (
+        <span
+          aria-hidden="true"
+          className="w-5.5 shrink-0 text-center font-display text-caption font-bold"
+        >
+          {code}
+        </span>
+      ) : (
+        <svg
+          width="22"
+          height="22"
+          viewBox="0 0 24 24"
+          fill="none"
+          stroke="currentColor"
+          strokeWidth="1.8"
+          strokeLinecap="round"
+          strokeLinejoin="round"
+          aria-hidden="true"
+          className="shrink-0"
+        >
+          {icon}
+        </svg>
+      )}
       <span className="truncate text-label font-semibold">{label}</span>
     </button>
   );
 }
 
-function ProfileSummary({ user }: { user: CurrentUser }) {
+function ProfileSummary({ user, onSelect }: { user: CurrentUser; onSelect: () => void }) {
   return (
-    <div className="mt-1 flex items-center gap-3 py-1.5 pr-2.5 pl-1.5">
+    <button
+      type="button"
+      aria-label={`Мій профіль: ${fullName(user)}, онлайн`}
+      className="profile-summary"
+      onClick={onSelect}
+    >
       <span className="profile-avatar">
         <span className="grid size-full place-items-center rounded-full bg-base text-small font-bold text-ink">
           {initials(user)}
@@ -123,6 +162,6 @@ function ProfileSummary({ user }: { user: CurrentUser }) {
         <span className="truncate">{fullName(user)}</span>
         <span className="text-online">онлайн</span>
       </span>
-    </div>
+    </button>
   );
 }
