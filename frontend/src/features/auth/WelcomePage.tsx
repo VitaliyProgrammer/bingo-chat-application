@@ -2,6 +2,8 @@ import { useState, type ReactNode } from 'react';
 import { authPanelId, authTabId, type AuthMode } from './authModes';
 import type { LoginValues, RegisterValues } from './authSchemas';
 import { AuthTabs } from './AuthTabs';
+import { ThemeButton } from '../appearance/ThemeButton';
+import { ThemeDialog } from '../appearance/ThemeDialog';
 import { DemoEntry } from './DemoEntry';
 import { LoginForm } from './LoginForm';
 import { RegisterForm } from './RegisterForm';
@@ -27,6 +29,7 @@ interface WelcomePageProps {
 export function WelcomePage({ onLogin, onRegister, onStartDemo }: WelcomePageProps) {
   const [activeMode, setActiveMode] = useState<AuthMode>('register');
   const heading = HEADINGS[activeMode];
+  const [isThemeDialogOpen, setIsThemeDialogOpen] = useState(false);
 
   return (
     <div className="relative z-1 p-2.5 phone:p-gutter">
@@ -52,8 +55,12 @@ export function WelcomePage({ onLogin, onRegister, onStartDemo }: WelcomePagePro
             </AuthPanel>
           </div>
           <DemoEntry onStart={onStartDemo} />
+          <div className="flex justify-center">
+            <ThemeButton onClick={() => setIsThemeDialogOpen(true)} />
+          </div>
         </section>
       </main>
+      {isThemeDialogOpen && <ThemeDialog onClose={() => setIsThemeDialogOpen(false)} />}
     </div>
   );
 }

@@ -1,16 +1,19 @@
 import { render, screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
+import { ThemeProvider } from '../../theme/ThemeProvider';
 import { WelcomePage } from './WelcomePage';
 
 function renderWelcomePage() {
   const user = userEvent.setup();
   render(
-    <WelcomePage
-      onLogin={() => Promise.resolve()}
-      onRegister={() => Promise.resolve()}
-      onStartDemo={() => Promise.resolve()}
-    />,
+    <ThemeProvider>
+      <WelcomePage
+        onLogin={() => Promise.resolve()}
+        onRegister={() => Promise.resolve()}
+        onStartDemo={() => Promise.resolve()}
+      />
+    </ThemeProvider>,
   );
 
   return {
@@ -67,5 +70,13 @@ describe('WelcomePage', () => {
     await user.click(registerTab);
 
     expect(registerEmail).toHaveValue('olena@example.com');
+  });
+
+  it('opens the theme picker from the theme button', async () => {
+    const { user } = renderWelcomePage();
+
+    await user.click(screen.getByRole('button', { name: 'Змінити тему оформлення' }));
+
+    expect(screen.getByRole('dialog', { name: 'Оформлення' })).toBeVisible();
   });
 });

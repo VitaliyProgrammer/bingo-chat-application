@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderWithQuery } from '../../test/renderWithQuery';
+import { ThemeProvider } from '../../theme/ThemeProvider';
 import type { CurrentUser } from '../auth/authApi';
 import { fetchChatList } from '../chats/chatsApi';
 import { GROUP_CHAT, OLENA_CHAT } from '../chats/testChats';
@@ -35,7 +36,11 @@ const VITALIY: CurrentUser = {
 
 function renderShell(onLogOut = vi.fn(() => Promise.resolve())) {
   const user = userEvent.setup();
-  renderWithQuery(<AppShell user={VITALIY} onLogOut={onLogOut} />);
+  renderWithQuery(
+    <ThemeProvider>
+      <AppShell user={VITALIY} onLogOut={onLogOut} />
+    </ThemeProvider>,
+  );
 
   return {
     user,
@@ -170,5 +175,64 @@ describe('chat list width', () => {
     await user.dblClick(resizer);
 
     expect(resizer).toHaveAttribute('aria-valuenow', '352');
+  });
+});
+
+describe('AppShell appearance', () => {
+  afterEach(() => {
+    window.localStorage.clear();
+    delete document.documentElement.dataset.theme;
+    delete document.documentElement.dataset.tone;
+  });
+
+  it('opens the theme picker from the menu', async () => {
+    const { user, menuToggle } = renderShell();
+
+    await user.click(menuToggle);
+    await user.click(screen.getByRole('button', { name: 'Оформлення: вибрати тему' }));
+
+    expect(screen.getByRole('dialog', { name: 'Оформлення' })).toBeVisible();
+    expect(screen.getByRole('button', { name: /Аврора/ })).toHaveAttribute('aria-pressed', 'true');
+  });
+
+  it('applies and remembers the chosen theme', async () => {
+    const { user, menuToggle } = renderShell();
+
+    await user.click(menuToggle);
+    await user.click(screen.getByRole('button', { name: 'Оформлення: вибрати тему' }));
+    await user.click(screen.getByRole('button', { name: /Хмара/ }));
+
+    expect(screen.getByRole('button', { name: /Хмара/ })).toHaveAttribute('aria-pressed', 'true');
+    expect(document.documentElement.dataset.theme).toBe('l-cloud');
+    expect(window.localStorage.getItem('bingo.theme')).toBe('l-cloud');
+  });
+
+  it('closes the picker and returns focus to the menu button', async () => {
+    const { user, menuToggle } = renderShell();
+
+    await user.click(menuToggle);
+    await user.click(screen.getByRole('button', { name: 'Оформлення: вибрати тему' }));
+    await user.click(screen.getByRole('button', { name: 'Закрити' }));
+
+    expect(screen.queryByRole('dialog', { name: 'Оформлення' })).not.toBeInTheDocument();
+    expect(menuToggle).toHaveFocus();
+  });
+
+  it('shows the themes hint only once', async () => {
+    const { user } = renderShell();
+
+    await user.click(screen.getByRole('button', { name: 'Пізніше' }));
+
+    expect(screen.queryByText('14 тем оформлення')).not.toBeInTheDocument();
+    expect(window.localStorage.getItem('bingo.themesHintSeen')).toBe('1');
+  });
+
+  it('opens the picker from the hint', async () => {
+    const { user } = renderShell();
+
+    await user.click(screen.getByRole('button', { name: 'Подивитися теми' }));
+
+    expect(screen.getByRole('dialog', { name: 'Оформлення' })).toBeVisible();
+    expect(screen.queryByText('14 тем оформлення')).not.toBeInTheDocument();
   });
 });

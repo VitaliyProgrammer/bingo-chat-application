@@ -1,5 +1,6 @@
 import type { Ref } from 'react';
 import brandInlineUrl from '../../assets/logo/brand-inline.webp';
+import { ThemesHint } from '../appearance/ThemesHint';
 import { ChatsPanel } from '../chats/ChatsPanel';
 import { APP_MENU_ID } from './AppMenu';
 
@@ -7,6 +8,9 @@ interface ChatListPaneProps {
   isMenuOpen: boolean;
   menuToggleRef: Ref<HTMLButtonElement>;
   onOpenMenu: () => void;
+  isThemesHintVisible: boolean;
+  onShowThemes: () => void;
+  onDismissThemesHint: () => void;
   selectedChatId: number | null;
   onSelectChat: (chatId: number) => void;
   onGoHome: () => void;
@@ -16,6 +20,9 @@ export function ChatListPane({
   isMenuOpen,
   menuToggleRef,
   onOpenMenu,
+  isThemesHintVisible,
+  onShowThemes,
+  onDismissThemesHint,
   selectedChatId,
   onSelectChat,
   onGoHome,
@@ -29,7 +36,9 @@ export function ChatListPane({
           aria-expanded={isMenuOpen}
           aria-controls={APP_MENU_ID}
           aria-label={isMenuOpen ? 'Закрити меню' : 'Відкрити меню'}
-          className="glass-chip grid size-10 shrink-0 place-items-center rounded-button text-ink aria-expanded:text-accent-text"
+          className={`glass-chip grid size-10 shrink-0 place-items-center rounded-button text-ink aria-expanded:text-accent-text ${
+            isThemesHintVisible ? 'menu-toggle-hint' : ''
+          }`}
           onClick={onOpenMenu}
         >
           <svg
@@ -61,6 +70,9 @@ export function ChatListPane({
         </button>
         <h1 className="sr-only">Чати</h1>
       </div>
+      {isThemesHintVisible && (
+        <ThemesHint onShowThemes={onShowThemes} onDismiss={onDismissThemesHint} />
+      )}
       <ChatsPanel selectedChatId={selectedChatId} onSelectChat={onSelectChat} />
     </aside>
   );
