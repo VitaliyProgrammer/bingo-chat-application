@@ -4,6 +4,7 @@
 @import './tokens.css';
 @import './surfaces.css';
 @import './scrollbars.css';
+@import './inputs.css';
 
 @layer base {
   html {

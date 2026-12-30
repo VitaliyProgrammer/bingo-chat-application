@@ -14,7 +14,6 @@ export function AppBackground() {
       {BLOB_CLASS_NAMES.map((className) => (
         <div key={className} className={`blob ${className}`} />
       ))}
-      <div className="stars" />
       <div className="grain" />
     </div>
   );

@@ -167,10 +167,10 @@ export function MessageComposer({
             aria-hidden="true"
             className="translate-y-px"
           >
-            <path
-              d="M21.6 2.4 2.9 9.9c-.8.3-.8 1.4 0 1.7l5.6 2.1 2.1 5.6c.3.8 1.4.8 1.7 0z"
-              fill="currentColor"
-            />
+            <g fill="currentColor" stroke="currentColor" strokeWidth="0.6" strokeLinejoin="round">
+              <path d="M21.8 2.2 1.6 9.8l8.5 2.7z" />
+              <path d="M21.8 2.2 11.5 13.9l2.7 8.5z" />
+            </g>
           </svg>
         </button>
       </div>

@@ -1,4 +1,5 @@
 import type { LanguageCode } from '../../../lib/i18n/language';
+import { newestSupportedEmojiVersion } from './emojiSupport';
 
 export interface EmojiOption {
   emoji: string;
@@ -19,6 +20,7 @@ export interface EmojiCatalog {
 }
 
 interface DatasetEmoji {
+  hexcode: string;
   unicode: string;
   label: string;
   group?: number;
@@ -51,8 +53,14 @@ const DATASETS: Record<LanguageCode, () => Promise<{ default: DatasetEmoji[] }>>
 };
 
 export async function loadEmojiCatalog(language: LanguageCode): Promise<EmojiCatalog> {
-  const { default: dataset } = await DATASETS[language]();
-  const sorted = [...dataset].sort((first, second) => (first.order ?? 0) - (second.order ?? 0));
+  const [{ default: dataset }, { default: versions }] = await Promise.all([
+    DATASETS[language](),
+    import('emojibase-data/versions/emoji.json'),
+  ]);
+  const unsupported = unsupportedHexcodes(versions, newestSupportedEmojiVersion());
+  const sorted = dataset
+    .filter((item) => !unsupported.has(item.hexcode))
+    .sort((first, second) => (first.order ?? 0) - (second.order ?? 0));
 
   const categories = CATEGORY_GROUPS.map(({ id, icon, group }) => ({
     id,
@@ -75,6 +83,14 @@ export async function loadEmojiCatalog(language: LanguageCode): Promise<EmojiCat
         .slice(0, SEARCH_LIMIT);
     },
   };
+}
+
+function unsupportedHexcodes(versions: Record<string, string[]>, newestVersion: number) {
+  return new Set(
+    Object.entries(versions)
+      .filter(([version]) => Number(version) > newestVersion)
+      .flatMap(([, hexcodes]) => hexcodes),
+  );
 }
 
 function toOption({ unicode, label, tags = [] }: DatasetEmoji): EmojiOption {

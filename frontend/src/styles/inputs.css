@@ -1,0 +1,15 @@
+@layer base {
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--ink);
+    caret-color: var(--ink);
+    transition: background-color 100000s ease-in-out 0s;
+  }
+}
+
+input[type='password'] {
+  font-size: 16.5px;
+  line-height: 22.5px;
+  letter-spacing: 0.04em;
+}
