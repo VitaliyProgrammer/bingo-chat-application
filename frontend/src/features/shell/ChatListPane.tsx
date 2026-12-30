@@ -15,6 +15,8 @@ interface ChatListPaneProps {
   selectedChatId: number | null;
   onSelectChat: (chatId: number) => void;
   onGoHome: () => void;
+  newChatButtonRef: Ref<HTMLButtonElement>;
+  onNewChat: () => void;
 }
 
 export function ChatListPane({
@@ -27,6 +29,8 @@ export function ChatListPane({
   selectedChatId,
   onSelectChat,
   onGoHome,
+  newChatButtonRef,
+  onNewChat,
 }: ChatListPaneProps) {
   const { t } = useI18n();
   return (
@@ -71,6 +75,27 @@ export function ChatListPane({
           />
         </button>
         <h1 className="sr-only">{t.chats.listLabel}</h1>
+        <button
+          ref={newChatButtonRef}
+          type="button"
+          aria-label={t.newChat.button}
+          title={t.newChat.button}
+          className="glass-chip ml-auto grid size-10 shrink-0 place-items-center rounded-button text-ink"
+          onClick={onNewChat}
+        >
+          <svg
+            width="18"
+            height="18"
+            viewBox="0 0 24 24"
+            fill="none"
+            stroke="currentColor"
+            strokeWidth="2"
+            strokeLinecap="round"
+            aria-hidden="true"
+          >
+            <path d="M12 5v14M5 12h14" />
+          </svg>
+        </button>
       </div>
       {isThemesHintVisible && (
         <ThemesHint onShowThemes={onShowThemes} onDismiss={onDismissThemesHint} />
