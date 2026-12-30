@@ -16,6 +16,8 @@ export interface CurrentUser {
   email: string;
   avatarUrl: string | null;
   demo: boolean;
+  admin: boolean;
+  unreadFeedbackReplies: number;
 }
 
 export async function logIn(values: LoginValues) {

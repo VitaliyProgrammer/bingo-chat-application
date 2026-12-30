@@ -1,0 +1,90 @@
+.admin-dialog {
+  width: min(820px, calc(100vw - 32px));
+}
+
+.admin-reply {
+  display: grid;
+  gap: 10px;
+  padding-top: 10px;
+  border-top: 1px solid var(--divider);
+}
+
+.admin-status {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--muted);
+  font-size: var(--text-hint);
+  font-weight: 600;
+}
+
+.admin-status select {
+  padding: 8px 12px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--glass-chip);
+  font-size: var(--text-hint);
+}
+
+.admin-status select option {
+  color: var(--ink);
+  background: var(--base);
+}
+
+.admin-reply-actions {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 12px;
+}
+
+.admin-reply-state {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.admin-save {
+  padding: 9px 18px;
+  border-radius: 12px;
+  color: var(--on-fill);
+  background: linear-gradient(135deg, var(--fill-start), var(--fill-end));
+  font-size: var(--text-hint);
+  font-weight: 700;
+}
+
+.admin-save:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.admin-pages {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 14px;
+  color: var(--muted);
+  font-size: var(--text-hint);
+}
+
+.admin-page-button {
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 36px;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  color: var(--ink);
+  background: var(--glass-chip);
+}
+
+.admin-page-button:disabled {
+  opacity: 0.4;
+}
+
+.admin-status select:focus-visible,
+.admin-save:focus-visible,
+.admin-page-button:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}

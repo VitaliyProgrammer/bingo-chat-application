@@ -26,6 +26,8 @@ const VITALIY: CurrentUser = {
   email: 'vitaliy@example.com',
   avatarUrl: null,
   demo: false,
+  admin: false,
+  unreadFeedbackReplies: 0,
 };
 const FROM_OLENA = chatMessage({ id: 10, senderId: 7, content: 'Привіт! Як справи?' });
 const MY_REPLY = chatMessage({

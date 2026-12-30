@@ -158,6 +158,16 @@
     color 0.2s;
 }
 
+.menu-item-dot {
+  width: 8px;
+  height: 8px;
+  margin-left: auto;
+  flex: none;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 10px var(--signal);
+}
+
 .menu-item:hover {
   background: var(--glass-chip);
   color: var(--ink);
