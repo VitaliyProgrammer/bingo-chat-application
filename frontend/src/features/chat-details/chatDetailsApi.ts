@@ -70,3 +70,11 @@ export function uploadGroupAvatar(chatId: number, image: Blob) {
 export function deleteGroupAvatar(chatId: number) {
   return apiRequest<void>(`/chats/${chatId}/avatar`, { method: 'DELETE' });
 }
+
+export function moderateGroup(chatId: number, shouldBlock: boolean, reason: string) {
+  const action = shouldBlock ? 'block' : 'unblock';
+  return apiRequest<void>(`/admin/chats/${chatId}/${action}`, {
+    method: 'POST',
+    body: { reason },
+  });
+}

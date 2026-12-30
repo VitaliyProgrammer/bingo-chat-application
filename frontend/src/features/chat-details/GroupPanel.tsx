@@ -4,6 +4,7 @@ import { useI18n } from '../../lib/i18n/useI18n';
 import type { ChatSummary } from '../chats/chatsApi';
 import { AvatarFileInput } from '../profile/AvatarFileInput';
 import { AddMembersDialog } from './AddMembersDialog';
+import { GroupModerationDialog } from './GroupModerationDialog';
 import type { ChatDetails, ChatMember } from './chatDetailsApi';
 import { ChatMembersCard } from './ChatMembersCard';
 import { useGroupActions } from './useGroupActions';
@@ -18,14 +19,23 @@ interface GroupPanelProps {
   details: ChatDetails | undefined;
   isError: boolean;
   currentUserId: number;
+  isSupport: boolean;
   onRetry: () => void;
 }
 
-export function GroupPanel({ chat, details, isError, currentUserId, onRetry }: GroupPanelProps) {
+export function GroupPanel({
+  chat,
+  details,
+  isError,
+  currentUserId,
+  isSupport,
+  onRetry,
+}: GroupPanelProps) {
   const { t } = useI18n();
   const actions = useGroupActions(chat.chatId);
   const [pending, setPending] = useState<PendingAction | null>(null);
   const [isAdding, setIsAdding] = useState(false);
+  const [isModerating, setIsModerating] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   const members = details?.members ?? [];
@@ -113,6 +123,16 @@ export function GroupPanel({ chat, details, isError, currentUserId, onRetry }: G
             {t.group.leave}
           </button>
           {mustTransferFirst && <p className="side-card-hint">{t.group.ownerMustTransfer}</p>}
+          {isSupport && (
+            <button
+              type="button"
+              className="side-action"
+              data-danger={!details.blocked}
+              onClick={() => setIsModerating(true)}
+            >
+              {details.blocked ? t.group.unblockGroup : t.group.blockGroup}
+            </button>
+          )}
           {error && (
             <p role="alert" className="side-card-hint" data-tone="danger">
               {error}
@@ -126,6 +146,14 @@ export function GroupPanel({ chat, details, isError, currentUserId, onRetry }: G
           memberIds={members.map((member) => member.id)}
           addMembers={actions.addMembers}
           onClose={() => setIsAdding(false)}
+        />
+      )}
+      {isModerating && details && (
+        <GroupModerationDialog
+          groupName={chat.userName}
+          isBlocked={details.blocked}
+          moderate={actions.moderate}
+          onClose={() => setIsModerating(false)}
         />
       )}
       {pending && (
