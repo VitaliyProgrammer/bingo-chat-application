@@ -23,15 +23,6 @@ public class NoteController {
 
     private final MessageService messageService;
 
-    @PostMapping("/messages/{id}/pin")
-    @ResponseStatus(HttpStatus.OK)
-    @Operation(summary = "Pin message in the SELF chat",
-            description = "Pins message inside personal chat")
-    public MessageResponseDto pinMessage(@PathVariable Long id) {
-
-        return messageService.pinMessage(id);
-    }
-
     @PostMapping("/{id}/reminder")
     @ResponseStatus(HttpStatus.CREATED)
     @Operation(summary = "Create reminder for the message",
