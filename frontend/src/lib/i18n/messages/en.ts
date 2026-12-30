@@ -393,6 +393,13 @@ export const en: Messages = {
     ownerMustTransfer: 'To leave, first make another member the admin.',
     blocked: 'Support has blocked this group, so management is unavailable.',
     actionFailed: 'Something went wrong. Please try again.',
+    blockGroup: 'Block group',
+    unblockGroup: 'Unblock group',
+    blockGroupHint:
+      'Members will see that support blocked the group, and group management stops. The reason is kept in the moderation log.',
+    unblockGroupHint: 'The group works as usual again. Briefly say why you lift the block.',
+    reason: 'Reason',
+    reasonRequired: 'Give a reason',
   },
   photo: {
     open: (name: string) => `Open photo: ${name}`,

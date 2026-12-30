@@ -18,10 +18,11 @@ const BIG_AVATAR_SIZE = 68;
 interface SidePanelProps {
   chat: ChatSummary;
   currentUserId: number;
+  isSupport?: boolean;
   isOpen: boolean;
 }
 
-export function SidePanel({ chat, currentUserId, isOpen }: SidePanelProps) {
+export function SidePanel({ chat, currentUserId, isSupport = false, isOpen }: SidePanelProps) {
   const { t } = useI18n();
   const details = useChatDetails(chat.chatId, isOpen);
   const kind = chatKind(chat);
@@ -46,6 +47,7 @@ export function SidePanel({ chat, currentUserId, isOpen }: SidePanelProps) {
               details={details.data}
               isError={details.isError}
               currentUserId={currentUserId}
+              isSupport={isSupport}
               onRetry={() => void details.refetch()}
             />
           )}

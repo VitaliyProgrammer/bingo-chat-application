@@ -4,6 +4,7 @@ import {
   addGroupMembers,
   deleteGroupAvatar,
   leaveGroup,
+  moderateGroup,
   removeGroupMember,
   transferGroupOwnership,
   uploadGroupAvatar,
@@ -39,6 +40,11 @@ export function useGroupActions(chatId: number) {
     }),
     changeAvatar: useMutation({
       mutationFn: (image: Blob) => uploadGroupAvatar(chatId, image),
+      onSuccess: refresh,
+    }),
+    moderate: useMutation({
+      mutationFn: ({ shouldBlock, reason }: { shouldBlock: boolean; reason: string }) =>
+        moderateGroup(chatId, shouldBlock, reason),
       onSuccess: refresh,
     }),
     removeAvatar: useMutation({

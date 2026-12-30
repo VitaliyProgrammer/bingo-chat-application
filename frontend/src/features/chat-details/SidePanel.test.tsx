@@ -10,6 +10,7 @@ import {
   fetchBlockedUsers,
   fetchChatDetails,
   leaveGroup,
+  moderateGroup,
   removeGroupMember,
   unblockUser,
   type ChatMember,
@@ -23,6 +24,7 @@ vi.mock('./chatDetailsApi', () => ({
   unblockUser: vi.fn(),
   removeGroupMember: vi.fn(() => Promise.resolve()),
   leaveGroup: vi.fn(() => Promise.resolve()),
+  moderateGroup: vi.fn(() => Promise.resolve()),
 }));
 vi.mock('../messages/messagesApi', async (importOriginal) => ({
   ...(await importOriginal<typeof import('../messages/messagesApi')>()),
@@ -150,6 +152,21 @@ describe('SidePanel', () => {
     expect(leaveGroup).toHaveBeenCalledWith(GROUP_CHAT.chatId);
     expect(screen.queryByRole('button', { name: /Дії з учасником/ })).toBeNull();
     expect(screen.queryByRole('button', { name: 'Додати учасників' })).toBeNull();
+  });
+  it('lets support block a group with a reason', async () => {
+    showGroup();
+    const user = userEvent.setup();
+    renderWithQuery(<SidePanel chat={GROUP_CHAT} currentUserId={10} isSupport isOpen />);
+
+    await user.click(await screen.findByRole('button', { name: 'Заблокувати групу' }));
+    const dialog = screen.getByRole('dialog');
+    await user.click(within(dialog).getByRole('button', { name: 'Заблокувати групу' }));
+    expect(within(dialog).getByText('Вкажіть причину')).toBeInTheDocument();
+
+    await user.type(within(dialog).getByLabelText('Причина'), 'Спам');
+    await user.click(within(dialog).getByRole('button', { name: 'Заблокувати групу' }));
+
+    expect(moderateGroup).toHaveBeenCalledWith(GROUP_CHAT.chatId, true, 'Спам');
   });
 });
 

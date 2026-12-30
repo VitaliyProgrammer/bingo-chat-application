@@ -158,6 +158,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
             key={selectedChat.chatId}
             chat={selectedChat}
             currentUserId={user.id}
+            isSupport={user.admin}
             isOpen={sidePanel.isOpen}
           />
         )}
