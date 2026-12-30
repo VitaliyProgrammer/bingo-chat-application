@@ -13,6 +13,7 @@ import { SettingsDialog } from '../settings/SettingsDialog';
 import { useServerLanguage } from '../settings/useServerLanguage';
 import { useThemesHint } from '../appearance/useThemesHint';
 import { useMessageFeed } from '../realtime/useMessageFeed';
+import { usePresenceHeartbeat } from '../realtime/usePresenceHeartbeat';
 import { AppMenu } from './AppMenu';
 import { ChatListPane } from './ChatListPane';
 import { EmptyChatState } from './EmptyChatState';
@@ -37,6 +38,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const [selectedChatId, setSelectedChatId] = useState<number | null>(null);
   const selectedChat = useChatList().data?.find((chat) => chat.chatId === selectedChatId);
   useMessageFeed(selectedChat?.chatId ?? null);
+  usePresenceHeartbeat();
   const showsSidePanel = selectedChat !== undefined && sidePanel.isOpen;
   const themesHint = useThemesHint();
   const [isThemeDialogOpen, setIsThemeDialogOpen] = useState(false);

@@ -22,6 +22,10 @@ export function useStompSubscription<T>(
   }, [client, destination, isConnected]);
 }
 
+export function useIsRealtimeConnected() {
+  return useRealtimeConnection().isConnected;
+}
+
 export function usePublish() {
   const { client } = useRealtimeConnection();
 

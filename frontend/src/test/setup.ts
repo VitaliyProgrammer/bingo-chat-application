@@ -9,6 +9,7 @@ afterEach(() => {
 vi.mock('../lib/realtime/useRealtime', () => ({
   useStompSubscription: vi.fn(),
   usePublish: vi.fn(() => vi.fn()),
+  useIsRealtimeConnected: vi.fn(() => false),
 }));
 
 HTMLDialogElement.prototype.showModal = function showModal(this: HTMLDialogElement) {
