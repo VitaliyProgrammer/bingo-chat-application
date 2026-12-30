@@ -5,7 +5,8 @@ import { PasswordField } from '../../components/ui/PasswordField';
 import { SubmitButton } from '../../components/ui/SubmitButton';
 import { TextField } from '../../components/ui/TextField';
 import { describeRegisterError } from './authErrors';
-import { registerSchema, type RegisterValues } from './authSchemas';
+import { createRegisterSchema, type RegisterValues } from './authSchemas';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface RegisterFormProps {
   onSubmit: (values: RegisterValues) => Promise<void>;
@@ -21,13 +22,14 @@ const EMPTY_VALUES: RegisterValues = {
 };
 
 export function RegisterForm({ onSubmit }: RegisterFormProps) {
+  const { t } = useI18n();
   const {
     register,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<RegisterValues>({
-    resolver: zodResolver(registerSchema),
+    resolver: zodResolver(createRegisterSchema(t.validation)),
     defaultValues: EMPTY_VALUES,
   });
 
@@ -35,7 +37,7 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
     try {
       await onSubmit(values);
     } catch (error) {
-      const problem = describeRegisterError(error);
+      const problem = describeRegisterError(error, t.authErrors);
       if (problem.field) {
         setError(problem.field, { message: problem.message }, { shouldFocus: true });
       } else {
@@ -47,28 +49,28 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
   return (
     <form
       noValidate
-      aria-label="Реєстрація"
+      aria-label={t.auth.registerTab}
       className="grid gap-3.5"
       onSubmit={(event) => void handleSubmit(submit)(event)}
     >
       <div className="grid gap-3 phone:grid-cols-2">
         <TextField
-          label="Ім'я"
+          label={t.auth.firstName}
           autoComplete="given-name"
-          placeholder="Віталій"
+          placeholder={t.auth.firstNamePlaceholder}
           error={errors.firstName?.message}
           {...register('firstName')}
         />
         <TextField
-          label="Прізвище"
+          label={t.auth.lastName}
           autoComplete="family-name"
-          placeholder="Петренко"
+          placeholder={t.auth.lastNamePlaceholder}
           error={errors.lastName?.message}
           {...register('lastName')}
         />
       </div>
       <TextField
-        label="Нікнейм"
+        label={t.auth.nickName}
         autoComplete="nickname"
         autoCapitalize="off"
         spellCheck={false}
@@ -94,24 +96,24 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
       />
       <div className="grid gap-3 phone:grid-cols-2">
         <PasswordField
-          label="Пароль"
+          label={t.auth.password}
           autoComplete="new-password"
-          placeholder="мін. 8 символів"
+          placeholder={t.auth.passwordPlaceholder}
           error={errors.password?.message}
           {...register('password')}
         />
         <TextField
-          label="Повторіть пароль"
+          label={t.auth.repeatPassword}
           type="password"
           autoComplete="new-password"
-          placeholder="ще раз"
+          placeholder={t.auth.repeatPasswordPlaceholder}
           error={errors.repeatPassword?.message}
           {...register('repeatPassword')}
         />
       </div>
       <FormAlert message={errors.root?.server?.message} />
       <SubmitButton isPending={isSubmitting}>
-        {isSubmitting ? 'Створюємо акаунт…' : 'Створити акаунт'}
+        {isSubmitting ? t.auth.creatingAccount : t.auth.createAccount}
       </SubmitButton>
     </form>
   );

@@ -1,4 +1,5 @@
 import { useRef, useState, type KeyboardEvent, type PointerEvent } from 'react';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 const KEYBOARD_STEP = 16;
 
@@ -28,6 +29,7 @@ export function PaneResizer({
   onResizeEnd,
   onReset,
 }: PaneResizerProps) {
+  const { t } = useI18n();
   const dragRef = useRef<Drag | null>(null);
   const [isDragging, setIsDragging] = useState(false);
 
@@ -83,7 +85,7 @@ export function PaneResizer({
       aria-valuemin={min}
       aria-valuemax={max}
       aria-valuenow={value}
-      title="Потягніть, щоб змінити ширину. Подвійний клік: стандартна ширина"
+      title={t.shell.resizerHint}
       data-dragging={isDragging}
       className="pane-resizer"
       onPointerDown={startDrag}

@@ -2,6 +2,7 @@ import { useCallback, useRef, useState, type RefObject } from 'react';
 import { MessageMenu, type MessageMenuItem } from './MessageMenu';
 import type { Reaction } from './messagesApi';
 import { ReactionPicker } from './reactions/ReactionPicker';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 type OpenPopover = 'reactions' | 'menu' | null;
 
@@ -28,6 +29,7 @@ export function MessageActions({
   onReply,
   onPopoverToggle,
 }: MessageActionsProps) {
+  const { t } = useI18n();
   const reactButtonRef = useRef<HTMLButtonElement>(null);
   const moreButtonRef = useRef<HTMLButtonElement>(null);
   const [openPopover, setOpenPopover] = useState<OpenPopover>(null);
@@ -62,7 +64,7 @@ export function MessageActions({
         ref={reactButtonRef}
         type="button"
         className="action-button"
-        aria-label="Додати реакцію"
+        aria-label={t.messages.addReaction}
         aria-haspopup="dialog"
         aria-expanded={openPopover === 'reactions'}
         onClick={() => toggle('reactions')}
@@ -82,7 +84,12 @@ export function MessageActions({
           <path d="M19 2v5M16.5 4.5h5" />
         </svg>
       </button>
-      <button type="button" className="action-button" aria-label="Відповісти" onClick={onReply}>
+      <button
+        type="button"
+        className="action-button"
+        aria-label={t.messages.reply}
+        onClick={onReply}
+      >
         <svg
           width="18"
           height="18"
@@ -102,7 +109,7 @@ export function MessageActions({
         ref={moreButtonRef}
         type="button"
         className="action-button"
-        aria-label="Ще дії"
+        aria-label={t.messages.moreActions}
         aria-haspopup="menu"
         aria-expanded={openPopover === 'menu'}
         onClick={() => toggle('menu')}

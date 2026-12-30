@@ -1,7 +1,8 @@
 import type { ReactNode, Ref } from 'react';
-import { LANGUAGES, type LanguageCode } from '../../lib/i18n/language';
+import { LANGUAGES } from '../../lib/i18n/language';
 import { fullName, initials } from '../../lib/names';
 import type { CurrentUser } from '../auth/authApi';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 export const APP_MENU_ID = 'app-menu';
 
@@ -11,7 +12,6 @@ interface AppMenuProps {
   currentItemRef: Ref<HTMLButtonElement>;
   onClose: (returnFocus: boolean) => void;
   onOpenThemes: () => void;
-  language: LanguageCode;
   onOpenSettings: () => void;
   onLogOut: () => Promise<void>;
 }
@@ -22,31 +22,37 @@ export function AppMenu({
   currentItemRef,
   onClose,
   onOpenThemes,
-  language,
   onOpenSettings,
   onLogOut,
 }: AppMenuProps) {
+  const { t, language } = useI18n();
   const currentLanguage = LANGUAGES.find((option) => option.code === language) ?? LANGUAGES[0];
 
   return (
-    <nav id={APP_MENU_ID} aria-label="Меню" className="app-menu" data-open={isOpen} inert={!isOpen}>
+    <nav
+      id={APP_MENU_ID}
+      aria-label={t.menu.label}
+      className="app-menu"
+      data-open={isOpen}
+      inert={!isOpen}
+    >
       <MenuItem
-        label="Згорнути"
-        accessibleLabel="Згорнути меню"
+        label={t.menu.collapse}
+        accessibleLabel={t.menu.collapseLabel}
         icon={<path d="M15 6l-6 6 6 6" />}
         onSelect={() => onClose(true)}
       />
       <MenuItem
         ref={currentItemRef}
-        label="Чати"
+        label={t.menu.chats}
         isCurrent
         icon={<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />}
         onSelect={() => onClose(true)}
       />
       <div className="flex-1" />
       <MenuItem
-        label="Оформлення"
-        accessibleLabel="Оформлення: вибрати тему"
+        label={t.menu.appearance}
+        accessibleLabel={t.menu.appearanceLabel}
         icon={
           <>
             <path d="M12 3a9 9 0 1 0 0 18c1.1 0 1.8-.8 1.8-1.7 0-.5-.2-.9-.5-1.2-.3-.3-.5-.7-.5-1.2 0-.9.8-1.7 1.7-1.7H16a5 5 0 0 0 5-5c0-4-4-7.2-9-7.2z" />
@@ -59,12 +65,12 @@ export function AppMenu({
       />
       <MenuItem
         label={currentLanguage.name}
-        accessibleLabel={`Мова інтерфейсу: ${currentLanguage.name}`}
+        accessibleLabel={t.menu.languageLabel(currentLanguage.name)}
         code={currentLanguage.label}
         onSelect={onOpenSettings}
       />
       <MenuItem
-        label="Налаштування"
+        label={t.menu.settings}
         icon={
           <>
             <circle cx="12" cy="12" r="3" />
@@ -74,7 +80,7 @@ export function AppMenu({
         onSelect={onOpenSettings}
       />
       <MenuItem
-        label="Вийти"
+        label={t.menu.logOut}
         icon={
           <>
             <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
@@ -145,10 +151,11 @@ function MenuItem({
 }
 
 function ProfileSummary({ user, onSelect }: { user: CurrentUser; onSelect: () => void }) {
+  const { t } = useI18n();
   return (
     <button
       type="button"
-      aria-label={`Мій профіль: ${fullName(user)}, онлайн`}
+      aria-label={t.menu.profileLabel(fullName(user))}
       className="profile-summary"
       onClick={onSelect}
     >
@@ -160,7 +167,7 @@ function ProfileSummary({ user, onSelect }: { user: CurrentUser; onSelect: () =>
       </span>
       <span className="grid min-w-0 text-label leading-tight font-semibold">
         <span className="truncate">{fullName(user)}</span>
-        <span className="text-online">онлайн</span>
+        <span className="text-online">{t.common.online}</span>
       </span>
     </button>
   );

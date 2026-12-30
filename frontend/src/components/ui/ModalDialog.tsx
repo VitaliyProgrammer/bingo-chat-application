@@ -1,5 +1,6 @@
 import './ModalDialog.css';
 import { useEffect, useRef, type MouseEvent, type ReactNode } from 'react';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface ModalDialogProps {
   title: string;
@@ -16,6 +17,7 @@ export function ModalDialog({
   onClose,
   children,
 }: ModalDialogProps) {
+  const { t } = useI18n();
   const dialogRef = useRef<HTMLDialogElement>(null);
 
   useEffect(() => {
@@ -54,7 +56,7 @@ export function ModalDialog({
         </div>
         <button
           type="button"
-          aria-label="Закрити"
+          aria-label={t.common.close}
           className="glass-chip grid size-10 shrink-0 place-items-center rounded-button text-ink"
           onClick={closeDialog}
         >

@@ -1,20 +1,22 @@
 import './Appearance.css';
 import { useTheme } from '../../theme/useTheme';
 import { ThemeSwatch } from './ThemeSwatch';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 export function ThemeButton({ onClick }: { onClick: () => void }) {
+  const { t } = useI18n();
   const { theme } = useTheme();
 
   return (
     <button
       type="button"
-      aria-label="Змінити тему оформлення"
+      aria-label={t.appearance.changeTheme}
       className="theme-button glass-chip"
       onClick={onClick}
     >
       <ThemeSwatch theme={theme} size="small" />
       <span>
-        Тема: <b>{theme.name}</b>
+        {t.appearance.themeChip} <b>{t.appearance.themes[theme.id].name}</b>
       </span>
       <svg
         width="16"

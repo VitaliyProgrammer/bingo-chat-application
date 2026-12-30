@@ -1,4 +1,6 @@
-export function typingText(names: string[]) {
+import type { Messages } from '../../lib/i18n/messages/uk';
+
+export function typingText(names: string[], messages: Messages['typing']) {
   const firstNames = names.map((name) => name.split(' ')[0] ?? name);
   const [first, second] = firstNames;
 
@@ -6,10 +8,10 @@ export function typingText(names: string[]) {
     return '';
   }
   if (firstNames.length === 1) {
-    return `${first} друкує…`;
+    return messages.one(first);
   }
-  if (firstNames.length === 2) {
-    return `${first} і ${second} друкують…`;
+  if (firstNames.length === 2 && second) {
+    return messages.two(first, second);
   }
-  return 'Кілька людей друкують…';
+  return messages.many;
 }

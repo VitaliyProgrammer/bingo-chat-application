@@ -3,23 +3,25 @@ import { ModalDialog } from '../../components/ui/ModalDialog';
 import { THEME_GROUPS, THEMES } from '../../theme/themes';
 import { useTheme } from '../../theme/useTheme';
 import { ThemeSwatch } from './ThemeSwatch';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 export function ThemeDialog({ onClose }: { onClose: () => void }) {
+  const { t } = useI18n();
   const { theme: currentTheme, selectTheme } = useTheme();
 
   return (
     <ModalDialog
-      title="Оформлення"
-      subtitle={`${THEMES.length} тем · зміни видно одразу`}
+      title={t.appearance.title}
+      subtitle={t.appearance.subtitle(THEMES.length)}
       onClose={onClose}
     >
       {THEME_GROUPS.map((group) => (
-        <section key={group.id} aria-labelledby={`theme-group-${group.id}`}>
-          <h3 id={`theme-group-${group.id}`} className="modal-section-title">
-            {group.label}
+        <section key={group} aria-labelledby={`theme-group-${group}`}>
+          <h3 id={`theme-group-${group}`} className="modal-section-title">
+            {t.appearance.groups[group]}
           </h3>
           <div className="theme-grid">
-            {THEMES.filter((theme) => theme.group === group.id).map((theme) => {
+            {THEMES.filter((theme) => theme.group === group).map((theme) => {
               const isCurrent = theme.id === currentTheme.id;
               return (
                 <button
@@ -32,9 +34,9 @@ export function ThemeDialog({ onClose }: { onClose: () => void }) {
                 >
                   <ThemeSwatch theme={theme} size="large" />
                   <span className="grid min-w-0 gap-0.5">
-                    <b className="text-body font-semibold">{theme.name}</b>
+                    <b className="text-body font-semibold">{t.appearance.themes[theme.id].name}</b>
                     <small className="text-small leading-snug text-muted">
-                      {theme.description}
+                      {t.appearance.themes[theme.id].description}
                     </small>
                   </span>
                 </button>

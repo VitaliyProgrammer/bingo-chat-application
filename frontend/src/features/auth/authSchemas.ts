@@ -1,54 +1,52 @@
 import { z } from 'zod';
+import type { Messages } from '../../lib/i18n/messages/uk';
+
+type ValidationMessages = Messages['validation'];
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
-const email = z
-  .string()
-  .trim()
-  .min(1, 'Email не може бути порожнім!')
-  .regex(EMAIL_PATTERN, 'Невірний формат email!');
+function emailField(messages: ValidationMessages) {
+  return z.string().trim().min(1, messages.emailEmpty).regex(EMAIL_PATTERN, messages.emailFormat);
+}
 
 function nameField(emptyMessage: string, sizeMessage: string) {
   return z.string().trim().min(1, emptyMessage).min(2, sizeMessage).max(50, sizeMessage);
 }
 
-export const loginSchema = z.object({
-  email,
-  password: z.string().min(1, 'Пароль не може бути порожнім!'),
-});
+export function createLoginSchema(messages: ValidationMessages) {
+  return z.object({
+    email: emailField(messages),
+    password: z.string().min(1, messages.passwordEmpty),
+  });
+}
 
-export type LoginValues = z.infer<typeof loginSchema>;
+export type LoginValues = z.infer<ReturnType<typeof createLoginSchema>>;
 
 const filledRepeatPassword = z.object({ repeatPassword: z.string().min(1) });
 
-export const registerSchema = z
-  .object({
-    firstName: nameField("Ім'я не може бути порожнім!", "Ім'я має містити від 2 до 50 символів!"),
-    lastName: nameField(
-      'Прізвище не може бути порожнім!',
-      'Прізвище має містити від 2 до 50 символів!',
-    ),
-    nickName: nameField(
-      'Нікнейм не може бути порожнім!',
-      'Нікнейм має містити від 2 до 50 символів!',
-    ),
-    email: email.max(255, 'Email не може перевищувати 255 символів!'),
-    password: z
-      .string()
-      .min(1, 'Пароль не може бути порожнім!')
-      .min(8, 'Пароль має містити щонайменше 8 символів!'),
-    repeatPassword: z.string().min(1, 'Повторення пароля не може бути порожнім!'),
-  })
-  .refine((values) => values.password === values.repeatPassword, {
-    message: 'Паролі не збігаються!',
-    path: ['repeatPassword'],
-    when: (payload) => filledRepeatPassword.safeParse(payload.value).success,
+export function createRegisterSchema(messages: ValidationMessages) {
+  return z
+    .object({
+      firstName: nameField(messages.firstNameEmpty, messages.firstNameSize),
+      lastName: nameField(messages.lastNameEmpty, messages.lastNameSize),
+      nickName: nameField(messages.nickNameEmpty, messages.nickNameSize),
+      email: emailField(messages).max(255, messages.emailTooLong),
+      password: z.string().min(1, messages.passwordEmpty).min(8, messages.passwordTooShort),
+      repeatPassword: z.string().min(1, messages.repeatPasswordEmpty),
+    })
+    .refine((values) => values.password === values.repeatPassword, {
+      message: messages.passwordsDiffer,
+      path: ['repeatPassword'],
+      when: (payload) => filledRepeatPassword.safeParse(payload.value).success,
+    });
+}
+
+export type RegisterValues = z.infer<ReturnType<typeof createRegisterSchema>>;
+
+export function createDemoSchema(messages: ValidationMessages) {
+  return z.object({
+    name: nameField(messages.firstNameEmpty, messages.firstNameSize),
   });
+}
 
-export type RegisterValues = z.infer<typeof registerSchema>;
-
-export const demoSchema = z.object({
-  name: nameField("Ім'я не може бути порожнім!", "Ім'я має містити від 2 до 50 символів!"),
-});
-
-export type DemoValues = z.infer<typeof demoSchema>;
+export type DemoValues = z.infer<ReturnType<typeof createDemoSchema>>;

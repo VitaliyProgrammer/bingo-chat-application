@@ -4,7 +4,6 @@ import type { CurrentUser } from '../auth/authApi';
 import { SidePanel } from '../chat-details/SidePanel';
 import { useChatList } from '../chats/useChatList';
 import { ChatWindow } from '../messages/ChatWindow';
-import { readLanguage, type LanguageCode } from '../../lib/i18n/language';
 import { ThemeDialog } from '../appearance/ThemeDialog';
 import { SettingsDialog } from '../settings/SettingsDialog';
 import { useThemesHint } from '../appearance/useThemesHint';
@@ -16,6 +15,7 @@ import { PaneResizer } from './PaneResizer';
 import { useAppMenu } from './useAppMenu';
 import { LIST_WIDTH, useListWidth } from './useListWidth';
 import { useSidePanel } from './useSidePanel';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface AppShellProps {
   user: CurrentUser;
@@ -23,6 +23,7 @@ interface AppShellProps {
 }
 
 export function AppShell({ user, onLogOut }: AppShellProps) {
+  const { t } = useI18n();
   const menu = useAppMenu();
   const bodyRef = useRef<HTMLDivElement>(null);
   const listWidth = useListWidth(bodyRef);
@@ -34,7 +35,6 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const themesHint = useThemesHint();
   const [isThemeDialogOpen, setIsThemeDialogOpen] = useState(false);
   const [isSettingsOpen, setIsSettingsOpen] = useState(false);
-  const [language, setLanguage] = useState<LanguageCode>(readLanguage);
 
   function openMenu() {
     themesHint.dismiss();
@@ -77,7 +77,6 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
           currentItemRef={menu.currentItemRef}
           onClose={menu.close}
           onOpenThemes={openThemes}
-          language={language}
           onOpenSettings={openSettings}
           onLogOut={onLogOut}
         />
@@ -93,7 +92,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
           onGoHome={() => setSelectedChatId(null)}
         />
         <PaneResizer
-          label="Ширина списку чатів"
+          label={t.shell.listWidth}
           min={LIST_WIDTH.min}
           max={LIST_WIDTH.max}
           value={listWidth.width}
@@ -127,13 +126,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
       </div>
       {isThemeDialogOpen && <ThemeDialog onClose={closeThemes} />}
       {isSettingsOpen && (
-        <SettingsDialog
-          user={user}
-          language={language}
-          onLanguageChange={setLanguage}
-          onClose={closeSettings}
-          onOpenThemes={openThemes}
-        />
+        <SettingsDialog user={user} onClose={closeSettings} onOpenThemes={openThemes} />
       )}
     </div>
   );

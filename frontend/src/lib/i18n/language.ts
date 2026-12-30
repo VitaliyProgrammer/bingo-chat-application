@@ -24,3 +24,9 @@ export function readLanguage(): LanguageCode {
 export function saveLanguage(language: LanguageCode) {
   storage.write(LANGUAGE_STORAGE_KEY, language);
 }
+
+export const LOCALES: Record<LanguageCode, string> = {
+  uk: 'uk-UA',
+  en: 'en-GB',
+  ru: 'ru-RU',
+};

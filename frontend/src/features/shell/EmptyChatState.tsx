@@ -1,7 +1,9 @@
 import mascotUrl from '../../assets/logo/mascot.webp';
 import wordmarkUrl from '../../assets/logo/wordmark.webp';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 export function EmptyChatState() {
+  const { t } = useI18n();
   return (
     <div className="grid min-h-0 flex-1 place-items-center overflow-hidden p-7.5 text-center">
       <div className="grid max-w-[520px] justify-items-center gap-3.5">
@@ -20,12 +22,9 @@ export function EmptyChatState() {
           className="relative h-13.5 w-auto drop-shadow-[0_4px_10px_rgba(0,0,0,0.3)]"
         />
         <h2 className="mt-1.5 mb-0 font-display text-heading font-semibold">
-          Обери чат або почни нову розмову
+          {t.shell.emptyTitle}
         </h2>
-        <p className="m-0 max-w-[40ch] text-muted">
-          Повідомлення доставляються навіть тоді, коли сервер чи брокер на мить падають. Гусак за
-          цим стежить.
-        </p>
+        <p className="m-0 max-w-[40ch] text-muted">{t.shell.emptyText}</p>
       </div>
     </div>
   );

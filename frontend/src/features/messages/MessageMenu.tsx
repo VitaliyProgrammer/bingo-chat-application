@@ -2,6 +2,7 @@ import { useEffect, useRef, type KeyboardEvent, type RefObject } from 'react';
 import { createPortal } from 'react-dom';
 import { useDismiss } from './useDismiss';
 import { usePopoverPosition } from './usePopoverPosition';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 export interface MessageMenuItem {
   label: string;
@@ -18,6 +19,7 @@ interface MessageMenuProps {
 }
 
 export function MessageMenu({ anchorRef, triggerRef, alignEnd, items, onClose }: MessageMenuProps) {
+  const { t } = useI18n();
   const menuRef = useRef<HTMLDivElement>(null);
   const position = usePopoverPosition(anchorRef, menuRef, alignEnd, String(items.length));
   useDismiss(menuRef, triggerRef, onClose);
@@ -51,7 +53,7 @@ export function MessageMenu({ anchorRef, triggerRef, alignEnd, items, onClose }:
     <div
       ref={menuRef}
       role="menu"
-      aria-label="Дії з повідомленням"
+      aria-label={t.messages.actionsMenu}
       className="message-menu"
       style={{
         top: position?.top ?? 0,

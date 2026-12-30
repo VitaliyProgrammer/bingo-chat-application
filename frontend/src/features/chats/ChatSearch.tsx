@@ -1,4 +1,5 @@
 import { useEffect, useRef } from 'react';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface ChatSearchProps {
   value: string;
@@ -6,6 +7,7 @@ interface ChatSearchProps {
 }
 
 export function ChatSearch({ value, onChange }: ChatSearchProps) {
+  const { t } = useI18n();
   const inputRef = useRef<HTMLInputElement>(null);
 
   useEffect(() => {
@@ -36,13 +38,13 @@ export function ChatSearch({ value, onChange }: ChatSearchProps) {
         <circle cx="11" cy="11" r="7" />
         <path d="m20 20-3.5-3.5" />
       </svg>
-      <span className="sr-only">Пошук чатів</span>
+      <span className="sr-only">{t.chats.search}</span>
       <input
         ref={inputRef}
         type="search"
         aria-keyshortcuts="Control+K"
         value={value}
-        placeholder="Пошук чатів"
+        placeholder={t.chats.search}
         className="min-w-0 flex-1 bg-transparent text-ink outline-none placeholder:text-faint [&::-webkit-search-cancel-button]:appearance-none"
         onChange={(event) => onChange(event.target.value)}
       />

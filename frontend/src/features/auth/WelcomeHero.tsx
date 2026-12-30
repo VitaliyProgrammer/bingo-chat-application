@@ -1,22 +1,20 @@
 import type { ReactNode } from 'react';
 import mascotUrl from '../../assets/logo/mascot.webp';
 import wordmarkUrl from '../../assets/logo/wordmark.webp';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface Feature {
-  title: string;
-  description: string;
+  id: 'delivery' | 'statuses' | 'reminders';
   icon: ReactNode;
 }
 
 const FEATURES: readonly Feature[] = [
   {
-    title: 'Гарантована доставка',
-    description: 'Повідомлення дійде, навіть якщо сервер на мить впаде.',
+    id: 'delivery',
     icon: <path d="M5 12.5l4.5 4.5L19 7.5" />,
   },
   {
-    title: 'Живі статуси',
-    description: 'Хто онлайн, хто друкує і хто вже прочитав.',
+    id: 'statuses',
     icon: (
       <>
         <circle cx="12" cy="12" r="4" />
@@ -25,8 +23,7 @@ const FEATURES: readonly Feature[] = [
     ),
   },
   {
-    title: 'Нагадування',
-    description: 'Попросіть нагадати про повідомлення в потрібний час.',
+    id: 'reminders',
     icon: (
       <>
         <circle cx="12" cy="13" r="8" />
@@ -37,9 +34,10 @@ const FEATURES: readonly Feature[] = [
 ];
 
 export function WelcomeHero() {
+  const { t } = useI18n();
   return (
     <section
-      aria-label="Про BingoChat"
+      aria-label={t.auth.heroLabel}
       className="grid content-center justify-items-center gap-4.5 border-b border-divider px-10 py-12 text-center desktop:border-r desktop:border-b-0"
     >
       <div className="grid justify-items-center">
@@ -59,16 +57,13 @@ export function WelcomeHero() {
         />
       </div>
       <p className="mt-1.5 mb-0 max-w-[26ch] font-display text-heading font-semibold">
-        Месенджер, який не губить жодного повідомлення
+        {t.auth.heroTitle}
       </p>
-      <p className="m-0 max-w-[46ch] text-lead text-muted">
-        Приватні й групові чати в реальному часі, статуси доставки, реакції, нагадування і
-        push-сповіщення.
-      </p>
+      <p className="m-0 max-w-[46ch] text-lead text-muted">{t.auth.heroLead}</p>
       <ul className="m-0 mt-2 grid w-full max-w-[680px] list-none gap-3 p-0 desktop:grid-cols-3">
         {FEATURES.map((feature) => (
           <li
-            key={feature.title}
+            key={t.auth.features[feature.id].title}
             className="glass-chip grid content-start gap-1.5 rounded-card p-3.5 text-left text-label text-muted"
           >
             <svg
@@ -85,8 +80,8 @@ export function WelcomeHero() {
             >
               {feature.icon}
             </svg>
-            <strong className="text-status text-ink">{feature.title}</strong>
-            {feature.description}
+            <strong className="text-status text-ink">{t.auth.features[feature.id].title}</strong>
+            {t.auth.features[feature.id].description}
           </li>
         ))}
       </ul>

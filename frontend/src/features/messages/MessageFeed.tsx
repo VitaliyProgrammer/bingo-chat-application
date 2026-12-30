@@ -3,6 +3,7 @@ import type { ChatMessage } from './messagesApi';
 import { MessageBubble } from './MessageBubble';
 import type { MessageHandlers } from './messageHandlers';
 import { groupByDay, lastOwnMessageId } from './messageView';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 const LOAD_OLDER_THRESHOLD_PX = 120;
 const STICK_TO_BOTTOM_THRESHOLD_PX = 80;
@@ -26,6 +27,7 @@ export function MessageFeed({
   onLoadOlder,
   handlers,
 }: MessageFeedProps) {
+  const { t } = useI18n();
   const feedRef = useRef<HTMLDivElement>(null);
   const heightBeforeOlderRef = useRef<number | null>(null);
   const isNearBottomRef = useRef(true);
@@ -68,7 +70,7 @@ export function MessageFeed({
   if (messages.length === 0) {
     return (
       <div className="grid flex-1 place-items-center p-7.5 text-center text-muted">
-        Повідомлень ще немає. Напишіть першим!
+        {t.messages.empty}
       </div>
     );
   }
@@ -77,7 +79,7 @@ export function MessageFeed({
     <div ref={feedRef} className="message-feed" onScroll={handleScroll}>
       {isLoadingOlder && (
         <p role="status" className="m-0 self-center text-small text-muted">
-          Завантажуємо старіші повідомлення…
+          {t.messages.loadingOlder}
         </p>
       )}
       {groupByDay(messages).map((day) => (

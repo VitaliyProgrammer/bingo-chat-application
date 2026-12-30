@@ -5,20 +5,11 @@ import { AuthTabs } from './AuthTabs';
 import { ThemeButton } from '../appearance/ThemeButton';
 import { ThemeDialog } from '../appearance/ThemeDialog';
 import { DemoEntry } from './DemoEntry';
+import { LanguageSwitch } from './LanguageSwitch';
 import { LoginForm } from './LoginForm';
 import { RegisterForm } from './RegisterForm';
 import { WelcomeHero } from './WelcomeHero';
-
-const HEADINGS: Record<AuthMode, { title: string; subtitle: string }> = {
-  register: {
-    title: 'Ласкаво просимо!',
-    subtitle: 'Створіть акаунт за хвилину. Гусак вже чекає…',
-  },
-  login: {
-    title: 'З поверненням!',
-    subtitle: 'Увійдіть, щоб продовжити розмови.',
-  },
-};
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface WelcomePageProps {
   onLogin: (values: LoginValues) => Promise<void>;
@@ -27,8 +18,12 @@ interface WelcomePageProps {
 }
 
 export function WelcomePage({ onLogin, onRegister, onStartDemo }: WelcomePageProps) {
+  const { t } = useI18n();
   const [activeMode, setActiveMode] = useState<AuthMode>('register');
-  const heading = HEADINGS[activeMode];
+  const heading =
+    activeMode === 'register'
+      ? { title: t.auth.registerTitle, subtitle: t.auth.registerSubtitle }
+      : { title: t.auth.loginTitle, subtitle: t.auth.loginSubtitle };
   const [isThemeDialogOpen, setIsThemeDialogOpen] = useState(false);
 
   return (
@@ -55,7 +50,8 @@ export function WelcomePage({ onLogin, onRegister, onStartDemo }: WelcomePagePro
             </AuthPanel>
           </div>
           <DemoEntry onStart={onStartDemo} />
-          <div className="flex justify-center">
+          <div className="flex flex-wrap items-center justify-center gap-2.5">
+            <LanguageSwitch />
             <ThemeButton onClick={() => setIsThemeDialogOpen(true)} />
           </div>
         </section>

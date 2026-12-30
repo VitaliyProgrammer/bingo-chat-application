@@ -1,8 +1,12 @@
 import type { ChatMessage } from './messagesApi';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 export function MessageStatusLine({ message }: { message: ChatMessage }) {
+  const { t } = useI18n();
   if (message.isPending) {
-    return <span className="pr-1 text-delivery font-semibold text-muted">Надсилаємо…</span>;
+    return (
+      <span className="pr-1 text-delivery font-semibold text-muted">{t.messages.sending}</span>
+    );
   }
   if (message.status === 'READ') {
     return (
@@ -21,7 +25,7 @@ export function MessageStatusLine({ message }: { message: ChatMessage }) {
           <path d="M2 12s3.6-7 10-7 10 7 10 7-3.6 7-10 7S2 12 2 12z" />
           <circle cx="12" cy="12" r="3" />
         </svg>
-        Прочитано
+        {t.messages.read}
       </span>
     );
   }
@@ -41,7 +45,7 @@ export function MessageStatusLine({ message }: { message: ChatMessage }) {
       >
         <path d="M5 12.5l4.5 4.5L19 7.5" />
       </svg>
-      {message.status === 'DELIVERED' ? 'Доставлено' : 'Надіслано'}
+      {message.status === 'DELIVERED' ? t.messages.delivered : t.messages.sent}
     </span>
   );
 }

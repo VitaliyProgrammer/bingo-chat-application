@@ -1,43 +1,54 @@
 import { ApiError } from '../../lib/api/ApiError';
+import type { Messages } from '../../lib/i18n/messages/uk';
+
+type AuthErrorMessages = Messages['authErrors'];
 
 const TOO_MANY_REQUESTS = 429;
-const UNREACHABLE_MESSAGE = "Не вдалося з'єднатися з сервером. Спробуйте ще раз.";
 
 export interface ServerProblem<Field extends string> {
   field?: Field;
   message: string;
 }
 
-export function describeLoginError(error: unknown): ServerProblem<never> {
+export function describeLoginError(
+  error: unknown,
+  messages: AuthErrorMessages,
+): ServerProblem<never> {
   if (error instanceof ApiError && error.code === 'AUTHENTICATION_FAILED') {
-    return { message: 'Невірний email або пароль!' };
+    return { message: messages.wrongCredentials };
   }
-  return describeCommonError(error);
+  return describeCommonError(error, messages);
 }
 
-export function describeRegisterError(error: unknown): ServerProblem<'email' | 'nickName'> {
+export function describeRegisterError(
+  error: unknown,
+  messages: AuthErrorMessages,
+): ServerProblem<'email' | 'nickName'> {
   if (error instanceof ApiError && error.code === 'EMAIL_TAKEN') {
-    return { field: 'email', message: 'Цей email вже зареєстровано!' };
+    return { field: 'email', message: messages.emailTaken };
   }
   if (error instanceof ApiError && error.code === 'NICKNAME_TAKEN') {
-    return { field: 'nickName', message: 'Цей нікнейм вже зайнятий!' };
+    return { field: 'nickName', message: messages.nickNameTaken };
   }
-  return describeCommonError(error);
+  return describeCommonError(error, messages);
 }
 
-export function describeDemoError(error: unknown): ServerProblem<never> {
-  return describeCommonError(error);
+export function describeDemoError(
+  error: unknown,
+  messages: AuthErrorMessages,
+): ServerProblem<never> {
+  return describeCommonError(error, messages);
 }
 
-function describeCommonError(error: unknown): ServerProblem<never> {
+function describeCommonError(error: unknown, messages: AuthErrorMessages): ServerProblem<never> {
   if (!(error instanceof ApiError)) {
-    return { message: UNREACHABLE_MESSAGE };
+    return { message: messages.unreachable };
   }
   if (error.status === TOO_MANY_REQUESTS) {
-    return { message: 'Забагато спроб. Спробуйте за хвилину.' };
+    return { message: messages.tooManyAttempts };
   }
   if (error.code === 'VALIDATION_ERROR') {
     return { message: error.message };
   }
-  return { message: UNREACHABLE_MESSAGE };
+  return { message: messages.unreachable };
 }
