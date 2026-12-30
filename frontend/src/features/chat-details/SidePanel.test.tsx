@@ -58,7 +58,7 @@ describe('SidePanel', () => {
       members: GROUP_MEMBERS,
     });
     const user = userEvent.setup();
-    renderWithQuery(<SidePanel chat={GROUP_CHAT} />);
+    renderWithQuery(<SidePanel chat={GROUP_CHAT} isOpen />);
 
     expect(await screen.findByText('Учасники · 6')).toBeInTheDocument();
     expect(screen.getByText(/створена 02\.10\.20 р\./)).toBeInTheDocument();
@@ -79,7 +79,7 @@ describe('SidePanel', () => {
     vi.mocked(fetchMessagePage).mockResolvedValue(
       messagePage([chatMessage({ id: 5, content: 'Мітап о 19:00', isPinned: true })]),
     );
-    renderWithQuery(<SidePanel chat={OLENA_CHAT} />);
+    renderWithQuery(<SidePanel chat={OLENA_CHAT} isOpen />);
 
     expect(await screen.findByText('@olena.koval')).toBeInTheDocument();
     expect(screen.getByText('онлайн')).toBeInTheDocument();
@@ -93,7 +93,7 @@ describe('SidePanel', () => {
       members: [],
     });
     const user = userEvent.setup();
-    renderWithQuery(<SidePanel chat={OLENA_CHAT} />);
+    renderWithQuery(<SidePanel chat={OLENA_CHAT} isOpen />);
 
     await user.click(await screen.findByRole('button', { name: 'Заблокувати користувача' }));
     const dialog = screen.getByRole('alertdialog');

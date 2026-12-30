@@ -14,31 +14,34 @@ const BIG_AVATAR_SIZE = 68;
 
 interface SidePanelProps {
   chat: ChatSummary;
+  isOpen: boolean;
 }
 
-export function SidePanel({ chat }: SidePanelProps) {
-  const details = useChatDetails(chat.chatId);
+export function SidePanel({ chat, isOpen }: SidePanelProps) {
+  const details = useChatDetails(chat.chatId, isOpen);
   const kind = chatKind(chat);
 
   return (
-    <aside aria-label="Деталі чату" className="side-panel">
-      {kind === 'person' ? (
-        <PersonTop chat={chat} details={details.data} />
-      ) : (
-        <ChatTop chat={chat} details={details.data} />
-      )}
-      <div className="side-panel-body">
-        {kind === 'group' && (
-          <ChatMembersCard
-            members={details.data?.members}
-            isError={details.isError}
-            onRetry={() => void details.refetch()}
-          />
+    <aside aria-label="Деталі чату" className="side-panel" data-open={isOpen} inert={!isOpen}>
+      <div className="side-panel-inner">
+        {kind === 'person' ? (
+          <PersonTop chat={chat} details={details.data} />
+        ) : (
+          <ChatTop chat={chat} details={details.data} />
         )}
-        <PinnedMessagesCard chatId={chat.chatId} />
-        {kind === 'person' && chat.companionId !== null && (
-          <BlockUserAction userId={chat.companionId} userName={chatTitle(chat)} />
-        )}
+        <div className="side-panel-body">
+          {kind === 'group' && (
+            <ChatMembersCard
+              members={details.data?.members}
+              isError={details.isError}
+              onRetry={() => void details.refetch()}
+            />
+          )}
+          <PinnedMessagesCard chatId={chat.chatId} />
+          {kind === 'person' && chat.companionId !== null && (
+            <BlockUserAction userId={chat.companionId} userName={chatTitle(chat)} />
+          )}
+        </div>
       </div>
     </aside>
   );
