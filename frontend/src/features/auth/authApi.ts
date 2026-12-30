@@ -58,3 +58,14 @@ export async function logOut() {
 export function fetchCurrentUser() {
   return apiRequest<CurrentUser>('/users/me');
 }
+
+export async function requestPasswordReset(email: string) {
+  await sendRequest<void>('/auth/password/forgot', { method: 'POST', body: { email } });
+}
+
+export async function resetPassword(token: string, newPassword: string) {
+  await sendRequest<void>('/auth/password/reset', {
+    method: 'POST',
+    body: { token, newPassword },
+  });
+}

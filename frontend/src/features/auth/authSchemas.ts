@@ -43,6 +43,27 @@ export function createRegisterSchema(messages: ValidationMessages) {
 
 export type RegisterValues = z.infer<ReturnType<typeof createRegisterSchema>>;
 
+export function createForgotPasswordSchema(messages: ValidationMessages) {
+  return z.object({ email: emailField(messages) });
+}
+
+export type ForgotPasswordValues = z.infer<ReturnType<typeof createForgotPasswordSchema>>;
+
+export function createResetPasswordSchema(messages: ValidationMessages) {
+  return z
+    .object({
+      password: z.string().min(1, messages.passwordEmpty).min(8, messages.passwordTooShort),
+      repeatPassword: z.string().min(1, messages.repeatPasswordEmpty),
+    })
+    .refine((values) => values.password === values.repeatPassword, {
+      message: messages.passwordsDiffer,
+      path: ['repeatPassword'],
+      when: (payload) => filledRepeatPassword.safeParse(payload.value).success,
+    });
+}
+
+export type ResetPasswordValues = z.infer<ReturnType<typeof createResetPasswordSchema>>;
+
 export function createDemoSchema(messages: ValidationMessages) {
   return z.object({
     name: nameField(messages.firstNameEmpty, messages.firstNameSize),

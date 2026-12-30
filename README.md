@@ -72,6 +72,7 @@ is the map, not the territory.
 - User-to-user blocking, enforced on both messaging and group invites
 - Admin-only group moderation, protected by tested method-level authorization
 - Rate limiting on auth endpoints and WebSocket subscribe/send, against brute-force and flood
+- Password reset by email: one-time hashed links, no account enumeration, every session ended after the change
 
 **🔁 Reliability**
 - Outbox pattern: a message is never "sent" without a guaranteed delivery event
@@ -195,7 +196,7 @@ Full stack breakdown with the reasoning behind every choice:
 
 ## 🐳 Infrastructure & Deployment
 
-Docker Compose orchestrates the entire stack - web client, app, MySQL, Redis, and RabbitMQ -
+Docker Compose orchestrates the entire stack - web client, app, MySQL, Redis, RabbitMQ and Mailpit -
 with dependency-aware healthchecks, so the app container only starts once every
 dependency is actually ready, not just "started".
 
@@ -221,6 +222,7 @@ Once it's up:
 | Swagger UI | `http://localhost:8080/swagger-ui/index.html` |
 | Health check | `http://localhost:8080/actuator/health` |
 | STOMP test page | `http://localhost:8080/stomp-test.html` |
+| Mailpit (local inbox) | `http://localhost:8025` |
 
 ```bash
 docker-compose down   # stop everything
@@ -234,6 +236,38 @@ You join the shared demo room as a guest; the account disappears after 24 hours.
 To see real-time delivery, open a **new tab, an incognito window or another browser**, enter a
 different name and write to each other: messages, "typing…", read receipts and the unread counter
 update live.
+
+### Forgot your password?
+
+On the **Log in** tab click **"Forgot password?"**, enter the email you signed up with and open the
+link from the letter. How it behaves:
+
+| Rule | Why |
+|---|---|
+| The answer is always "If an account with this email exists, we sent a link" | Nobody can use the form to find out who is registered |
+| The link works **once** and for **30 minutes** | A leaked or old letter is useless |
+| Asking again cancels the previous link | Only the newest letter counts |
+| After the change you are signed out on **every device** | Whoever knew the old password loses access |
+| 3 requests per 10 minutes | Protects inboxes from being flooded |
+| Demo accounts get no letters | They have no real mailbox and live 24 hours |
+
+Locally no real mail leaves your machine: `docker compose` starts **Mailpit**, which catches every
+letter. Open `http://localhost:8025` to read it and click the link (it points to
+`FRONTEND_URL`, `http://localhost:5280` by default; set `FRONTEND_URL=http://localhost:5180` when
+you work with the Vite dev server).
+
+On a server, point the same `MAIL_*` variables at any SMTP provider, no code changes:
+
+```bash
+MAIL_HOST=smtp-relay.brevo.com
+MAIL_PORT=587
+MAIL_USERNAME=your-login
+MAIL_PASSWORD=your-smtp-key
+MAIL_SMTP_AUTH=true
+MAIL_STARTTLS=true
+MAIL_FROM="BingoChat <you@example.com>"
+FRONTEND_URL=https://your-domain
+```
 
 ### Admin access
 

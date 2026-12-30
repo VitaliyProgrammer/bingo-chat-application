@@ -33,6 +33,17 @@ export function describeRegisterError(
   return describeCommonError(error, messages);
 }
 
+export function describeResetError(
+  error: unknown,
+  messages: AuthErrorMessages,
+  linkExpiredMessage: string,
+): ServerProblem<never> {
+  if (error instanceof ApiError && error.code === 'BAD_REQUEST') {
+    return { message: linkExpiredMessage };
+  }
+  return describeCommonError(error, messages);
+}
+
 export function describeDemoError(
   error: unknown,
   messages: AuthErrorMessages,
