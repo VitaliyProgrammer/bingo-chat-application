@@ -1,6 +1,7 @@
 import { useCallback, useEffect, useMemo, useState, type ReactNode } from 'react';
 import { getRefreshToken, onSessionEnded, refreshSession } from '../../lib/api/session';
 import * as authApi from './authApi';
+import type { CurrentUser } from './authApi';
 import { AuthContext, type AuthContextValue, type AuthState } from './AuthContext';
 import type { LoginValues, RegisterValues } from './authSchemas';
 
@@ -67,9 +68,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setState({ status: 'guest' });
   }, []);
 
+  const updateUser = useCallback((changes: Partial<CurrentUser>) => {
+    setState((current) =>
+      current.status === 'authenticated'
+        ? { status: 'authenticated', user: { ...current.user, ...changes } }
+        : current,
+    );
+  }, []);
+
   const value = useMemo<AuthContextValue>(
-    () => ({ state, logIn, register, startDemo, logOut }),
-    [state, logIn, register, startDemo, logOut],
+    () => ({ state, logIn, register, startDemo, logOut, updateUser }),
+    [state, logIn, register, startDemo, logOut, updateUser],
   );
 
   return <AuthContext value={value}>{children}</AuthContext>;

@@ -5,6 +5,7 @@ import { renderWithQuery } from '../../test/renderWithQuery';
 import { I18nProvider } from '../../lib/i18n/I18nProvider';
 import { ThemeProvider } from '../../theme/ThemeProvider';
 import type { CurrentUser } from '../auth/authApi';
+import { AuthContext, type AuthContextValue } from '../auth/AuthContext';
 import { fetchChatList } from '../chats/chatsApi';
 import { GROUP_CHAT, OLENA_CHAT } from '../chats/testChats';
 import { fetchMessagePage, markChatOpened } from '../messages/messagesApi';
@@ -43,12 +44,22 @@ const VITALIY: CurrentUser = {
 
 function renderShell(onLogOut = vi.fn(() => Promise.resolve())) {
   const user = userEvent.setup();
+  const auth: AuthContextValue = {
+    state: { status: 'authenticated', user: VITALIY },
+    logIn: vi.fn(),
+    register: vi.fn(),
+    startDemo: vi.fn(),
+    logOut: onLogOut,
+    updateUser: vi.fn(),
+  };
   renderWithQuery(
-    <I18nProvider>
-      <ThemeProvider>
-        <AppShell user={VITALIY} onLogOut={onLogOut} />
-      </ThemeProvider>
-    </I18nProvider>,
+    <AuthContext value={auth}>
+      <I18nProvider>
+        <ThemeProvider>
+          <AppShell user={VITALIY} onLogOut={onLogOut} />
+        </ThemeProvider>
+      </I18nProvider>
+    </AuthContext>,
   );
 
   return {

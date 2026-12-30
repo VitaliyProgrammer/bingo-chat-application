@@ -4,11 +4,13 @@ import { ModalDialog } from '../../components/ui/ModalDialog';
 import { Switch } from '../../components/ui/Switch';
 import { LANGUAGES, type LanguageCode } from '../../lib/i18n/language';
 import { useI18n } from '../../lib/i18n/useI18n';
-import { fullName, initials } from '../../lib/names';
+import { fullName } from '../../lib/names';
 import { isSoundEnabled, setSoundEnabled } from '../../lib/sounds/soundSettings';
 import { useTheme } from '../../theme/useTheme';
 import { ThemeSwatch } from '../appearance/ThemeSwatch';
 import type { CurrentUser } from '../auth/authApi';
+import { AvatarActions } from '../profile/AvatarActions';
+import { ProfileAvatar } from '../profile/ProfileAvatar';
 import { updateServerLanguage } from './settingsApi';
 
 interface SettingsDialogProps {
@@ -44,11 +46,7 @@ function ProfileSection({ user }: { user: CurrentUser }) {
         {t.settings.profile}
       </h3>
       <div className="settings-card">
-        <span className="profile-avatar">
-          <span className="grid size-full place-items-center rounded-full bg-base text-small font-bold text-ink">
-            {initials(user)}
-          </span>
-        </span>
+        <ProfileAvatar user={user} />
         <span className="grid min-w-0 gap-0.5">
           <b className="truncate text-body font-semibold">{fullName(user)}</b>
           {user.nickName && (
@@ -59,6 +57,7 @@ function ProfileSection({ user }: { user: CurrentUser }) {
           </span>
         </span>
       </div>
+      <AvatarActions user={user} />
     </section>
   );
 }

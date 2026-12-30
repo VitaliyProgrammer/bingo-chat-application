@@ -346,4 +346,16 @@ export const ru: Messages = {
     next: 'Следующая страница',
     page: (page: number, total: number) => `Страница ${page} из ${total}`,
   },
+  profile: {
+    addPhoto: 'Добавить фото',
+    changePhoto: 'Сменить фото',
+    removePhoto: 'Удалить фото',
+    choosePhoto: 'Выбрать фото профиля',
+    uploading: 'Загружаем…',
+    uploadFailed: 'Не удалось загрузить фото. Попробуйте ещё раз.',
+    removeFailed: 'Не удалось удалить фото.',
+    wrongType: 'Подходят только JPEG, PNG или WebP',
+    tooLarge: 'Фото должно быть до 10 МБ',
+    demoHint: 'Фото профиля доступно после регистрации',
+  },
 };

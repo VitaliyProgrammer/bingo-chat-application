@@ -1,6 +1,7 @@
 import type { ReactNode, Ref } from 'react';
 import { LANGUAGES } from '../../lib/i18n/language';
-import { fullName, initials } from '../../lib/names';
+import { fullName } from '../../lib/names';
+import { ProfileAvatar } from '../profile/ProfileAvatar';
 import type { CurrentUser } from '../auth/authApi';
 import { useI18n } from '../../lib/i18n/useI18n';
 
@@ -188,12 +189,7 @@ function ProfileSummary({ user, onSelect }: { user: CurrentUser; onSelect: () =>
       className="profile-summary"
       onClick={onSelect}
     >
-      <span className="profile-avatar">
-        <span className="grid size-full place-items-center rounded-full bg-base text-small font-bold text-ink">
-          {initials(user)}
-        </span>
-        <span className="online-dot right-px bottom-px" />
-      </span>
+      <ProfileAvatar user={user} showsOnline />
       <span className="grid min-w-0 text-label leading-tight font-semibold">
         <span className="truncate">{fullName(user)}</span>
         <span className="text-online">{t.common.online}</span>

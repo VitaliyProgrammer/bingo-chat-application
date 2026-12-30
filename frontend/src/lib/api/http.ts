@@ -18,7 +18,8 @@ interface ErrorBody {
 
 export async function sendRequest<T>(path: string, request: HttpRequest = {}): Promise<T> {
   const headers = new Headers({ 'Accept-Language': readLanguage() });
-  if (request.body !== undefined) {
+  const isForm = request.body instanceof FormData;
+  if (request.body !== undefined && !isForm) {
     headers.set('Content-Type', 'application/json');
   }
   if (request.accessToken) {
@@ -30,7 +31,7 @@ export async function sendRequest<T>(path: string, request: HttpRequest = {}): P
     response = await fetch(`${API_PREFIX}${path}`, {
       method: request.method ?? 'GET',
       headers,
-      body: request.body === undefined ? undefined : JSON.stringify(request.body),
+      body: isForm ? (request.body as FormData) : bodyAsJson(request.body),
     });
   } catch {
     throw new ApiError(0, NETWORK_ERROR_CODE, 'Server is unreachable');
@@ -39,8 +40,22 @@ export async function sendRequest<T>(path: string, request: HttpRequest = {}): P
   if (!response.ok) {
     throw await toApiError(response);
   }
-  const body = await response.text();
-  return (body ? JSON.parse(body) : undefined) as T;
+  return parseBody(await response.text()) as T;
+}
+
+function bodyAsJson(body: unknown) {
+  return body === undefined ? undefined : JSON.stringify(body);
+}
+
+function parseBody(body: string): unknown {
+  if (!body) {
+    return undefined;
+  }
+  try {
+    return JSON.parse(body);
+  } catch {
+    return body;
+  }
 }
 
 async function toApiError(response: Response): Promise<ApiError> {
