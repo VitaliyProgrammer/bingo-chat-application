@@ -6,6 +6,7 @@ interface ModalDialogProps {
   title: string;
   subtitle: string;
   className?: string;
+  closesOnBackdrop?: boolean;
   onClose: () => void;
   children: ReactNode;
 }
@@ -14,6 +15,7 @@ export function ModalDialog({
   title,
   subtitle,
   className = '',
+  closesOnBackdrop = true,
   onClose,
   children,
 }: ModalDialogProps) {
@@ -34,7 +36,7 @@ export function ModalDialog({
   }
 
   function closeOnBackdropClick(event: MouseEvent<HTMLDialogElement>) {
-    if (event.target === event.currentTarget) {
+    if (closesOnBackdrop && event.target === event.currentTarget) {
       closeDialog();
     }
   }

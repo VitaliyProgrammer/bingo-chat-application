@@ -1,10 +1,11 @@
 import './SidePanel.css';
 import { Avatar } from '../../components/ui/Avatar';
+import { PhotoButton } from '../../components/ui/PhotoButton';
 import { formatShortDate, parseServerDateTime } from '../../lib/dates';
 import { ChatAvatar } from '../chats/ChatAvatar';
 import type { ChatSummary } from '../chats/chatsApi';
 import type { Messages } from '../../lib/i18n/messages/uk';
-import { chatKind, chatTitle, isChatOnline } from '../chats/chatView';
+import { chatKind, chatPhoto, chatTitle, isChatOnline } from '../chats/chatView';
 import { BlockUserAction } from './BlockUserAction';
 import type { ChatDetails } from './chatDetailsApi';
 import { GroupPanel } from './GroupPanel';
@@ -70,7 +71,9 @@ function ChatTop({ chat, details }: TopProps) {
 
   return (
     <div className="side-panel-top">
-      <ChatAvatar chat={chat} size={BIG_AVATAR_SIZE} />
+      <PhotoButton imageUrl={chatPhoto(chat)} name={chatTitle(chat, t.chats.notes)}>
+        <ChatAvatar chat={chat} size={BIG_AVATAR_SIZE} />
+      </PhotoButton>
       <h2 className="side-panel-title">{chatTitle(chat, t.chats.notes)}</h2>
       <p className="side-panel-meta">
         <span>{isGroup ? groupKind(chat, t) : t.chats.personalNotes}</span>
@@ -87,13 +90,15 @@ function PersonTop({ chat, details }: TopProps) {
 
   return (
     <div className="side-panel-top">
-      <Avatar
-        name={chatTitle(chat, t.chats.notes)}
-        imageUrl={chat.avatarUrl}
-        color="personal"
-        isOnline={isOnline}
-        size={BIG_AVATAR_SIZE}
-      />
+      <PhotoButton imageUrl={chat.avatarUrl} name={chatTitle(chat, t.chats.notes)}>
+        <Avatar
+          name={chatTitle(chat, t.chats.notes)}
+          imageUrl={chat.avatarUrl}
+          color="personal"
+          isOnline={isOnline}
+          size={BIG_AVATAR_SIZE}
+        />
+      </PhotoButton>
       <h2 className="side-panel-title">{chatTitle(chat, t.chats.notes)}</h2>
       {companion?.nickName && <p className="side-panel-nick">@{companion.nickName}</p>}
       <p data-online={isOnline} className="side-panel-state">

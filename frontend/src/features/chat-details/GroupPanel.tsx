@@ -1,8 +1,8 @@
-import { useRef, useState, type ChangeEvent } from 'react';
+import { useState } from 'react';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { useI18n } from '../../lib/i18n/useI18n';
 import type { ChatSummary } from '../chats/chatsApi';
-import { AVATAR_MAX_BYTES, AVATAR_TYPES } from '../profile/avatarApi';
+import { AvatarFileInput } from '../profile/AvatarFileInput';
 import { AddMembersDialog } from './AddMembersDialog';
 import type { ChatDetails, ChatMember } from './chatDetailsApi';
 import { ChatMembersCard } from './ChatMembersCard';
@@ -24,7 +24,6 @@ interface GroupPanelProps {
 export function GroupPanel({ chat, details, isError, currentUserId, onRetry }: GroupPanelProps) {
   const { t } = useI18n();
   const actions = useGroupActions(chat.chatId);
-  const fileInputRef = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<PendingAction | null>(null);
   const [isAdding, setIsAdding] = useState(false);
   const [error, setError] = useState<string | null>(null);
@@ -48,24 +47,6 @@ export function GroupPanel({ chat, details, isError, currentUserId, onRetry }: G
       actions.leave.mutate(undefined, { onError });
     }
     setPending(null);
-  }
-
-  function chooseFile(event: ChangeEvent<HTMLInputElement>) {
-    const file = event.target.files?.[0];
-    event.target.value = '';
-    if (!file) {
-      return;
-    }
-    if (!AVATAR_TYPES.includes(file.type)) {
-      setError(t.profile.wrongType);
-      return;
-    }
-    if (file.size > AVATAR_MAX_BYTES) {
-      setError(t.profile.tooLarge);
-      return;
-    }
-    setError(null);
-    actions.changeAvatar.mutate(file, { onError: () => setError(t.group.photoFailed) });
   }
 
   const isPhotoBusy = actions.changeAvatar.isPending || actions.removeAvatar.isPending;
@@ -94,23 +75,18 @@ export function GroupPanel({ chat, details, isError, currentUserId, onRetry }: G
               <button type="button" className="side-action" onClick={() => setIsAdding(true)}>
                 {t.group.addMembers}
               </button>
-              <input
-                ref={fileInputRef}
-                type="file"
-                accept={AVATAR_TYPES.join(',')}
-                className="sr-only"
-                tabIndex={-1}
-                aria-label={t.group.choosePhoto}
-                onChange={chooseFile}
-              />
-              <button
-                type="button"
-                className="side-action"
+              <AvatarFileInput
+                inputLabel={t.group.choosePhoto}
+                buttonLabel={chat.avatarUrl ? t.group.changePhoto : t.group.addPhoto}
+                buttonClassName="side-action"
                 disabled={isPhotoBusy}
-                onClick={() => fileInputRef.current?.click()}
-              >
-                {chat.avatarUrl ? t.group.changePhoto : t.group.addPhoto}
-              </button>
+                onImage={(image) =>
+                  actions.changeAvatar.mutate(image, {
+                    onError: () => setError(t.group.photoFailed),
+                  })
+                }
+                onError={setError}
+              />
               {chat.avatarUrl && (
                 <button
                   type="button"
