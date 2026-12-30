@@ -2,7 +2,7 @@ import './Settings.css';
 import { useState } from 'react';
 import { ModalDialog } from '../../components/ui/ModalDialog';
 import { Switch } from '../../components/ui/Switch';
-import { LANGUAGES, type LanguageCode } from '../../lib/i18n/language';
+import { LANGUAGES } from '../../lib/i18n/language';
 import { useI18n } from '../../lib/i18n/useI18n';
 import { fullName } from '../../lib/names';
 import { isSoundEnabled, setSoundEnabled } from '../../lib/sounds/soundSettings';
@@ -11,7 +11,6 @@ import { ThemeSwatch } from '../appearance/ThemeSwatch';
 import type { CurrentUser } from '../auth/authApi';
 import { AvatarActions } from '../profile/AvatarActions';
 import { ProfileAvatar } from '../profile/ProfileAvatar';
-import { updateServerLanguage } from './settingsApi';
 
 interface SettingsDialogProps {
   user: CurrentUser;
@@ -99,11 +98,6 @@ function SoundSection() {
 function LanguageSection() {
   const { t, language, selectLanguage } = useI18n();
 
-  function changeLanguage(nextLanguage: LanguageCode) {
-    selectLanguage(nextLanguage);
-    void updateServerLanguage(nextLanguage).catch(() => undefined);
-  }
-
   return (
     <section aria-labelledby="settings-language">
       <h3 id="settings-language" className="modal-section-title">
@@ -117,7 +111,7 @@ function LanguageSection() {
             aria-pressed={option.code === language}
             data-autofocus={option.code === language || undefined}
             className="settings-language"
-            onClick={() => changeLanguage(option.code)}
+            onClick={() => selectLanguage(option.code)}
           >
             <span className="font-display text-small font-bold">{option.label}</span>
             <span className="text-label font-semibold">{option.name}</span>

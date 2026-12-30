@@ -27,6 +27,7 @@ const VITALIY: CurrentUser = {
   demo: false,
   admin: false,
   unreadFeedbackReplies: 0,
+  preferredLanguage: 'UK',
 };
 
 const SQUARE_IMAGE = new Blob(['square'], { type: 'image/webp' });

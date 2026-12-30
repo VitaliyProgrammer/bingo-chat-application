@@ -10,6 +10,7 @@ import { FeedbackDialog } from '../feedback/FeedbackDialog';
 import { NewChatDialog } from '../new-chat/NewChatDialog';
 import { ReminderToasts } from '../reminders/ReminderToasts';
 import { SettingsDialog } from '../settings/SettingsDialog';
+import { useServerLanguage } from '../settings/useServerLanguage';
 import { useThemesHint } from '../appearance/useThemesHint';
 import { useMessageFeed } from '../realtime/useMessageFeed';
 import { AppMenu } from './AppMenu';
@@ -28,6 +29,7 @@ interface AppShellProps {
 
 export function AppShell({ user, onLogOut }: AppShellProps) {
   const { t } = useI18n();
+  useServerLanguage();
   const menu = useAppMenu();
   const bodyRef = useRef<HTMLDivElement>(null);
   const listWidth = useListWidth(bodyRef);

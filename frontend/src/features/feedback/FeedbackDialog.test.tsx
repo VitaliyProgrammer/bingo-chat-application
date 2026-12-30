@@ -22,6 +22,7 @@ const VITALIY: CurrentUser = {
   demo: false,
   admin: false,
   unreadFeedbackReplies: 1,
+  preferredLanguage: 'UK',
 };
 
 const ANSWERED: Feedback = {

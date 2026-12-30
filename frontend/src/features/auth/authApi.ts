@@ -18,6 +18,7 @@ export interface CurrentUser {
   demo: boolean;
   admin: boolean;
   unreadFeedbackReplies: number;
+  preferredLanguage: string;
 }
 
 export async function logIn(values: LoginValues) {
