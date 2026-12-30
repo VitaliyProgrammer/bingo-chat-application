@@ -5,6 +5,7 @@ export interface MessageHandlers {
   reply: (message: ChatMessage) => void;
   edit: (message: ChatMessage) => void;
   remove: (message: ChatMessage) => void;
+  remind: (message: ChatMessage) => void;
   setPinned: (messageId: number, isPinned: boolean) => void;
   jumpTo: (messageId: number) => void;
 }

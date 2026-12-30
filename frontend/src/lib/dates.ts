@@ -66,6 +66,19 @@ export function formatDayLabel(date: Date, now = new Date()) {
   return formats().fullDate.format(date);
 }
 
+export function formatMoment(date: Date, now = new Date()) {
+  const daysAhead = calendarDaysBetween(now, date);
+  const day =
+    daysAhead >= 0 && daysAhead <= 1
+      ? capitalize(formats().relativeDays.format(daysAhead, 'day'))
+      : formats().dayMonth.format(date);
+  return `${day}, ${formats().time.format(date)}`;
+}
+
+export function toServerDateTime(date: Date) {
+  return date.toISOString().slice(0, 19);
+}
+
 export function formatShortDate(date: Date) {
   return `${formats().date.format(date)}${SHORT_DATE_SUFFIX[readLanguage()]}`;
 }

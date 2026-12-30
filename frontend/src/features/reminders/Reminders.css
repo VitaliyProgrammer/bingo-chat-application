@@ -1,0 +1,129 @@
+.reminder-dialog {
+  width: min(520px, calc(100vw - 32px));
+}
+
+.reminder-options {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+  gap: 10px;
+}
+
+.reminder-option {
+  display: grid;
+  justify-items: start;
+  gap: 4px;
+  padding: 12px 14px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  color: var(--ink);
+  background: var(--glass-chip);
+  text-align: left;
+}
+
+.reminder-option b {
+  font-size: var(--text-body);
+}
+
+.reminder-option span {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.reminder-option:hover:not(:disabled) {
+  background: var(--glass-active);
+}
+
+.reminder-option:disabled {
+  cursor: wait;
+  opacity: 0.7;
+}
+
+.reminder-saved {
+  margin: 0;
+  padding: 14px 16px;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  background: var(--glass-chip);
+  font-size: var(--text-body);
+  font-weight: 600;
+}
+
+.reminder-toasts {
+  position: fixed;
+  right: 24px;
+  bottom: 136px;
+  z-index: 40;
+  display: grid;
+  gap: 10px;
+  width: min(360px, calc(100vw - 48px));
+}
+
+.reminder-toast {
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 14px 14px 16px;
+  border-radius: 18px;
+  background: linear-gradient(160deg, var(--glass-active), transparent 60%), var(--base);
+  box-shadow: 0 18px 40px -18px rgba(0, 0, 0, 0.6);
+  animation: reminder-toast-in 0.35s var(--ease-smooth);
+}
+
+.reminder-toast-icon {
+  font-size: 22px;
+  line-height: 1.2;
+}
+
+.reminder-toast-text {
+  margin: 0;
+  overflow-wrap: anywhere;
+  color: var(--muted);
+  font-size: var(--text-hint);
+}
+
+.reminder-toast-open {
+  justify-self: start;
+  margin-top: 4px;
+  padding: 6px 12px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  color: var(--ink);
+  background: var(--glass-chip);
+  font-size: var(--text-small);
+  font-weight: 600;
+}
+
+.reminder-toast-open:hover,
+.reminder-toast-close:hover {
+  background: var(--glass-active);
+}
+
+.reminder-toast-close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  color: var(--muted);
+}
+
+.reminder-option:focus-visible,
+.reminder-toast-open:focus-visible,
+.reminder-toast-close:focus-visible {
+  outline: 2px solid var(--accent-text);
+  outline-offset: 2px;
+}
+
+@keyframes reminder-toast-in {
+  from {
+    opacity: 0;
+    transform: translateY(12px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reminder-toast {
+    animation: none;
+  }
+}

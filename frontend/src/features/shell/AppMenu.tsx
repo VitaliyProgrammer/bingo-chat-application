@@ -13,6 +13,7 @@ interface AppMenuProps {
   onClose: (returnFocus: boolean) => void;
   onOpenThemes: () => void;
   onOpenSettings: () => void;
+  onOpenNotes: () => void;
   onLogOut: () => Promise<void>;
 }
 
@@ -23,6 +24,7 @@ export function AppMenu({
   onClose,
   onOpenThemes,
   onOpenSettings,
+  onOpenNotes,
   onLogOut,
 }: AppMenuProps) {
   const { t, language } = useI18n();
@@ -48,6 +50,16 @@ export function AppMenu({
         isCurrent
         icon={<path d="M21 12a8 8 0 0 1-11.6 7.1L4 20l1-4.6A8 8 0 1 1 21 12z" />}
         onSelect={() => onClose(true)}
+      />
+      <MenuItem
+        label={t.menu.notes}
+        icon={
+          <>
+            <path d="M6 3h9l4 4v14H6z" />
+            <path d="M9 12h7M9 16h5" />
+          </>
+        }
+        onSelect={onOpenNotes}
       />
       <div className="flex-1" />
       <MenuItem

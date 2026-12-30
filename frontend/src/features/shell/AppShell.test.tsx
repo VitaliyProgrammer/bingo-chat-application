@@ -6,7 +6,7 @@ import { I18nProvider } from '../../lib/i18n/I18nProvider';
 import { ThemeProvider } from '../../theme/ThemeProvider';
 import type { CurrentUser } from '../auth/authApi';
 import { fetchChatList } from '../chats/chatsApi';
-import { GROUP_CHAT, OLENA_CHAT } from '../chats/testChats';
+import { GROUP_CHAT, NOTES_CHAT, OLENA_CHAT } from '../chats/testChats';
 import { fetchMessagePage, markChatOpened } from '../messages/messagesApi';
 import { messagePage } from '../messages/testMessages';
 import { updateServerLanguage } from '../settings/settingsApi';
@@ -182,6 +182,19 @@ describe('chat list width', () => {
     await user.dblClick(resizer);
 
     expect(resizer).toHaveAttribute('aria-valuenow', '352');
+  });
+});
+
+describe('AppShell notes', () => {
+  it('opens the notes chat from the menu', async () => {
+    vi.mocked(fetchChatList).mockResolvedValue([NOTES_CHAT, GROUP_CHAT, OLENA_CHAT]);
+    const { user, menuToggle } = renderShell();
+
+    await user.click(menuToggle);
+    await user.click(screen.getByRole('button', { name: 'Нотатки' }));
+
+    expect(await screen.findByRole('region', { name: 'Чат: Нотатки' })).toBeVisible();
+    expect(screen.getByRole('navigation', { name: 'Меню' })).toHaveAttribute('inert');
   });
 });
 
