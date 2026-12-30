@@ -150,6 +150,8 @@ export const en: Messages = {
     blockConfirm: 'Block',
   },
   messages: {
+    emoji: 'Emoji',
+    emojiPicker: 'Emoji picker',
     chatLabel: (title: string) => `Chat: ${title}`,
     loading: 'Loading messages…',
     loadFailed: 'Could not load the messages.',

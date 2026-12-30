@@ -8,22 +8,18 @@ import {
 } from 'react';
 import { createPortal } from 'react-dom';
 import type { Reaction } from '../messagesApi';
+import { EmojiBrowser } from './EmojiBrowser';
+import { EMOJI_GRID_COLUMNS, moveEmojiFocus, useEmojiBrowser } from './useEmojiBrowser';
 import {
-  EMOJI_CATEGORIES,
   GROUP_REACTION_LIMIT,
   emojiLabel,
   QUICK_REACTIONS,
-  searchEmojis,
   type EmojiOption,
 } from './emojiCatalog';
 import { isReactionBlocked } from './reactionRules';
-import { readRecentReactions } from './recentReactions';
 import { useDismiss } from '../useDismiss';
 import { usePopoverPosition } from '../usePopoverPosition';
 import { useI18n } from '../../../lib/i18n/useI18n';
-
-const RECENT_CATEGORY = 'recent';
-const FULL_GRID_COLUMNS = 8;
 
 interface ReactionPickerProps {
   anchorRef: RefObject<HTMLElement | null>;
@@ -47,20 +43,15 @@ export function ReactionPicker({
   onClose,
 }: ReactionPickerProps) {
   const { t } = useI18n();
-
-  function categoryName(id: string) {
-    return id === RECENT_CATEGORY ? t.reactions.recent : (t.reactions.categories[id] ?? id);
-  }
   const pickerRef = useRef<HTMLDivElement>(null);
   const dismiss = useCallback(() => onClose(false), [onClose]);
   const [isExpanded, setIsExpanded] = useState(false);
-  const [categoryId, setCategoryId] = useState(RECENT_CATEGORY);
-  const [query, setQuery] = useState('');
+  const browser = useEmojiBrowser();
   const position = usePopoverPosition(
     anchorRef,
     pickerRef,
     alignEnd,
-    `${isExpanded}-${categoryId}-${query}`,
+    `${isExpanded}-${browser.layoutKey}`,
   );
 
   useEffect(() => {
@@ -79,23 +70,8 @@ export function ReactionPicker({
       onClose(true);
       return;
     }
-    const buttons = [
-      ...(pickerRef.current?.querySelectorAll<HTMLButtonElement>('.picker-emoji') ?? []),
-    ];
-    const index = buttons.indexOf(event.target as HTMLButtonElement);
-    const columns = isExpanded ? FULL_GRID_COLUMNS : buttons.length;
-    const steps: Record<string, number> = {
-      ArrowRight: 1,
-      ArrowLeft: -1,
-      ArrowDown: columns,
-      ArrowUp: -columns,
-    };
-    const step = steps[event.key];
-    if (step === undefined || index < 0) {
-      return;
-    }
-    event.preventDefault();
-    buttons[Math.max(0, Math.min(buttons.length - 1, index + step))]?.focus();
+    const quickColumns = pickerRef.current?.querySelectorAll('.picker-emoji').length ?? 1;
+    moveEmojiFocus(event, pickerRef.current, isExpanded ? EMOJI_GRID_COLUMNS : quickColumns);
   }
 
   function renderEmoji({ emoji, keywords }: EmojiOption) {
@@ -120,18 +96,6 @@ export function ReactionPicker({
     );
   }
 
-  const category = EMOJI_CATEGORIES.find((item) => item.id === categoryId);
-  const isSearching = query.trim() !== '';
-  const visibleEmojis = isSearching
-    ? searchEmojis(query)
-    : category
-      ? category.emojis
-      : readRecentReactions().map((emoji) => ({ emoji, keywords: emojiLabel(emoji) }));
-  const title = isSearching
-    ? t.reactions.searchResults
-    : category
-      ? t.reactions.categories[category.id]
-      : t.reactions.recent;
   const isAtGroupLimit = isGroup && reactions.length >= GROUP_REACTION_LIMIT;
 
   return createPortal(
@@ -150,58 +114,11 @@ export function ReactionPicker({
       onKeyDown={handleKeyDown}
     >
       {isExpanded ? (
-        <>
-          <label className="picker-search">
-            <svg
-              width="16"
-              height="16"
-              viewBox="0 0 24 24"
-              fill="none"
-              stroke="currentColor"
-              strokeWidth="2"
-              strokeLinecap="round"
-              aria-hidden="true"
-            >
-              <circle cx="11" cy="11" r="7" />
-              <path d="M20 20l-3.5-3.5" />
-            </svg>
-            <span className="sr-only">{t.reactions.search}</span>
-            <input
-              value={query}
-              placeholder={t.reactions.searchPlaceholder}
-              autoComplete="off"
-              onChange={(event) => setQuery(event.target.value)}
-            />
-          </label>
-          <div role="tablist" className="picker-tabs">
-            {[{ id: RECENT_CATEGORY, icon: '🕒' }, ...EMOJI_CATEGORIES].map((tab) => (
-              <button
-                key={tab.id}
-                type="button"
-                role="tab"
-                className="picker-tab"
-                aria-selected={!isSearching && tab.id === categoryId}
-                aria-label={categoryName(tab.id)}
-                title={categoryName(tab.id)}
-                onClick={() => {
-                  setCategoryId(tab.id);
-                  setQuery('');
-                }}
-              >
-                {tab.icon}
-              </button>
-            ))}
-          </div>
-          <p className="picker-title">{title}</p>
-          {isAtGroupLimit && <p className="picker-note">{t.reactions.limitReached}</p>}
-          <div className="picker-grid">
-            {visibleEmojis.length > 0 ? (
-              visibleEmojis.map(renderEmoji)
-            ) : (
-              <p className="picker-empty">{t.reactions.nothingFound}</p>
-            )}
-          </div>
-        </>
+        <EmojiBrowser
+          browser={browser}
+          notice={isAtGroupLimit && <p className="picker-note">{t.reactions.limitReached}</p>}
+          renderEmoji={renderEmoji}
+        />
       ) : (
         <>
           {QUICK_REACTIONS.map((emoji) => renderEmoji({ emoji, keywords: emojiLabel(emoji) }))}
