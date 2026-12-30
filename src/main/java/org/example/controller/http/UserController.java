@@ -44,7 +44,8 @@ public class UserController {
     @ResponseStatus(HttpStatus.OK)
     @Operation(summary = "Search users by nickname",
             description = "Search users using nickname with partial matching")
-    public List<UserSearchResponseDto> searchProfile(String nickName) {
+    public List<UserSearchResponseDto> searchProfile(
+            @RequestParam(required = false) String nickName) {
 
         return userService.searchByNickname(nickName);
     }

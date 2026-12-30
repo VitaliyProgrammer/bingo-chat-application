@@ -9,6 +9,7 @@ import static org.mockito.ArgumentMatchers.isNull;
 import static org.mockito.Mockito.lenient;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
+import static org.mockito.Mockito.verifyNoInteractions;
 import static org.mockito.Mockito.when;
 
 import java.util.List;
@@ -62,7 +63,7 @@ class UserServiceImplTest {
     @BeforeEach
     void setUp() {
         currentUser = user(CURRENT_USER_ID);
-        when(currentUserProvider.getAuthenticatedUser()).thenReturn(currentUser);
+        lenient().when(currentUserProvider.getAuthenticatedUser()).thenReturn(currentUser);
         lenient().when(currentUserProvider.getCurrentLocale()).thenReturn(Locale.ENGLISH);
     }
 
@@ -186,5 +187,24 @@ class UserServiceImplTest {
         User result = new User();
         result.setId(id);
         return result;
+    }
+
+    @Test
+    void searchByNickname_excludesSelf() {
+        User match = user(OTHER_USER_ID);
+        UserSearchResponseDto dto = new UserSearchResponseDto(OTHER_USER_ID, "Olena", "Koval", "olena");
+        when(userRepository.findTop20ByNicknameContainingIgnoreCaseAndIdNotOrderByNicknameAsc(
+                "ole", CURRENT_USER_ID)).thenReturn(List.of(match));
+        when(userMapper.toSearchDto(match)).thenReturn(dto);
+
+        assertThat(userService.searchByNickname(" @ole ")).containsExactly(dto);
+    }
+
+    @Test
+    void searchByNickname_shortQuery_returnsEmpty() {
+        assertThat(userService.searchByNickname("o")).isEmpty();
+        assertThat(userService.searchByNickname(null)).isEmpty();
+
+        verifyNoInteractions(userRepository);
     }
 }
