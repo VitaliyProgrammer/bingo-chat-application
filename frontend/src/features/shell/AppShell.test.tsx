@@ -40,11 +40,11 @@ const VITALIY: CurrentUser = {
   demo: false,
   admin: false,
   unreadFeedbackReplies: 1,
+  preferredLanguage: 'UK',
 };
 
-function renderShell(onLogOut = vi.fn(() => Promise.resolve())) {
-  const user = userEvent.setup();
-  const auth: AuthContextValue = {
+function testAuth(onLogOut: () => Promise<void>): AuthContextValue {
+  return {
     state: { status: 'authenticated', user: VITALIY },
     logIn: vi.fn(),
     register: vi.fn(),
@@ -52,8 +52,12 @@ function renderShell(onLogOut = vi.fn(() => Promise.resolve())) {
     logOut: onLogOut,
     updateUser: vi.fn(),
   };
+}
+
+function renderShell(onLogOut = vi.fn(() => Promise.resolve())) {
+  const user = userEvent.setup();
   renderWithQuery(
-    <AuthContext value={auth}>
+    <AuthContext value={testAuth(onLogOut)}>
       <I18nProvider>
         <ThemeProvider>
           <AppShell user={VITALIY} onLogOut={onLogOut} />
@@ -148,7 +152,12 @@ describe('chat list width', () => {
       DOMRect.fromRect({ width: bodyWidth }),
     );
     const user = userEvent.setup();
-    renderWithQuery(<AppShell user={VITALIY} onLogOut={() => Promise.resolve()} />);
+    const logOut = () => Promise.resolve();
+    renderWithQuery(
+      <AuthContext value={testAuth(logOut)}>
+        <AppShell user={VITALIY} onLogOut={logOut} />
+      </AuthContext>,
+    );
 
     return { user, resizer: screen.getByRole('separator', { name: 'Ширина списку чатів' }) };
   }

@@ -39,6 +39,7 @@ const VITALIY: CurrentUser = {
   demo: false,
   admin: false,
   unreadFeedbackReplies: 0,
+  preferredLanguage: 'UK',
 };
 const FROM_OLENA = chatMessage({ id: 10, content: 'Мітап у четвер о 19:00' });
 const MINE = chatMessage({
