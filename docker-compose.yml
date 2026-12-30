@@ -72,6 +72,8 @@ services:
       MAIL_STARTTLS: ${MAIL_STARTTLS:-false}
       MAIL_FROM: ${MAIL_FROM:-BingoChat <no-reply@bingochat.local>}
       FRONTEND_URL: ${FRONTEND_URL:-http://localhost:5280}
+      VAPID_PUBLIC_KEY: ${VAPID_PUBLIC_KEY:-}
+      VAPID_PRIVATE_KEY: ${VAPID_PRIVATE_KEY:-}
     volumes:
       - uploads-data:/app/uploads
     depends_on:

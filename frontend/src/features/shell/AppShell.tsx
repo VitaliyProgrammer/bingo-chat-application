@@ -21,6 +21,7 @@ import { PaneResizer } from './PaneResizer';
 import { useAppMenu } from './useAppMenu';
 import { LIST_WIDTH, useListWidth } from './useListWidth';
 import { useSidePanel } from './useSidePanel';
+import { readChatFromLink, useNotificationChat } from './useNotificationChat';
 import { useI18n } from '../../lib/i18n/useI18n';
 
 interface AppShellProps {
@@ -35,7 +36,8 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const listWidth = useListWidth(bodyRef);
   const sidePanel = useSidePanel();
-  const [selectedChatId, setSelectedChatId] = useState<number | null>(null);
+  const [selectedChatId, setSelectedChatId] = useState<number | null>(readChatFromLink);
+  useNotificationChat(setSelectedChatId);
   const selectedChat = useChatList().data?.find((chat) => chat.chatId === selectedChatId);
   useMessageFeed(selectedChat?.chatId ?? null);
   usePresenceHeartbeat();
