@@ -365,6 +365,33 @@ export const uk = {
     tooLarge: 'Фото має бути до 10 МБ',
     demoHint: 'Фото профілю доступне після реєстрації',
   },
+  group: {
+    addMembers: 'Додати учасників',
+    addConfirm: (count: number) => `Додати · ${count}`,
+    addFailed: 'Не вдалося додати учасників.',
+    addPhoto: 'Додати фото групи',
+    changePhoto: 'Змінити фото групи',
+    removePhoto: 'Видалити фото групи',
+    choosePhoto: 'Вибрати фото групи',
+    photoFailed: 'Не вдалося оновити фото групи.',
+    memberActions: (name: string) => `Дії з учасником ${name}`,
+    makeOwner: 'Зробити адміном',
+    removeMember: 'Видалити з групи',
+    ownerTitle: 'Передати права адміна?',
+    ownerDescription: (name: string) => `${name} стане адміном групи, а ви — звичайним учасником.`,
+    ownerConfirm: 'Передати',
+    removeTitle: 'Видалити з групи?',
+    removeDescription: (name: string) => `${name} більше не бачитиме нових повідомлень групи.`,
+    removeConfirm: 'Видалити',
+    leave: 'Вийти з групи',
+    leaveTitle: 'Вийти з групи?',
+    leaveDescription:
+      'Чат зникне з вашого списку. Повернутися можна, лише якщо вас додадуть знову.',
+    leaveConfirm: 'Вийти',
+    ownerMustTransfer: 'Щоб вийти, спершу зробіть адміном іншого учасника.',
+    blocked: 'Групу заблокувала підтримка, тому керування недоступне.',
+    actionFailed: 'Не вдалося виконати дію. Спробуйте ще раз.',
+  },
 };
 
 export type Messages = typeof uk;

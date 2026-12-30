@@ -154,7 +154,12 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
           )}
         </main>
         {selectedChat && (
-          <SidePanel key={selectedChat.chatId} chat={selectedChat} isOpen={sidePanel.isOpen} />
+          <SidePanel
+            key={selectedChat.chatId}
+            chat={selectedChat}
+            currentUserId={user.id}
+            isOpen={sidePanel.isOpen}
+          />
         )}
         <div
           aria-hidden="true"
