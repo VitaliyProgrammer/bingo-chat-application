@@ -35,7 +35,7 @@ export function ThemeDialog({ onClose }: { onClose: () => void }) {
                   <ThemeSwatch theme={theme} size="large" />
                   <span className="grid min-w-0 gap-0.5">
                     <b className="text-body font-semibold">{t.appearance.themes[theme.id].name}</b>
-                    <small className="text-small leading-snug text-muted">
+                    <small className="text-description leading-snug text-muted">
                       {t.appearance.themes[theme.id].description}
                     </small>
                   </span>
