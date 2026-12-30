@@ -3,13 +3,15 @@ import { useId } from 'react';
 import { useForm } from 'react-hook-form';
 import { FormAlert } from '../../components/ui/FormAlert';
 import { describeDemoError } from './authErrors';
-import { demoSchema, type DemoValues } from './authSchemas';
+import { createDemoSchema, type DemoValues } from './authSchemas';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface DemoEntryProps {
   onStart: (name: string) => Promise<void>;
 }
 
 export function DemoEntry({ onStart }: DemoEntryProps) {
+  const { t } = useI18n();
   const inputId = useId();
   const errorId = `${inputId}-error`;
   const hintId = `${inputId}-hint`;
@@ -19,7 +21,7 @@ export function DemoEntry({ onStart }: DemoEntryProps) {
     setError,
     formState: { errors, isSubmitting },
   } = useForm<DemoValues>({
-    resolver: zodResolver(demoSchema),
+    resolver: zodResolver(createDemoSchema(t.validation)),
     defaultValues: { name: '' },
   });
   const nameError = errors.name?.message;
@@ -28,29 +30,29 @@ export function DemoEntry({ onStart }: DemoEntryProps) {
     try {
       await onStart(values.name);
     } catch (error) {
-      setError('root.server', { message: describeDemoError(error).message });
+      setError('root.server', { message: describeDemoError(error, t.authErrors).message });
     }
   }
 
   return (
     <form
       noValidate
-      aria-label="Демо без реєстрації"
+      aria-label={t.auth.demoLabel}
       className="grid gap-2.5"
       onSubmit={(event) => void handleSubmit(submit)(event)}
     >
       <div className="flex items-center gap-3 text-separator text-faint before:h-px before:flex-1 before:bg-divider after:h-px after:flex-1 after:bg-divider">
-        або спробуйте без реєстрації
+        {t.auth.demoDivider}
       </div>
       <div className="flex items-center gap-3">
         <label htmlFor={inputId} className="shrink-0 text-body font-semibold text-muted">
-          Увійти як
+          {t.auth.demoEnterAs}
         </label>
         <div className="field-surface min-w-0 flex-1" data-invalid={Boolean(nameError)}>
           <input
             id={inputId}
             autoComplete="given-name"
-            placeholder="Напишіть ваше ім'я"
+            placeholder={t.auth.demoNamePlaceholder}
             aria-invalid={Boolean(nameError)}
             aria-describedby={nameError ? `${errorId} ${hintId}` : hintId}
             className="w-full min-w-0 flex-1 border-0 bg-transparent py-3 text-body outline-none placeholder:text-faint"
@@ -58,7 +60,7 @@ export function DemoEntry({ onStart }: DemoEntryProps) {
           />
           <button
             type="submit"
-            aria-label="Увійти в демо"
+            aria-label={t.auth.demoSubmit}
             disabled={isSubmitting}
             aria-busy={isSubmitting}
             className="rounded-lg border-0 bg-transparent p-1.5 text-accent-text disabled:cursor-wait disabled:opacity-60"
@@ -86,8 +88,7 @@ export function DemoEntry({ onStart }: DemoEntryProps) {
       )}
       <FormAlert message={errors.root?.server?.message} />
       <p id={hintId} className="m-0 text-hint text-muted">
-        Щоб побачити чат наживо, відкрийте нову вкладку, вікно інкогніто або інший браузер і
-        увійдіть під іншим ім&apos;ям.
+        {t.auth.demoHint}
       </p>
     </form>
   );

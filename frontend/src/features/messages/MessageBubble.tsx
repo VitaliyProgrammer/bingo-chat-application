@@ -11,6 +11,7 @@ import { authorColorClass, isEmojiOnly } from './messageView';
 import { MessageStatusLine } from './MessageStatusLine';
 import { MessageReactions } from './reactions/MessageReactions';
 import { isReactionBlocked, myReaction, nextReaction } from './reactions/reactionRules';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 const DOUBLE_CLICK_REACTION = '❤️';
 
@@ -33,6 +34,7 @@ export function MessageBubble({
   showsStatus,
   handlers,
 }: MessageBubbleProps) {
+  const { t } = useI18n();
   const stackRef = useRef<HTMLDivElement>(null);
   const [hasOpenPopover, setHasOpenPopover] = useState(false);
   const isOwn = message.senderId === currentUserId;
@@ -50,17 +52,17 @@ export function MessageBubble({
 
   const menuItems: MessageMenuItem[] = [
     {
-      label: 'Копіювати текст',
+      label: t.messages.copyText,
       onSelect: () => void navigator.clipboard?.writeText(message.content).catch(() => undefined),
     },
     {
-      label: message.isPinned ? 'Відкріпити' : 'Закріпити',
+      label: message.isPinned ? t.messages.unpin : t.messages.pin,
       onSelect: () => handlers.setPinned(message.id, !message.isPinned),
     },
     ...(isOwn
       ? [
-          { label: 'Редагувати', onSelect: () => handlers.edit(message) },
-          { label: 'Видалити', isDanger: true, onSelect: () => handlers.remove(message) },
+          { label: t.messages.edit, onSelect: () => handlers.edit(message) },
+          { label: t.messages.delete, isDanger: true, onSelect: () => handlers.remove(message) },
         ]
       : []),
   ];
@@ -82,11 +84,11 @@ export function MessageBubble({
       <b>
         {repliedTo
           ? repliedTo.senderId === currentUserId
-            ? 'Ти'
+            ? t.messages.you
             : repliedTo.senderName
-          : 'Повідомлення'}
+          : t.messages.message}
       </b>
-      <span>{repliedTo ? snippet(repliedTo.content) : 'Ще не завантажене або видалене'}</span>
+      <span>{repliedTo ? snippet(repliedTo.content) : t.messages.missingReply}</span>
     </button>
   );
 
@@ -130,8 +132,8 @@ export function MessageBubble({
               >
                 <span className="truncate">{message.senderName}</span>
                 {message.isSenderAdmin && (
-                  <span className="message-role" title="Адміністратор групи">
-                    адмін
+                  <span className="message-role" title={t.common.adminTitle}>
+                    {t.common.admin}
                   </span>
                 )}
               </p>
@@ -143,7 +145,7 @@ export function MessageBubble({
             <div className="mt-1.5 flex items-end justify-between gap-3">
               {reactions}
               <p className="m-0 ml-auto flex items-center gap-1.25 text-meta opacity-75">
-                {message.editedAt && <span>змінено</span>}
+                {message.editedAt && <span>{t.messages.edited}</span>}
                 {time}
               </p>
             </div>

@@ -2,6 +2,7 @@ import { screen } from '@testing-library/react';
 import userEvent from '@testing-library/user-event';
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import { renderWithQuery } from '../../test/renderWithQuery';
+import { I18nProvider } from '../../lib/i18n/I18nProvider';
 import { ThemeProvider } from '../../theme/ThemeProvider';
 import type { CurrentUser } from '../auth/authApi';
 import { fetchChatList } from '../chats/chatsApi';
@@ -41,9 +42,11 @@ const VITALIY: CurrentUser = {
 function renderShell(onLogOut = vi.fn(() => Promise.resolve())) {
   const user = userEvent.setup();
   renderWithQuery(
-    <ThemeProvider>
-      <AppShell user={VITALIY} onLogOut={onLogOut} />
-    </ThemeProvider>,
+    <I18nProvider>
+      <ThemeProvider>
+        <AppShell user={VITALIY} onLogOut={onLogOut} />
+      </ThemeProvider>
+    </I18nProvider>,
   );
 
   return {
@@ -289,6 +292,15 @@ describe('AppShell settings', () => {
     );
     expect(window.localStorage.getItem('bingo.language')).toBe('en');
     expect(updateServerLanguage).toHaveBeenCalledWith('en');
+  });
+
+  it('translates the interface at once', async () => {
+    const { user } = await openSettings();
+
+    await user.click(screen.getByRole('button', { name: /^EN\s*English$/ }));
+
+    expect(screen.getByRole('dialog', { name: 'Settings' })).toBeVisible();
+    expect(document.documentElement).toHaveAttribute('lang', 'en');
   });
 
   it('opens the theme picker from the settings', async () => {

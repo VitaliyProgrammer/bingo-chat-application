@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Avatar } from '../../components/ui/Avatar';
 import type { ChatMember } from './chatDetailsApi';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 const COLLAPSED_COUNT = 5;
 
@@ -11,15 +12,16 @@ interface ChatMembersCardProps {
 }
 
 export function ChatMembersCard({ members, isError, onRetry }: ChatMembersCardProps) {
+  const { t } = useI18n();
   const [isExpanded, setIsExpanded] = useState(false);
 
   if (isError) {
     return (
       <section className="side-card glass-chip">
-        <h3>Учасники</h3>
-        <p className="side-card-note">Не вдалося завантажити учасників.</p>
+        <h3>{t.chatDetails.members}</h3>
+        <p className="side-card-note">{t.chatDetails.membersFailed}</p>
         <button type="button" className="side-more" onClick={onRetry}>
-          Спробувати ще
+          {t.common.retry}
         </button>
       </section>
     );
@@ -28,8 +30,8 @@ export function ChatMembersCard({ members, isError, onRetry }: ChatMembersCardPr
   if (!members) {
     return (
       <section className="side-card glass-chip" aria-busy="true">
-        <h3>Учасники</h3>
-        <p className="side-card-note">Завантажуємо…</p>
+        <h3>{t.chatDetails.members}</h3>
+        <p className="side-card-note">{t.chatDetails.loading}</p>
       </section>
     );
   }
@@ -39,7 +41,7 @@ export function ChatMembersCard({ members, isError, onRetry }: ChatMembersCardPr
 
   return (
     <section className="side-card glass-chip">
-      <h3>Учасники · {members.length}</h3>
+      <h3>{t.chatDetails.membersCount(members.length)}</h3>
       <ul className="member-list">
         {visibleMembers.map((member, index) => (
           <li key={member.id} className="member">
@@ -54,12 +56,12 @@ export function ChatMembersCard({ members, isError, onRetry }: ChatMembersCardPr
             <div className="min-w-0">
               <span className="block truncate">{member.fullName}</span>
               <small data-online={member.isOnline}>
-                {member.isOnline ? 'онлайн' : (member.presenceStatus ?? '')}
+                {member.isOnline ? t.common.online : (member.presenceStatus ?? '')}
               </small>
             </div>
             {member.isAdmin && (
-              <span className="member-admin" title="Адміністратор групи">
-                адмін
+              <span className="member-admin" title={t.common.adminTitle}>
+                {t.common.admin}
               </span>
             )}
           </li>
@@ -67,7 +69,7 @@ export function ChatMembersCard({ members, isError, onRetry }: ChatMembersCardPr
       </ul>
       {hiddenCount > 0 && (
         <button type="button" className="side-more" onClick={() => setIsExpanded(true)}>
-          Показати всіх {members.length}
+          {t.chatDetails.showAll(members.length)}
         </button>
       )}
     </section>

@@ -1,5 +1,6 @@
 import { useRef, type KeyboardEvent } from 'react';
 import { AUTH_MODES, authPanelId, authTabId, type AuthMode } from './authModes';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface AuthTabsProps {
   activeMode: AuthMode;
@@ -7,6 +8,7 @@ interface AuthTabsProps {
 }
 
 export function AuthTabs({ activeMode, onChange }: AuthTabsProps) {
+  const { t } = useI18n();
   const tabButtons = useRef(new Map<AuthMode, HTMLButtonElement>());
 
   function handleKeyDown(event: KeyboardEvent<HTMLDivElement>) {
@@ -22,7 +24,7 @@ export function AuthTabs({ activeMode, onChange }: AuthTabsProps) {
   return (
     <div
       role="tablist"
-      aria-label="Вхід або реєстрація"
+      aria-label={t.auth.tabsLabel}
       className="glass-chip relative isolate grid grid-cols-2 gap-1 rounded-2xl p-1"
       onKeyDown={handleKeyDown}
     >
@@ -32,28 +34,28 @@ export function AuthTabs({ activeMode, onChange }: AuthTabsProps) {
           activeMode === 'login' ? 'translate-x-[calc(100%+4px)]' : ''
         }`}
       />
-      {AUTH_MODES.map((tab) => {
-        const isActive = tab.mode === activeMode;
+      {AUTH_MODES.map((mode) => {
+        const isActive = mode === activeMode;
         return (
           <button
-            key={tab.mode}
+            key={mode}
             ref={(button) => {
               if (button) {
-                tabButtons.current.set(tab.mode, button);
+                tabButtons.current.set(mode, button);
               }
             }}
             type="button"
             role="tab"
-            id={authTabId(tab.mode)}
+            id={authTabId(mode)}
             aria-selected={isActive}
-            aria-controls={authPanelId(tab.mode)}
+            aria-controls={authPanelId(mode)}
             tabIndex={isActive ? 0 : -1}
             className="rounded-xl border-0 bg-transparent p-2.75 text-subtitle font-bold text-muted transition-[color,background-color] duration-300 hover:bg-glass-chip hover:text-ink focus-visible:outline-accent-text aria-selected:text-ink aria-selected:hover:bg-transparent motion-reduce:transition-none"
             onClick={() => {
-              onChange(tab.mode);
+              onChange(mode);
             }}
           >
-            {tab.tabLabel}
+            {mode === 'register' ? t.auth.registerTab : t.auth.loginTab}
           </button>
         );
       })}

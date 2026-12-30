@@ -1,5 +1,6 @@
 import './Appearance.css';
 import { THEMES } from '../../theme/themes';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface ThemesHintProps {
   onShowThemes: () => void;
@@ -7,18 +8,19 @@ interface ThemesHintProps {
 }
 
 export function ThemesHint({ onShowThemes, onDismiss }: ThemesHintProps) {
+  const { t } = useI18n();
   return (
     <div role="status" className="themes-hint glass">
       <b className="font-display text-body leading-tight font-semibold text-ink">
-        {THEMES.length} тем оформлення
+        {t.appearance.hintTitle(THEMES.length)}
       </b>
-      <span>Від неону до морської лагуни. Тема завжди під рукою в меню ☰</span>
+      <span>{t.appearance.hintText}</span>
       <div className="mt-1.5 flex gap-2">
         <button type="button" className="brand-button themes-hint-go" onClick={onShowThemes}>
-          Подивитися теми
+          {t.appearance.hintShow}
         </button>
         <button type="button" className="themes-hint-later" onClick={onDismiss}>
-          Пізніше
+          {t.appearance.hintLater}
         </button>
       </div>
     </div>

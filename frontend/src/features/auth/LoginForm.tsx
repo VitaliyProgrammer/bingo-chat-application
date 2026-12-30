@@ -5,20 +5,22 @@ import { PasswordField } from '../../components/ui/PasswordField';
 import { SubmitButton } from '../../components/ui/SubmitButton';
 import { TextField } from '../../components/ui/TextField';
 import { describeLoginError } from './authErrors';
-import { loginSchema, type LoginValues } from './authSchemas';
+import { createLoginSchema, type LoginValues } from './authSchemas';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface LoginFormProps {
   onSubmit: (values: LoginValues) => Promise<void>;
 }
 
 export function LoginForm({ onSubmit }: LoginFormProps) {
+  const { t } = useI18n();
   const {
     register,
     handleSubmit,
     setError,
     formState: { errors, isSubmitting },
   } = useForm<LoginValues>({
-    resolver: zodResolver(loginSchema),
+    resolver: zodResolver(createLoginSchema(t.validation)),
     defaultValues: { email: '', password: '' },
   });
 
@@ -26,14 +28,14 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
     try {
       await onSubmit(values);
     } catch (error) {
-      setError('root.server', { message: describeLoginError(error).message });
+      setError('root.server', { message: describeLoginError(error, t.authErrors).message });
     }
   }
 
   return (
     <form
       noValidate
-      aria-label="Вхід"
+      aria-label={t.auth.loginTab}
       className="grid gap-3.5"
       onSubmit={(event) => void handleSubmit(submit)(event)}
     >
@@ -49,14 +51,16 @@ export function LoginForm({ onSubmit }: LoginFormProps) {
         {...register('email')}
       />
       <PasswordField
-        label="Пароль"
+        label={t.auth.password}
         autoComplete="current-password"
         placeholder="••••••••"
         error={errors.password?.message}
         {...register('password')}
       />
       <FormAlert message={errors.root?.server?.message} />
-      <SubmitButton isPending={isSubmitting}>{isSubmitting ? 'Входимо…' : 'Увійти'}</SubmitButton>
+      <SubmitButton isPending={isSubmitting}>
+        {isSubmitting ? t.auth.loggingIn : t.auth.logIn}
+      </SubmitButton>
     </form>
   );
 }

@@ -2,20 +2,22 @@ import { formatMessageTime, parseServerDateTime } from '../../lib/dates';
 import { snippet } from '../messages/composerTarget';
 import { scrollToMessage } from '../messages/messageHandlers';
 import { useChatMessages } from '../messages/useChatMessages';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface PinnedMessagesCardProps {
   chatId: number;
 }
 
 export function PinnedMessagesCard({ chatId }: PinnedMessagesCardProps) {
+  const { t } = useI18n();
   const history = useChatMessages(chatId);
   const pinnedMessages = (history.data ?? []).filter((message) => message.isPinned).reverse();
 
   return (
     <section className="side-card glass-chip">
-      <h3>Закріплені · {pinnedMessages.length}</h3>
+      <h3>{t.chatDetails.pinnedCount(pinnedMessages.length)}</h3>
       {pinnedMessages.length === 0 ? (
-        <p className="side-card-note">Поки нічого не закріплено.</p>
+        <p className="side-card-note">{t.chatDetails.nothingPinned}</p>
       ) : (
         <ul className="pinned-list">
           {pinnedMessages.map((message) => {

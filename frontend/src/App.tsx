@@ -4,8 +4,10 @@ import { WelcomePage } from './features/auth/WelcomePage';
 import { AppShell } from './features/shell/AppShell';
 import { SessionQueryProvider } from './lib/query/SessionQueryProvider';
 import { RealtimeProvider } from './lib/realtime/RealtimeProvider';
+import { useI18n } from './lib/i18n/useI18n';
 
 export function App() {
+  const { t } = useI18n();
   const { state, logIn, register, startDemo, logOut } = useAuth();
 
   return (
@@ -13,7 +15,7 @@ export function App() {
       <AppBackground />
       {state.status === 'checking' && (
         <p role="status" className="sr-only">
-          Перевіряємо сесію…
+          {t.common.checkingSession}
         </p>
       )}
       {state.status === 'guest' && (

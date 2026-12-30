@@ -2,15 +2,9 @@ import type { ChatSummary } from './chatsApi';
 
 export type ChatKind = 'notes' | 'group' | 'person';
 
-export const NOTES_TITLE = 'Нотатки';
+export const CHAT_FILTERS = ['all', 'unread', 'groups'] as const;
 
-export const CHAT_FILTERS = [
-  { id: 'all', label: 'Усі' },
-  { id: 'unread', label: 'Нові' },
-  { id: 'groups', label: 'Групи' },
-] as const;
-
-export type ChatFilter = (typeof CHAT_FILTERS)[number]['id'];
+export type ChatFilter = (typeof CHAT_FILTERS)[number];
 
 const MATCHES_FILTER: Record<ChatFilter, (chat: ChatSummary) => boolean> = {
   all: () => true,
@@ -29,15 +23,21 @@ export function isChatOnline(chat: ChatSummary) {
   return chatKind(chat) === 'person' && chat.isOnline;
 }
 
-export function chatTitle(chat: ChatSummary) {
-  return chat.selfChat ? NOTES_TITLE : chat.userName;
+export function chatTitle(chat: ChatSummary, notesTitle: string) {
+  return chat.selfChat ? notesTitle : chat.userName;
 }
 
-export function visibleChats(chats: ChatSummary[], filter: ChatFilter, searchText: string) {
+export function visibleChats(
+  chats: ChatSummary[],
+  filter: ChatFilter,
+  searchText: string,
+  notesTitle: string,
+) {
   const needle = normalize(searchText);
 
   return chats.filter(
-    (chat) => MATCHES_FILTER[filter](chat) && normalize(chatTitle(chat)).includes(needle),
+    (chat) =>
+      MATCHES_FILTER[filter](chat) && normalize(chatTitle(chat, notesTitle)).includes(needle),
   );
 }
 
@@ -46,5 +46,5 @@ export function countUnreadChats(chats: ChatSummary[]) {
 }
 
 function normalize(text: string) {
-  return text.trim().toLocaleLowerCase('uk');
+  return text.trim().toLocaleLowerCase();
 }

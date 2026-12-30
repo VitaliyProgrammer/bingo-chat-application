@@ -3,6 +3,7 @@ import brandInlineUrl from '../../assets/logo/brand-inline.webp';
 import { ThemesHint } from '../appearance/ThemesHint';
 import { ChatsPanel } from '../chats/ChatsPanel';
 import { APP_MENU_ID } from './AppMenu';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface ChatListPaneProps {
   isMenuOpen: boolean;
@@ -27,15 +28,16 @@ export function ChatListPane({
   onSelectChat,
   onGoHome,
 }: ChatListPaneProps) {
+  const { t } = useI18n();
   return (
-    <aside aria-label="Список чатів" className="chat-list-pane">
+    <aside aria-label={t.shell.chatListLabel} className="chat-list-pane">
       <div className="flex items-start gap-2.5 px-4.5 pt-4 pb-3.5">
         <button
           ref={menuToggleRef}
           type="button"
           aria-expanded={isMenuOpen}
           aria-controls={APP_MENU_ID}
-          aria-label={isMenuOpen ? 'Закрити меню' : 'Відкрити меню'}
+          aria-label={isMenuOpen ? t.menu.close : t.menu.open}
           className={`glass-chip grid size-10 shrink-0 place-items-center rounded-button text-ink aria-expanded:text-accent-text ${
             isThemesHintVisible ? 'menu-toggle-hint' : ''
           }`}
@@ -56,7 +58,7 @@ export function ChatListPane({
         </button>
         <button
           type="button"
-          aria-label="BingoChat: на головний екран"
+          aria-label={t.menu.home}
           className="flex h-10 min-w-0 items-start rounded-button"
           onClick={onGoHome}
         >
@@ -68,7 +70,7 @@ export function ChatListPane({
             className="h-auto max-h-[43px] w-auto max-w-full min-w-0 drop-shadow-[0_6px_14px_rgba(0,0,0,0.28)]"
           />
         </button>
-        <h1 className="sr-only">Чати</h1>
+        <h1 className="sr-only">{t.chats.listLabel}</h1>
       </div>
       {isThemesHintVisible && (
         <ThemesHint onShowThemes={onShowThemes} onDismiss={onDismissThemesHint} />

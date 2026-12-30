@@ -5,7 +5,6 @@ export interface EmojiOption {
 
 export interface EmojiCategory {
   id: string;
-  name: string;
   icon: string;
   emojis: EmojiOption[];
 }
@@ -17,7 +16,6 @@ export const GROUP_REACTION_LIMIT = 8;
 export const EMOJI_CATEGORIES: EmojiCategory[] = [
   {
     id: 'smileys',
-    name: 'Смайли',
     icon: '😀',
     emojis: [
       { emoji: '😀', keywords: 'усмішка радість' },
@@ -70,7 +68,6 @@ export const EMOJI_CATEGORIES: EmojiCategory[] = [
   },
   {
     id: 'hands',
-    name: 'Жести',
     icon: '👍',
     emojis: [
       { emoji: '👍', keywords: 'подобається лайк клас' },
@@ -101,7 +98,6 @@ export const EMOJI_CATEGORIES: EmojiCategory[] = [
   },
   {
     id: 'hearts',
-    name: 'Серця',
     icon: '❤️',
     emojis: [
       { emoji: '❤️', keywords: 'серце любов' },
@@ -127,7 +123,6 @@ export const EMOJI_CATEGORIES: EmojiCategory[] = [
   },
   {
     id: 'animals',
-    name: 'Тварини',
     icon: '🦆',
     emojis: [
       { emoji: '🦆', keywords: 'качка гусак' },
@@ -158,7 +153,6 @@ export const EMOJI_CATEGORIES: EmojiCategory[] = [
   },
   {
     id: 'food',
-    name: 'Їжа',
     icon: '🍕',
     emojis: [
       { emoji: '🍕', keywords: 'піца' },
@@ -187,7 +181,6 @@ export const EMOJI_CATEGORIES: EmojiCategory[] = [
   },
   {
     id: 'symbols',
-    name: 'Символи',
     icon: '✨',
     emojis: [
       { emoji: '🔥', keywords: 'вогонь круто' },

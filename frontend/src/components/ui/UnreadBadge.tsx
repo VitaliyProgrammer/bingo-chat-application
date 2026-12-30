@@ -1,5 +1,5 @@
 import './UnreadBadge.css';
-import { unreadLabel } from './unreadLabel';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 const MAX_SHOWN_COUNT = 99;
 
@@ -8,6 +8,7 @@ interface UnreadBadgeProps {
 }
 
 export function UnreadBadge({ count }: UnreadBadgeProps) {
+  const { t } = useI18n();
   const shownCount = count > MAX_SHOWN_COUNT ? `${MAX_SHOWN_COUNT}+` : String(count);
 
   return (
@@ -15,7 +16,7 @@ export function UnreadBadge({ count }: UnreadBadgeProps) {
       <span className="unread-badge-count" aria-hidden="true">
         {shownCount}
       </span>
-      <span className="sr-only">{unreadLabel(count)}</span>
+      <span className="sr-only">{t.common.unread(count)}</span>
     </span>
   );
 }

@@ -1,4 +1,5 @@
 import { snippet, type ComposerTarget } from './composerTarget';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface ComposerTargetBannerProps {
   target: ComposerTarget;
@@ -6,6 +7,7 @@ interface ComposerTargetBannerProps {
 }
 
 export function ComposerTargetBanner({ target, onCancel }: ComposerTargetBannerProps) {
+  const { t } = useI18n();
   const isEdit = target.kind === 'edit';
 
   return (
@@ -32,14 +34,14 @@ export function ComposerTargetBanner({ target, onCancel }: ComposerTargetBannerP
       </svg>
       <p className="m-0 grid min-w-0 flex-1">
         <b className="truncate text-preview font-semibold text-accent-text">
-          {isEdit ? 'Редагування' : `Відповідь · ${target.message.senderName}`}
+          {isEdit ? t.messages.editing : t.messages.replyTo(target.message.senderName)}
         </b>
         <span className="truncate text-preview text-muted">{snippet(target.message.content)}</span>
       </p>
       <button
         type="button"
         className="action-button"
-        aria-label={isEdit ? 'Скасувати редагування' : 'Скасувати відповідь'}
+        aria-label={isEdit ? t.messages.cancelEdit : t.messages.cancelReply}
         onClick={onCancel}
       >
         <svg

@@ -3,6 +3,8 @@ import type { CurrentUser } from '../auth/authApi';
 import { ChatAvatar } from '../chats/ChatAvatar';
 import type { ChatSummary } from '../chats/chatsApi';
 import { chatKind, chatTitle, isChatOnline } from '../chats/chatView';
+import type { Messages } from '../../lib/i18n/messages/uk';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface ChatHeaderProps {
   chat: ChatSummary;
@@ -17,6 +19,7 @@ export function ChatHeader({
   isSidePanelOpen,
   onToggleSidePanel,
 }: ChatHeaderProps) {
+  const { t } = useI18n();
   const isOnline = isChatOnline(chat);
   const isDemoRoom = currentUser.demo && chatKind(chat) === 'group';
 
@@ -25,18 +28,18 @@ export function ChatHeader({
       <ChatAvatar chat={chat} size={46} />
       <div className="min-w-0 flex-1">
         <h2 className="m-0 truncate font-display text-title leading-tight font-semibold">
-          {isDemoRoom ? fullName(currentUser) : chatTitle(chat)}
+          {isDemoRoom ? fullName(currentUser) : chatTitle(chat, t.chats.notes)}
         </h2>
         <p
           data-online={isOnline}
           className="m-0 mt-1 truncate text-status text-muted data-[online=true]:font-semibold data-[online=true]:text-online"
         >
-          {isDemoRoom ? chatTitle(chat) : subtitleFor(chat)}
+          {isDemoRoom ? chatTitle(chat, t.chats.notes) : subtitleFor(chat, t)}
         </p>
       </div>
       <button
         type="button"
-        aria-label="Показати або сховати панель деталей"
+        aria-label={t.chatDetails.toggle}
         aria-pressed={isSidePanelOpen}
         className="side-panel-toggle glass-chip grid size-10 shrink-0 place-items-center rounded-button text-muted hover:text-ink aria-pressed:text-accent-text"
         onClick={onToggleSidePanel}
@@ -60,13 +63,13 @@ export function ChatHeader({
   );
 }
 
-function subtitleFor(chat: ChatSummary) {
+function subtitleFor(chat: ChatSummary, t: Messages) {
   const kind = chatKind(chat);
   if (kind === 'notes') {
-    return 'Особисті нотатки';
+    return t.chats.personalNotes;
   }
   if (kind === 'group') {
-    return chat.isPrivate ? 'Приватна група' : 'Публічна група';
+    return chat.isPrivate ? t.chats.privateGroup : t.chats.publicGroup;
   }
-  return isChatOnline(chat) ? 'онлайн' : (chat.presenceStatus ?? '');
+  return isChatOnline(chat) ? t.common.online : (chat.presenceStatus ?? '');
 }

@@ -1,5 +1,6 @@
 import { useEffect, useRef, type KeyboardEvent } from 'react';
 import { createPortal } from 'react-dom';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface ConfirmDialogProps {
   title: string;
@@ -16,6 +17,7 @@ export function ConfirmDialog({
   onConfirm,
   onCancel,
 }: ConfirmDialogProps) {
+  const { t } = useI18n();
   const cancelRef = useRef<HTMLButtonElement>(null);
 
   useEffect(() => {
@@ -55,7 +57,7 @@ export function ConfirmDialog({
             className="glass-chip rounded-full px-4.5 py-2.5 text-hint font-semibold text-ink"
             onClick={onCancel}
           >
-            Скасувати
+            {t.common.cancel}
           </button>
           <button type="button" className="confirm-danger" onClick={onConfirm}>
             {confirmLabel}

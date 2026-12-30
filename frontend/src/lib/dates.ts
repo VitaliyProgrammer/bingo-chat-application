@@ -1,22 +1,32 @@
-const LOCALE = 'uk-UA';
+import { LOCALES, readLanguage } from './i18n/language';
+
 const DAY_MS = 86_400_000;
 const DAYS_IN_WEEK = 7;
 const SERVER_DATE_TIME = /^\d{4}-\d{2}-\d{2} T \d{2}:\d{2}$/;
+const SHORT_DATE_SUFFIX = { uk: ' р.', en: '', ru: ' г.' };
 
-const timeFormat = new Intl.DateTimeFormat(LOCALE, { hour: '2-digit', minute: '2-digit' });
-const weekdayFormat = new Intl.DateTimeFormat(LOCALE, { weekday: 'short' });
-const dateFormat = new Intl.DateTimeFormat(LOCALE, {
-  day: '2-digit',
-  month: '2-digit',
-  year: '2-digit',
-});
-const relativeDays = new Intl.RelativeTimeFormat(LOCALE, { numeric: 'auto' });
-const dayMonthFormat = new Intl.DateTimeFormat(LOCALE, { day: 'numeric', month: 'long' });
-const fullDateFormat = new Intl.DateTimeFormat(LOCALE, {
-  day: 'numeric',
-  month: 'long',
-  year: 'numeric',
-});
+function createFormats(locale: string) {
+  return {
+    time: new Intl.DateTimeFormat(locale, { hour: '2-digit', minute: '2-digit', hourCycle: 'h23' }),
+    weekday: new Intl.DateTimeFormat(locale, { weekday: 'short' }),
+    date: new Intl.DateTimeFormat(locale, { day: '2-digit', month: '2-digit', year: '2-digit' }),
+    relativeDays: new Intl.RelativeTimeFormat(locale, { numeric: 'auto' }),
+    dayMonth: new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long' }),
+    fullDate: new Intl.DateTimeFormat(locale, { day: 'numeric', month: 'long', year: 'numeric' }),
+  };
+}
+
+const formatsByLocale = new Map<string, ReturnType<typeof createFormats>>();
+
+function formats() {
+  const locale = LOCALES[readLanguage()];
+  let localeFormats = formatsByLocale.get(locale);
+  if (!localeFormats) {
+    localeFormats = createFormats(locale);
+    formatsByLocale.set(locale, localeFormats);
+  }
+  return localeFormats;
+}
 
 export function parseServerDateTime(value: string | null | undefined) {
   if (!value || !SERVER_DATE_TIME.test(value)) {
@@ -29,35 +39,35 @@ export function formatChatTime(date: Date, now = new Date()) {
   const daysAgo = calendarDaysBetween(date, now);
 
   if (daysAgo <= 0) {
-    return timeFormat.format(date);
+    return formats().time.format(date);
   }
   if (daysAgo === 1) {
-    return relativeDays.format(-1, 'day');
+    return formats().relativeDays.format(-1, 'day');
   }
   if (daysAgo < DAYS_IN_WEEK) {
-    return weekdayFormat.format(date);
+    return formats().weekday.format(date);
   }
-  return dateFormat.format(date);
+  return formats().date.format(date);
 }
 
 export function formatMessageTime(date: Date) {
-  return timeFormat.format(date);
+  return formats().time.format(date);
 }
 
 export function formatDayLabel(date: Date, now = new Date()) {
   const daysAgo = calendarDaysBetween(date, now);
 
   if (daysAgo <= 1) {
-    return capitalize(relativeDays.format(-Math.max(daysAgo, 0), 'day'));
+    return capitalize(formats().relativeDays.format(-Math.max(daysAgo, 0), 'day'));
   }
   if (date.getFullYear() === now.getFullYear()) {
-    return dayMonthFormat.format(date);
+    return formats().dayMonth.format(date);
   }
-  return fullDateFormat.format(date);
+  return formats().fullDate.format(date);
 }
 
 export function formatShortDate(date: Date) {
-  return `${dateFormat.format(date)} р.`;
+  return `${formats().date.format(date)}${SHORT_DATE_SUFFIX[readLanguage()]}`;
 }
 
 export function localDayKey(date: Date) {
@@ -65,7 +75,7 @@ export function localDayKey(date: Date) {
 }
 
 function capitalize(text: string) {
-  return text.charAt(0).toLocaleUpperCase(LOCALE) + text.slice(1);
+  return text.charAt(0).toLocaleUpperCase(LOCALES[readLanguage()]) + text.slice(1);
 }
 
 function calendarDaysBetween(from: Date, to: Date) {

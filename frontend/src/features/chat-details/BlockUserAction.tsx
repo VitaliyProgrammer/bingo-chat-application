@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { ConfirmDialog } from '../../components/ui/ConfirmDialog';
 import { useBlocking } from './useBlocking';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface BlockUserActionProps {
   userId: number;
@@ -8,6 +9,7 @@ interface BlockUserActionProps {
 }
 
 export function BlockUserAction({ userId, userName }: BlockUserActionProps) {
+  const { t } = useI18n();
   const blocking = useBlocking(userId);
   const [isConfirming, setIsConfirming] = useState(false);
 
@@ -29,7 +31,7 @@ export function BlockUserAction({ userId, userName }: BlockUserActionProps) {
           disabled={blocking.isChanging}
           onClick={blocking.unblock}
         >
-          Розблокувати користувача
+          {t.chatDetails.unblock}
         </button>
       ) : (
         <button
@@ -39,14 +41,14 @@ export function BlockUserAction({ userId, userName }: BlockUserActionProps) {
           disabled={blocking.isChanging}
           onClick={() => setIsConfirming(true)}
         >
-          Заблокувати користувача
+          {t.chatDetails.block}
         </button>
       )}
       {isConfirming && (
         <ConfirmDialog
-          title="Заблокувати користувача?"
-          description={`${userName} більше не зможе листуватися з вами, доки ви не розблокуєте.`}
-          confirmLabel="Заблокувати"
+          title={t.chatDetails.blockTitle}
+          description={t.chatDetails.blockDescription(userName)}
+          confirmLabel={t.chatDetails.blockConfirm}
           onConfirm={confirmBlock}
           onCancel={() => setIsConfirming(false)}
         />

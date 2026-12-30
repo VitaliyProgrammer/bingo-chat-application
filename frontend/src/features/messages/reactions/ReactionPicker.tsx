@@ -20,10 +20,10 @@ import { isReactionBlocked } from './reactionRules';
 import { readRecentReactions } from './recentReactions';
 import { useDismiss } from '../useDismiss';
 import { usePopoverPosition } from '../usePopoverPosition';
+import { useI18n } from '../../../lib/i18n/useI18n';
 
 const RECENT_CATEGORY = 'recent';
 const FULL_GRID_COLUMNS = 8;
-const LIMIT_HINT = 'У групі максимум 8 різних реакцій на повідомлення';
 
 interface ReactionPickerProps {
   anchorRef: RefObject<HTMLElement | null>;
@@ -46,6 +46,11 @@ export function ReactionPicker({
   onPick,
   onClose,
 }: ReactionPickerProps) {
+  const { t } = useI18n();
+
+  function categoryName(id: string) {
+    return id === RECENT_CATEGORY ? t.reactions.recent : (t.reactions.categories[id] ?? id);
+  }
   const pickerRef = useRef<HTMLDivElement>(null);
   const dismiss = useCallback(() => onClose(false), [onClose]);
   const [isExpanded, setIsExpanded] = useState(false);
@@ -103,7 +108,7 @@ export function ReactionPicker({
         data-picked={emoji === myEmoji}
         aria-label={keywords}
         aria-disabled={isBlocked || undefined}
-        title={isBlocked ? LIMIT_HINT : undefined}
+        title={isBlocked ? t.reactions.limitHint : undefined}
         onClick={() => {
           if (!isBlocked) {
             onPick(emoji);
@@ -122,14 +127,18 @@ export function ReactionPicker({
     : category
       ? category.emojis
       : readRecentReactions().map((emoji) => ({ emoji, keywords: emojiLabel(emoji) }));
-  const title = isSearching ? 'Результати пошуку' : (category?.name ?? 'Нещодавні');
+  const title = isSearching
+    ? t.reactions.searchResults
+    : category
+      ? t.reactions.categories[category.id]
+      : t.reactions.recent;
   const isAtGroupLimit = isGroup && reactions.length >= GROUP_REACTION_LIMIT;
 
   return createPortal(
     <div
       ref={pickerRef}
       role="dialog"
-      aria-label="Вибір реакції"
+      aria-label={t.reactions.pickerLabel}
       className="reaction-picker"
       data-mode={isExpanded ? 'full' : 'quick'}
       data-side={position?.side ?? 'top'}
@@ -156,46 +165,40 @@ export function ReactionPicker({
               <circle cx="11" cy="11" r="7" />
               <path d="M20 20l-3.5-3.5" />
             </svg>
-            <span className="sr-only">Пошук емодзі</span>
+            <span className="sr-only">{t.reactions.search}</span>
             <input
               value={query}
-              placeholder="Пошук: серце, вогонь, дякую…"
+              placeholder={t.reactions.searchPlaceholder}
               autoComplete="off"
               onChange={(event) => setQuery(event.target.value)}
             />
           </label>
           <div role="tablist" className="picker-tabs">
-            {[{ id: RECENT_CATEGORY, name: 'Нещодавні', icon: '🕒' }, ...EMOJI_CATEGORIES].map(
-              (tab) => (
-                <button
-                  key={tab.id}
-                  type="button"
-                  role="tab"
-                  className="picker-tab"
-                  aria-selected={!isSearching && tab.id === categoryId}
-                  aria-label={tab.name}
-                  title={tab.name}
-                  onClick={() => {
-                    setCategoryId(tab.id);
-                    setQuery('');
-                  }}
-                >
-                  {tab.icon}
-                </button>
-              ),
-            )}
+            {[{ id: RECENT_CATEGORY, icon: '🕒' }, ...EMOJI_CATEGORIES].map((tab) => (
+              <button
+                key={tab.id}
+                type="button"
+                role="tab"
+                className="picker-tab"
+                aria-selected={!isSearching && tab.id === categoryId}
+                aria-label={categoryName(tab.id)}
+                title={categoryName(tab.id)}
+                onClick={() => {
+                  setCategoryId(tab.id);
+                  setQuery('');
+                }}
+              >
+                {tab.icon}
+              </button>
+            ))}
           </div>
           <p className="picker-title">{title}</p>
-          {isAtGroupLimit && (
-            <p className="picker-note">
-              У групі вже 8 різних реакцій: можна обрати одну з наявних.
-            </p>
-          )}
+          {isAtGroupLimit && <p className="picker-note">{t.reactions.limitReached}</p>}
           <div className="picker-grid">
             {visibleEmojis.length > 0 ? (
               visibleEmojis.map(renderEmoji)
             ) : (
-              <p className="picker-empty">Нічого не знайдено</p>
+              <p className="picker-empty">{t.reactions.nothingFound}</p>
             )}
           </div>
         </>
@@ -205,7 +208,7 @@ export function ReactionPicker({
           <button
             type="button"
             className="picker-expand"
-            aria-label="Усі реакції"
+            aria-label={t.reactions.all}
             onClick={() => setIsExpanded(true)}
           >
             <svg

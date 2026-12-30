@@ -20,6 +20,7 @@ import { useChatMessages } from './useChatMessages';
 import { useMarkChatOpened } from './useMarkChatOpened';
 import { useMessageActions } from './useMessageActions';
 import { useSendMessage } from './useSendMessage';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface ChatWindowProps {
   chat: ChatSummary;
@@ -34,6 +35,7 @@ export function ChatWindow({
   isSidePanelOpen,
   onToggleSidePanel,
 }: ChatWindowProps) {
+  const { t } = useI18n();
   const currentUserId = currentUser.id;
   const history = useChatMessages(chat.chatId);
   const send = useSendMessage(chat.chatId, currentUserId);
@@ -83,7 +85,10 @@ export function ChatWindow({
   }
 
   return (
-    <section aria-label={`Чат: ${chatTitle(chat)}`} className="flex min-h-0 flex-1 flex-col">
+    <section
+      aria-label={t.messages.chatLabel(chatTitle(chat, t.chats.notes))}
+      className="flex min-h-0 flex-1 flex-col"
+    >
       <ChatHeader
         chat={chat}
         currentUser={currentUser}
@@ -98,18 +103,18 @@ export function ChatWindow({
       )}
       {history.isPending && (
         <p role="status" className="m-0 grid flex-1 place-items-center text-muted">
-          Завантажуємо повідомлення…
+          {t.messages.loading}
         </p>
       )}
       {history.isError && (
         <div role="alert" className="grid flex-1 place-content-center justify-items-center gap-3">
-          <p className="m-0 text-muted">Не вдалося завантажити повідомлення.</p>
+          <p className="m-0 text-muted">{t.messages.loadFailed}</p>
           <button
             type="button"
             className="glass-chip rounded-full px-4 py-2 text-hint font-semibold text-ink"
             onClick={() => void history.refetch()}
           >
-            Спробувати ще
+            {t.common.retry}
           </button>
         </div>
       )}
@@ -137,9 +142,9 @@ export function ChatWindow({
       />
       {messageToDelete && (
         <ConfirmDialog
-          title="Видалити повідомлення?"
-          description="Воно зникне в усіх учасників чату. Цю дію не можна скасувати."
-          confirmLabel="Видалити"
+          title={t.messages.deleteTitle}
+          description={t.messages.deleteDescription}
+          confirmLabel={t.messages.deleteConfirm}
           onConfirm={() => confirmDeletion(messageToDelete)}
           onCancel={() => setMessageToDelete(null)}
         />

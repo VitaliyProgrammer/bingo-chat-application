@@ -4,6 +4,7 @@ import { formatChatTime, parseServerDateTime } from '../../lib/dates';
 import { ChatAvatar } from './ChatAvatar';
 import type { ChatSummary } from './chatsApi';
 import { chatTitle, isChatOnline } from './chatView';
+import { useI18n } from '../../lib/i18n/useI18n';
 
 interface ChatListItemProps {
   chat: ChatSummary;
@@ -12,7 +13,8 @@ interface ChatListItemProps {
 }
 
 export function ChatListItem({ chat, isSelected, onSelect }: ChatListItemProps) {
-  const title = chatTitle(chat);
+  const { t } = useI18n();
+  const title = chatTitle(chat, t.chats.notes);
   const lastActivity = parseServerDateTime(chat.lastActivityTime);
   const isOnline = isChatOnline(chat);
 
@@ -42,13 +44,13 @@ export function ChatListItem({ chat, isSelected, onSelect }: ChatListItemProps) 
               {chat.lastMessage ? (
                 <EmojiText text={chat.lastMessage} emojiClassName="preview-emoji" />
               ) : (
-                'Повідомлень ще немає'
+                t.chats.noMessages
               )}
             </span>
             {chat.unreadCount > 0 && <UnreadBadge count={chat.unreadCount} />}
           </span>
         </span>
-        {isOnline && <span className="sr-only">, у мережі</span>}
+        {isOnline && <span className="sr-only">{t.chats.isOnline}</span>}
       </button>
     </li>
   );
