@@ -22,7 +22,8 @@ public interface UserRepository extends JpaRepository<User, Long> {
     @EntityGraph(attributePaths = "roles")
     Optional<User> findWithRolesById(Long id);
 
-    List<User> findByNicknameContainingIgnoreCase(String nickName);
+    List<User> findTop20ByNicknameContainingIgnoreCaseAndIdNotOrderByNicknameAsc(
+            String nickName, Long excludedUserId);
 
     @Modifying
     @Query(value = """

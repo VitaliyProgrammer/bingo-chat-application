@@ -27,6 +27,7 @@ import org.springframework.web.multipart.MultipartFile;
 public class UserServiceImpl implements UserService {
 
     private static final String AVATARS_DIR = "avatars";
+    private static final int MIN_SEARCH_LENGTH = 2;
 
     private final UserRepository userRepository;
 
@@ -43,7 +44,16 @@ public class UserServiceImpl implements UserService {
     @Override
     public List<UserSearchResponseDto> searchByNickname(String nickname) {
 
-        return userRepository.findByNicknameContainingIgnoreCase(nickname).stream()
+        String query = nickname == null ? "" : nickname.strip().replaceFirst("^@", "");
+        if (query.length() < MIN_SEARCH_LENGTH) {
+            return List.of();
+        }
+
+        Long currentUserId = currentUserProvider.getAuthenticatedUser().getId();
+        return userRepository
+                .findTop20ByNicknameContainingIgnoreCaseAndIdNotOrderByNicknameAsc(
+                        query, currentUserId)
+                .stream()
                 .map(userMapper::toSearchDto)
                 .toList();
     }
