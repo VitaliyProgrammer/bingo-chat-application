@@ -29,7 +29,9 @@ public class AuthRateLimitFilter extends OncePerRequestFilter {
     private static final Map<String, RateLimitPolicy> POLICIES_BY_PATH = Map.of(
             "/auth/authentication", new RateLimitPolicy(5, Duration.ofSeconds(60)),
             "/auth/registration", new RateLimitPolicy(3, Duration.ofMinutes(10)),
-            "/auth/demo", new RateLimitPolicy(5, Duration.ofMinutes(10)));
+            "/auth/demo", new RateLimitPolicy(5, Duration.ofMinutes(10)),
+            "/auth/password/forgot", new RateLimitPolicy(3, Duration.ofMinutes(10)),
+            "/auth/password/reset", new RateLimitPolicy(10, Duration.ofMinutes(10)));
 
     private final RedisService redisService;
 

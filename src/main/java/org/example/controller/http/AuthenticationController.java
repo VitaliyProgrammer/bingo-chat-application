@@ -5,12 +5,15 @@ import io.swagger.v3.oas.annotations.tags.Tag;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.example.dto.request.DemoAccountRequestDto;
+import org.example.dto.request.ForgotPasswordRequestDto;
 import org.example.dto.request.RefreshTokenRequestDto;
+import org.example.dto.request.ResetPasswordRequestDto;
 import org.example.dto.request.UserLoginRequestDto;
 import org.example.dto.request.UserRegistrationRequestDto;
 import org.example.dto.response.UserLoginResponseDto;
 import org.example.dto.response.UserRegistrationResponseDto;
 import org.example.service.AuthenticationService;
+import org.example.service.PasswordResetService;
 import org.springframework.http.HttpStatus;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestBody;
@@ -25,6 +28,8 @@ import org.springframework.web.bind.annotation.RestController;
 public class AuthenticationController {
 
     private final AuthenticationService authenticationService;
+
+    private final PasswordResetService passwordResetService;
 
     @PostMapping("/registration")
     @ResponseStatus(HttpStatus.CREATED)
@@ -44,6 +49,26 @@ public class AuthenticationController {
             @RequestBody @Valid UserLoginRequestDto request) {
 
         return authenticationService.login(request);
+    }
+
+    @PostMapping("/password/forgot")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Request a password reset link",
+            description = "Emails a one-time reset link valid for 30 minutes. Always answers 204, "
+                    + "so the response does not reveal whether the email is registered.")
+    public void forgotPassword(@RequestBody @Valid ForgotPasswordRequestDto request) {
+
+        passwordResetService.requestReset(request.email());
+    }
+
+    @PostMapping("/password/reset")
+    @ResponseStatus(HttpStatus.NO_CONTENT)
+    @Operation(summary = "Set a new password with a reset link",
+            description = "Uses the one-time token from the email, sets the new password "
+                    + "and signs the user out on every device.")
+    public void resetPassword(@RequestBody @Valid ResetPasswordRequestDto request) {
+
+        passwordResetService.resetPassword(request.token(), request.newPassword());
     }
 
     @PostMapping("/refresh")

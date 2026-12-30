@@ -5,6 +5,7 @@ import static org.assertj.core.api.Assertions.assertThatThrownBy;
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyString;
 import static org.mockito.ArgumentMatchers.eq;
+import static org.mockito.ArgumentMatchers.startsWith;
 import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.times;
 import static org.mockito.Mockito.verify;
@@ -106,7 +107,7 @@ class AuthenticationServiceImplTest {
         assertThat(response.token()).isEqualTo("jwt-token");
         assertThat(response.refreshToken()).isNotBlank();
 
-        verify(redisService).setValue(anyString(), eq("5"), eq(Duration.ofDays(7)));
+        verify(redisService).setValue(anyString(), eq("5:0"), eq(Duration.ofDays(7)));
     }
 
     @Test
@@ -138,7 +139,7 @@ class AuthenticationServiceImplTest {
     @Test
     void refresh_validToken_rotatesItAndReturnsNewPair() {
 
-        when(redisService.getValue(anyString())).thenReturn("5");
+        when(redisService.getValue(startsWith("refresh:"))).thenReturn("5:0");
         when(userRepository.findWithRolesById(5L)).thenReturn(Optional.of(user));
         when(jwtUtil.generateToken(eq("user@example.com"), any())).thenReturn("new-jwt-token");
 
@@ -149,7 +150,26 @@ class AuthenticationServiceImplTest {
         assertThat(response.refreshToken()).isNotBlank();
 
         verify(redisService, times(1)).delete(anyString());
-        verify(redisService, times(1)).setValue(anyString(), eq("5"), eq(Duration.ofDays(7)));
+        verify(redisService, times(1)).setValue(anyString(), eq("5:0"), eq(Duration.ofDays(7)));
+    }
+
+    @Test
+    void refresh_afterAllSessionsEnded_throwsAuthenticationException() {
+
+        when(redisService.getValue(startsWith("refresh:"))).thenReturn("5:0");
+        when(redisService.getValue("session-epoch:5")).thenReturn("1");
+
+        assertThatThrownBy(() -> authenticationService.refresh(
+                new RefreshTokenRequestDto("token-from-before-reset")))
+                .isInstanceOf(AuthenticationException.class);
+    }
+
+    @Test
+    void endAllSessions_movesTheSessionEpoch() {
+
+        authenticationService.endAllSessions(5L);
+
+        verify(redisService).increment("session-epoch:5");
     }
 
     @Test
@@ -167,7 +187,7 @@ class AuthenticationServiceImplTest {
     @Test
     void refresh_userNoLongerExists_throwsAuthenticationException() {
 
-        when(redisService.getValue(anyString())).thenReturn("999");
+        when(redisService.getValue(startsWith("refresh:"))).thenReturn("999:0");
         when(userRepository.findWithRolesById(999L)).thenReturn(Optional.empty());
 
         assertThatThrownBy(() -> authenticationService.refresh(

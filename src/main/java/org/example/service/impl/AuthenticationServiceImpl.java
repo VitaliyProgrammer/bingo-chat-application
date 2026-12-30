@@ -1,12 +1,8 @@
 package org.example.service.impl;
 
-import java.nio.charset.StandardCharsets;
-import java.security.MessageDigest;
-import java.security.NoSuchAlgorithmException;
 import java.security.SecureRandom;
 import java.time.Duration;
 import java.time.LocalDateTime;
-import java.util.Base64;
 import java.util.Comparator;
 import java.util.List;
 import java.util.UUID;
@@ -31,6 +27,7 @@ import org.example.repository.ChatRepository;
 import org.example.repository.RoleRepository;
 import org.example.repository.UserRepository;
 import org.example.security.AdminAccounts;
+import org.example.security.SecureTokens;
 import org.example.security.audit.SecurityAuditService;
 import org.example.security.jwt.JwtUtil;
 import org.example.service.AuthenticationService;
@@ -45,6 +42,12 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 
     private static final Duration REFRESH_TOKEN_TTL = Duration.ofDays(7);
     private static final String REFRESH_TOKEN_PREFIX = "refresh:";
+
+    private static final String SESSION_EPOCH_PREFIX = "session-epoch:";
+
+    private static final String SESSION_SEPARATOR = ":";
+
+    private static final String INITIAL_EPOCH = "0";
     private static final SecureRandom SECURE_RANDOM = new SecureRandom();
     private static final Duration DEMO_ACCOUNT_LIFETIME = Duration.ofHours(24);
     private static final String DEMO_HOST_EMAIL = "host@demo.bingochat";
@@ -165,7 +168,7 @@ public class AuthenticationServiceImpl implements AuthenticationService {
     @Override
     public void logout(RefreshTokenRequestDto request) {
 
-        redisService.delete(REFRESH_TOKEN_PREFIX + hash(request.refreshToken()));
+        redisService.delete(REFRESH_TOKEN_PREFIX + SecureTokens.hash(request.refreshToken()));
     }
 
     private UserLoginResponseDto issueTokens(User user) {
@@ -179,13 +182,18 @@ public class AuthenticationServiceImpl implements AuthenticationService {
         return new UserLoginResponseDto(accessToken, refreshToken);
     }
 
+    @Override
+    public void endAllSessions(Long userId) {
+
+        redisService.increment(SESSION_EPOCH_PREFIX + userId);
+    }
+
     private String issueRefreshToken(Long userId) {
 
-        byte[] randomBytes = new byte[32];
-        SECURE_RANDOM.nextBytes(randomBytes);
-        String rawToken = Base64.getUrlEncoder().withoutPadding().encodeToString(randomBytes);
+        String rawToken = SecureTokens.generate();
+        String session = userId + SESSION_SEPARATOR + sessionEpoch(userId);
 
-        redisService.setValue(REFRESH_TOKEN_PREFIX + hash(rawToken), userId.toString(),
+        redisService.setValue(REFRESH_TOKEN_PREFIX + SecureTokens.hash(rawToken), session,
                 REFRESH_TOKEN_TTL);
 
         return rawToken;
@@ -193,27 +201,30 @@ public class AuthenticationServiceImpl implements AuthenticationService {
 
     private Long consumeRefreshToken(String rawToken) {
 
-        String key = REFRESH_TOKEN_PREFIX + hash(rawToken);
-        String userId = redisService.getValue(key);
+        String key = REFRESH_TOKEN_PREFIX + SecureTokens.hash(rawToken);
+        String session = redisService.getValue(key);
 
-        if (userId == null) {
+        if (session == null) {
             throw new AuthenticationException("Invalid or expired refresh token!");
         }
 
         redisService.delete(key);
 
-        return Long.parseLong(userId);
+        String[] parts = session.split(SESSION_SEPARATOR);
+        Long userId = Long.parseLong(parts[0]);
+        String issuedInEpoch = parts.length > 1 ? parts[1] : INITIAL_EPOCH;
+
+        if (!issuedInEpoch.equals(sessionEpoch(userId))) {
+            throw new AuthenticationException("Invalid or expired refresh token!");
+        }
+
+        return userId;
     }
 
-    private String hash(String rawToken) {
+    private String sessionEpoch(Long userId) {
 
-        try {
-            MessageDigest digest = MessageDigest.getInstance("SHA-256");
-            byte[] hashBytes = digest.digest(rawToken.getBytes(StandardCharsets.UTF_8));
-            return Base64.getUrlEncoder().withoutPadding().encodeToString(hashBytes);
-        } catch (NoSuchAlgorithmException exception) {
-            throw new IllegalStateException("SHA-256 not available", exception);
-        }
+        String epoch = redisService.getValue(SESSION_EPOCH_PREFIX + userId);
+        return epoch == null ? INITIAL_EPOCH : epoch;
     }
 
     private Role findUserRole() {
