@@ -13,26 +13,20 @@ export function usePresenceHeartbeat() {
     }
 
     function ping() {
-      if (document.visibilityState === 'visible') {
-        publish('/app/presence.ping', {});
-      }
+      publish('/app/presence.ping', {});
     }
 
-    function reportVisibility() {
-      if (document.visibilityState === 'hidden') {
-        publish('/app/presence.lastSeen', {});
-      } else {
-        ping();
-      }
+    function reportLeaving() {
+      publish('/app/presence.lastSeen', {});
     }
 
     ping();
     const timer = window.setInterval(ping, PING_INTERVAL_MS);
-    document.addEventListener('visibilitychange', reportVisibility);
+    window.addEventListener('pagehide', reportLeaving);
 
     return () => {
       window.clearInterval(timer);
-      document.removeEventListener('visibilitychange', reportVisibility);
+      window.removeEventListener('pagehide', reportLeaving);
     };
   }, [isConnected, publish]);
 }

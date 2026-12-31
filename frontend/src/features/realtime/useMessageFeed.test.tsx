@@ -1,6 +1,7 @@
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { act, render } from '@testing-library/react';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { showWhileHidden } from '../../lib/push/backgroundNotification';
 import { usePublish, useStompSubscription } from '../../lib/realtime/useRealtime';
 import { announceFirstUnread } from '../../lib/sounds/messageNotifier';
 import type { ChatSummary } from '../chats/chatsApi';
@@ -11,6 +12,9 @@ import { chatMessage } from '../messages/testMessages';
 import { useMessageFeed } from './useMessageFeed';
 
 vi.mock('../../lib/sounds/messageNotifier', () => ({ announceFirstUnread: vi.fn() }));
+vi.mock('../../lib/push/backgroundNotification', () => ({
+  showWhileHidden: vi.fn(() => Promise.resolve()),
+}));
 
 const publish = vi.fn();
 let deliver: (message: ChatMessage) => void = () => undefined;
@@ -18,6 +22,7 @@ let deliver: (message: ChatMessage) => void = () => undefined;
 beforeEach(() => {
   publish.mockClear();
   vi.mocked(announceFirstUnread).mockClear();
+  vi.mocked(showWhileHidden).mockClear();
   vi.mocked(usePublish).mockReturnValue(publish);
   vi.mocked(useStompSubscription).mockImplementation((_destination, onMessage) => {
     deliver = onMessage;
@@ -41,6 +46,18 @@ function renderFeed(openChatId: number | null) {
 }
 
 describe('useMessageFeed', () => {
+  it('asks for a system notification for a message in another chat', () => {
+    renderFeed(null);
+
+    act(() => deliver(chatMessage({ id: 41, chatId: ANDRIY_CHAT.chatId, content: 'Ти тут?' })));
+
+    expect(showWhileHidden).toHaveBeenCalledWith({
+      title: 'Олена Коваль',
+      body: 'Ти тут?',
+      chatId: ANDRIY_CHAT.chatId,
+    });
+  });
+
   it('confirms delivery, counts the message and dings once for another chat', () => {
     const queryClient = renderFeed(null);
     const message = chatMessage({ id: 40, chatId: ANDRIY_CHAT.chatId, content: 'Привіт!' });

@@ -38,11 +38,18 @@ describe('usePresenceHeartbeat', () => {
     ]);
   });
 
-  it('reports last seen when the tab is hidden', () => {
+  it('keeps pinging while the tab is hidden', () => {
     renderHook(() => usePresenceHeartbeat());
     setVisibility('hidden');
     document.dispatchEvent(new Event('visibilitychange'));
     vi.advanceTimersByTime(20_000);
+
+    expect(sentDestinations()).toEqual(['/app/presence.ping', '/app/presence.ping']);
+  });
+
+  it('reports last seen when the page is closed', () => {
+    renderHook(() => usePresenceHeartbeat());
+    window.dispatchEvent(new Event('pagehide'));
 
     expect(sentDestinations()).toEqual(['/app/presence.ping', '/app/presence.lastSeen']);
   });
