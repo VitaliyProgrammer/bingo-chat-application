@@ -46,7 +46,7 @@ function ProfileSection({ user }: { user: CurrentUser }) {
       <h3 id="settings-profile" className="modal-section-title">
         {t.settings.profile}
       </h3>
-      <div className="settings-card">
+      <div className="settings-card mb-3">
         <ProfileAvatar user={user} />
         <span className="grid min-w-0 gap-0.5">
           <b className="truncate text-status font-semibold">{fullName(user)}</b>
