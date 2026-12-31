@@ -190,7 +190,7 @@ function ProfileSummary({ user, onSelect }: { user: CurrentUser; onSelect: () =>
       onClick={onSelect}
     >
       <ProfileAvatar user={user} showsOnline />
-      <span className="grid min-w-0 text-label leading-tight font-semibold">
+      <span className="grid min-w-0 grid-cols-1 text-label leading-tight font-semibold">
         <span className="truncate">{fullName(user)}</span>
         <span className="text-online">{t.common.online}</span>
       </span>

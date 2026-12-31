@@ -27,7 +27,7 @@ export function ChatListItem({ chat, isSelected, onSelect }: ChatListItemProps) 
         onClick={() => onSelect(chat.chatId)}
       >
         <ChatAvatar chat={chat} />
-        <span className="grid min-w-0 flex-1 gap-0.5">
+        <span className="grid min-w-0 flex-1 grid-cols-1 gap-0.5">
           <span className="flex items-center justify-between gap-2">
             <span className="min-w-0 truncate font-[650]">{title}</span>
             {lastActivity && (

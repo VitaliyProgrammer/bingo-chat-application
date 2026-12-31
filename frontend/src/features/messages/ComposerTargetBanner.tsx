@@ -32,7 +32,7 @@ export function ComposerTargetBanner({ target, onCancel }: ComposerTargetBannerP
           </>
         )}
       </svg>
-      <p className="m-0 grid min-w-0 flex-1">
+      <p className="m-0 grid min-w-0 grid-cols-1 flex-1">
         <b className="truncate text-preview font-semibold text-accent-text">
           {isEdit ? t.messages.editing : t.messages.replyTo(target.message.senderName)}
         </b>
