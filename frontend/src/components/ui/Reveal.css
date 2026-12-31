@@ -1,0 +1,33 @@
+.reveal {
+  --reveal-gap: 16px;
+
+  display: grid;
+  grid-template-rows: 1fr;
+  opacity: 1;
+  transition:
+    grid-template-rows 0.5s var(--ease-smooth),
+    opacity 0.35s ease;
+}
+
+.reveal[data-open='false'] {
+  grid-template-rows: 0fr;
+  opacity: 0;
+}
+
+.reveal-content {
+  min-height: 0;
+  overflow: clip;
+  overflow-clip-margin: 4px;
+}
+
+.reveal-inner {
+  display: grid;
+  gap: var(--reveal-gap);
+  padding-top: var(--reveal-gap);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .reveal {
+    transition: none;
+  }
+}

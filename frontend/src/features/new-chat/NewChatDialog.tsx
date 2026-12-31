@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from '@tanstack/react-query';
 import { useState, type FormEvent } from 'react';
 import { FormAlert } from '../../components/ui/FormAlert';
 import { ModalDialog } from '../../components/ui/ModalDialog';
+import { Reveal } from '../../components/ui/Reveal';
 import { SubmitButton } from '../../components/ui/SubmitButton';
 import { Switch } from '../../components/ui/Switch';
 import { TextField } from '../../components/ui/TextField';
@@ -84,26 +85,26 @@ export function NewChatDialog({ onClose, onCreated }: NewChatDialogProps) {
       onClose={onClose}
     >
       <form className="grid gap-4" noValidate onSubmit={submitGroup}>
-        <div
-          role="group"
-          aria-label={t.newChat.modesLabel}
-          className="new-chat-modes"
-          data-mode={mode}
-        >
-          <span aria-hidden="true" className="new-chat-mode-pill" />
-          <ModeButton
-            label={t.newChat.personMode}
-            isActive={!isGroup}
-            onSelect={() => setMode('person')}
-          />
-          <ModeButton
-            label={t.newChat.groupMode}
-            isActive={isGroup}
-            onSelect={() => setMode('group')}
-          />
-        </div>
-        {isGroup && (
-          <>
+        <div>
+          <div
+            role="group"
+            aria-label={t.newChat.modesLabel}
+            className="new-chat-modes"
+            data-mode={mode}
+          >
+            <span aria-hidden="true" className="new-chat-mode-pill" />
+            <ModeButton
+              label={t.newChat.personMode}
+              isActive={!isGroup}
+              onSelect={() => setMode('person')}
+            />
+            <ModeButton
+              label={t.newChat.groupMode}
+              isActive={isGroup}
+              onSelect={() => setMode('group')}
+            />
+          </div>
+          <Reveal isOpen={isGroup}>
             <TextField
               label={t.newChat.groupName}
               placeholder={t.newChat.groupNamePlaceholder}
@@ -128,42 +129,44 @@ export function NewChatDialog({ onClose, onCreated }: NewChatDialogProps) {
                 onChange={setIsPrivate}
               />
             </div>
-          </>
-        )}
-        <TextField
-          label={t.newChat.search}
-          placeholder={t.newChat.searchPlaceholder}
-          value={searchText}
-          autoComplete="off"
-          data-autofocus
-          leading={
-            <span aria-hidden="true" className="text-faint">
-              @
-            </span>
-          }
-          onChange={(event) => setSearchText(event.target.value)}
-        />
-        {isGroup && members.length > 0 && (
-          <SelectedMembers members={members} onRemove={toggleMember} />
-        )}
-        <SearchResults
-          search={search}
-          isGroup={isGroup}
-          selectedIds={members.map((member) => member.id)}
-          isBusy={createChat.isPending}
-          onChoose={chooseUser}
-        />
-        <FormAlert message={createChat.isError ? t.newChat.createFailed : undefined} />
-        {isGroup && (
-          <>
+          </Reveal>
+        </div>
+        <div>
+          <TextField
+            label={t.newChat.search}
+            placeholder={t.newChat.searchPlaceholder}
+            value={searchText}
+            autoComplete="off"
+            data-autofocus
+            leading={
+              <span aria-hidden="true" className="text-faint">
+                @
+              </span>
+            }
+            onChange={(event) => setSearchText(event.target.value)}
+          />
+          <Reveal isOpen={isGroup && members.length > 0}>
+            <SelectedMembers members={members} onRemove={toggleMember} />
+          </Reveal>
+        </div>
+        <div>
+          <SearchResults
+            search={search}
+            isGroup={isGroup}
+            selectedIds={members.map((member) => member.id)}
+            isBusy={createChat.isPending}
+            onChoose={chooseUser}
+          />
+          <Reveal isOpen={isGroup}>
             {members.length < MIN_GROUP_MEMBERS && (
               <p className="m-0 text-hint text-muted">{t.newChat.needMoreMembers}</p>
             )}
             <SubmitButton isPending={createChat.isPending} disabled={!canCreateGroup}>
               {createChat.isPending ? t.newChat.creating : t.newChat.createGroup}
             </SubmitButton>
-          </>
-        )}
+          </Reveal>
+        </div>
+        <FormAlert message={createChat.isError ? t.newChat.createFailed : undefined} />
       </form>
     </ModalDialog>
   );
