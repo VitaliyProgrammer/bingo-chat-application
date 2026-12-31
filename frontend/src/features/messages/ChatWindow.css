@@ -84,7 +84,8 @@
 
 .message-actions,
 .reaction-picker,
-.message-menu {
+.message-menu,
+.companion-card {
   background:
     linear-gradient(160deg, var(--glass-active), transparent 50%),
     linear-gradient(0deg, rgba(255, 255, 255, 0.03), rgba(255, 255, 255, 0.03)),
@@ -113,6 +114,22 @@
 
 .message-row[data-own='true'] .message-actions {
   right: calc(100% + 12px);
+}
+
+.message-actions::before {
+  content: '';
+  position: absolute;
+  top: -10px;
+  bottom: -10px;
+  width: 16px;
+}
+
+.message-row[data-own='false'] .message-actions::before {
+  right: 100%;
+}
+
+.message-row[data-own='true'] .message-actions::before {
+  left: 100%;
 }
 
 .message-row:hover .message-actions,
@@ -315,7 +332,8 @@
 }
 
 .picker-tab {
-  width: 40px;
+  flex: 1 1 0;
+  min-width: 0;
   height: 34px;
   border: 0;
   border-radius: 10px;
@@ -668,4 +686,88 @@
 .composer-emoji-button:focus-visible {
   outline: 2px solid var(--accent-text);
   outline-offset: 2px;
+}
+
+.header-identity {
+  position: relative;
+  flex: 1;
+  min-width: 0;
+  margin: -6px 0 -6px -10px;
+  padding: 6px 10px;
+  border-radius: 14px;
+  transition: background 0.16s;
+}
+
+.header-identity:has(.header-identity-button:hover),
+.header-identity:has(.header-identity-button[aria-expanded='true']) {
+  background: var(--glass-chip);
+}
+
+.header-identity-button {
+  position: absolute;
+  inset: 0;
+  border: 0;
+  border-radius: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.header-identity-button:focus-visible {
+  outline: 2px solid var(--glow);
+  outline-offset: 2px;
+}
+
+.companion-card {
+  position: absolute;
+  top: calc(100% + 14px);
+  left: 0;
+  z-index: 40;
+  display: grid;
+  justify-items: center;
+  gap: 14px;
+  width: 300px;
+  padding: 22px 20px 18px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-popover);
+  box-shadow:
+    inset 0 1px 0 var(--border-highlight),
+    0 20px 44px -14px rgba(0, 0, 0, 0.65);
+  animation: picker-in-down 0.16s ease-out;
+}
+
+.companion-facts {
+  display: grid;
+  gap: 8px;
+  width: 100%;
+  margin: 0;
+}
+
+.companion-facts div {
+  display: grid;
+  gap: 2px;
+  padding: 10px 12px;
+  border-radius: 14px;
+  background: var(--glass-chip);
+}
+
+.companion-facts dt {
+  color: var(--muted);
+  font-size: var(--text-small);
+}
+
+.companion-facts dd {
+  margin: 0;
+  overflow: hidden;
+  font-size: var(--text-body);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.companion-facts a {
+  color: var(--accent-text);
+  text-decoration: none;
+}
+
+.companion-facts a:hover {
+  text-decoration: underline;
 }

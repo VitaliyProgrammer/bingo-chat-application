@@ -11,6 +11,7 @@ import static org.mockito.Mockito.never;
 import static org.mockito.Mockito.verify;
 import static org.mockito.Mockito.when;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.Locale;
 import java.util.Optional;
@@ -108,6 +109,28 @@ class ChatServiceImplTest {
         assertThat(members.get(0).isAdmin()).isTrue();
         assertThat(members.get(1).isOnline()).isTrue();
         assertThat(members.get(2).presenceStatus()).isEqualTo("online");
+    }
+
+    @Test
+    void getChatDetails_demoMember_hidesEmail() {
+        Chat group = groupWithOwner(2L);
+        User marta = named(2L, "Marta");
+        marta.setEmail("marta@example.com");
+        User demoGuest = named(3L, "Taras");
+        demoGuest.setEmail("demo-taras@bingochat.local");
+        demoGuest.setDemoExpiresAt(LocalDateTime.now().plusHours(1));
+        group.getParticipants().addAll(List.of(currentUser, marta, demoGuest));
+        when(chatRepository.findById(CHAT_ID)).thenReturn(Optional.of(group));
+        lenient().when(redisService.getLastSeen(any())).thenReturn(null);
+        lenient().when(messageSource.getMessage(anyString(), any(), any(Locale.class)))
+                .thenReturn("offline");
+        lenient().when(messageSource.getMessage(anyString(), any(), anyString(), any(Locale.class)))
+                .thenReturn("online");
+
+        List<ChatMemberResponseDto> members = chatService.getChatDetails(CHAT_ID).members();
+
+        assertThat(members).extracting(ChatMemberResponseDto::email)
+                .containsExactly("marta@example.com", null, null);
     }
 
     @Test

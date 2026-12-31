@@ -155,6 +155,11 @@ export const ru: Messages = {
     blockConfirm: 'Заблокировать',
   },
   messages: {
+    companionCard: 'Профиль собеседника',
+    companionOpen: 'Показать профиль',
+    companionNickname: 'Никнейм',
+    companionEmail: 'Почта',
+    companionFailed: 'Не удалось загрузить профиль.',
     emoji: 'Эмодзи',
     emojiPicker: 'Выбор эмодзи',
     chatLabel: (title: string) => `Чат: ${title}`,

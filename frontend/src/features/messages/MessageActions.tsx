@@ -79,9 +79,8 @@ export function MessageActions({
           strokeLinecap="round"
           aria-hidden="true"
         >
-          <circle cx="11" cy="12" r="8" />
-          <path d="M7.8 14a4.2 4.2 0 0 0 6.4 0M8.5 9.5h.01M13.5 9.5h.01" />
-          <path d="M19 2v5M16.5 4.5h5" />
+          <circle cx="12" cy="12" r="8.1" />
+          <path d="M8.8 14a4.2 4.2 0 0 0 6.4 0M9.5 9.5h.01M14.5 9.5h.01" />
         </svg>
       </button>
       <button

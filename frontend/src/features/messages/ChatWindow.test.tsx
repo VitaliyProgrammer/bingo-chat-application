@@ -4,6 +4,7 @@ import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { playChirp } from '../../lib/sounds/brandSounds';
 import { renderWithQuery } from '../../test/renderWithQuery';
 import type { CurrentUser } from '../auth/authApi';
+import { fetchChatDetails } from '../chat-details/chatDetailsApi';
 import { GROUP_CHAT, OLENA_CHAT } from '../chats/testChats';
 import { ChatWindow } from './ChatWindow';
 import { fetchMessagePage, markChatOpened, sendMessage } from './messagesApi';
@@ -16,6 +17,10 @@ vi.mock('./messagesApi', async (importOriginal) => ({
   markChatOpened: vi.fn(),
 }));
 vi.mock('../../lib/sounds/brandSounds', () => ({ playChirp: vi.fn() }));
+vi.mock('../chat-details/chatDetailsApi', async (importOriginal) => ({
+  ...(await importOriginal<typeof import('../chat-details/chatDetailsApi')>()),
+  fetchChatDetails: vi.fn(),
+}));
 
 const CURRENT_USER_ID = 1;
 const VITALIY: CurrentUser = {
@@ -150,5 +155,40 @@ describe('ChatWindow', () => {
     expect(screen.getByRole('heading', { level: 2, name: 'Віталій Демо' })).toBeInTheDocument();
     expect(screen.getByText(GROUP_CHAT.userName)).toBeInTheDocument();
     await screen.findAllByRole('listitem');
+  });
+
+  it('shows the companion profile from the header', async () => {
+    vi.mocked(fetchChatDetails).mockResolvedValue({
+      chatId: OLENA_CHAT.chatId,
+      createdAt: null,
+      blocked: false,
+      members: [
+        {
+          id: OLENA_CHAT.companionId!,
+          fullName: OLENA_CHAT.userName,
+          nickName: 'olena_k',
+          email: 'olena@example.com',
+          avatarUrl: null,
+          isOnline: false,
+          presenceStatus: null,
+          isAdmin: false,
+        },
+      ],
+    });
+    const { user } = renderWindow();
+
+    await user.click(screen.getByRole('button', { name: 'Показати профіль' }));
+
+    const card = await screen.findByRole('dialog', { name: 'Профіль співрозмовника' });
+    expect(await within(card).findByText('@olena_k')).toBeInTheDocument();
+    expect(within(card).getByRole('link', { name: 'olena@example.com' })).toHaveAttribute(
+      'href',
+      'mailto:olena@example.com',
+    );
+
+    await user.keyboard('{Escape}');
+    expect(
+      screen.queryByRole('dialog', { name: 'Профіль співрозмовника' }),
+    ).not.toBeInTheDocument();
   });
 });
