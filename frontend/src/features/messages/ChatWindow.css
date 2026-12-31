@@ -21,13 +21,20 @@
 }
 
 .message-stack {
+  display: grid;
+  gap: 6px;
+  min-width: 0;
+}
+
+.message-body {
   position: relative;
   display: grid;
   gap: 6px;
   min-width: 0;
 }
 
-.message-row[data-own='true'] .message-stack {
+.message-row[data-own='true'] .message-stack,
+.message-row[data-own='true'] .message-body {
   justify-items: end;
 }
 

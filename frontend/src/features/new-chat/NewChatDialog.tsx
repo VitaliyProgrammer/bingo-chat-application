@@ -84,7 +84,13 @@ export function NewChatDialog({ onClose, onCreated }: NewChatDialogProps) {
       onClose={onClose}
     >
       <form className="grid gap-4" noValidate onSubmit={submitGroup}>
-        <div role="group" aria-label={t.newChat.modesLabel} className="new-chat-modes">
+        <div
+          role="group"
+          aria-label={t.newChat.modesLabel}
+          className="new-chat-modes"
+          data-mode={mode}
+        >
+          <span aria-hidden="true" className="new-chat-mode-pill" />
           <ModeButton
             label={t.newChat.personMode}
             isActive={!isGroup}
