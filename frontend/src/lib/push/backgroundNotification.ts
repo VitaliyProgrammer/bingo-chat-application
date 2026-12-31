@@ -7,9 +7,10 @@ export interface BackgroundNotification {
   title: string;
   body: string;
   chatId: number;
+  icon?: string;
 }
 
-export async function showWhileHidden({ title, body, chatId }: BackgroundNotification) {
+export async function showWhileHidden({ title, body, chatId, icon }: BackgroundNotification) {
   if (document.visibilityState === 'visible' || !isPushSupported()) {
     return;
   }
@@ -23,7 +24,7 @@ export async function showWhileHidden({ title, body, chatId }: BackgroundNotific
   }
   await registration.showNotification(title, {
     body: shorten(body),
-    icon: APP_ICON,
+    icon: icon ?? APP_ICON,
     badge: APP_ICON,
     tag: `chat-${chatId}`,
     data: { chatId },

@@ -306,6 +306,11 @@ export const en: Messages = {
     creating: 'Creating…',
     createFailed: 'Could not create the conversation. Please try again.',
   },
+  messageToasts: {
+    label: 'New messages',
+    dismiss: 'Close notification',
+    open: (title: string) => `Open chat: ${title}`,
+  },
   reminders: {
     action: 'Remind me…',
     title: 'Remind me about the message',
