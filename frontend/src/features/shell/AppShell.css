@@ -285,31 +285,6 @@
   }
 }
 
-@media (max-width: 860px) {
-  .app-window {
-    height: auto;
-    margin: 12px 16px;
-  }
-
-  .app-body,
-  .app-body[data-side='on'] {
-    grid-template-columns: minmax(0, 1fr);
-  }
-
-  .chat-list-pane {
-    border-right: 0;
-    border-bottom: 1px solid var(--divider);
-  }
-
-  .pane-resizer {
-    display: none;
-  }
-
-  .app-main {
-    height: 80vh;
-  }
-}
-
 @media (prefers-reduced-motion: reduce) {
   .app-body,
   .app-menu,

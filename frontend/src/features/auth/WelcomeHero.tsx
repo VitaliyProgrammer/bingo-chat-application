@@ -38,7 +38,7 @@ export function WelcomeHero() {
   return (
     <section
       aria-label={t.auth.heroLabel}
-      className="grid content-center justify-items-center gap-4.5 border-b border-divider px-10 py-12 text-center desktop:border-r desktop:border-b-0"
+      className="grid content-center justify-items-center gap-4.5 border-r border-divider px-10 py-12 text-center"
     >
       <div className="grid justify-items-center">
         <img
@@ -60,7 +60,7 @@ export function WelcomeHero() {
         {t.auth.heroTitle}
       </p>
       <p className="m-0 max-w-[46ch] text-lead text-muted">{t.auth.heroLead}</p>
-      <ul className="m-0 mt-2 grid w-full max-w-[680px] list-none gap-3 p-0 desktop:grid-cols-3">
+      <ul className="m-0 mt-2 grid w-full max-w-[680px] list-none grid-cols-3 gap-3 p-0">
         {FEATURES.map((feature) => (
           <li
             key={t.auth.features[feature.id].title}

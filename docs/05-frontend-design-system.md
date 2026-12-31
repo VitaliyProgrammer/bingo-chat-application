@@ -164,8 +164,9 @@ Radii are Tailwind classes: `rounded-window`, `rounded-dialog`,
 Page gutter: **22px** on every side and between windows (`p-gutter`,
 `gap-gutter`).
 
-Breakpoints follow the mockup, not Tailwind defaults: `phone:` from 520px and
-`desktop:` from 1000px.
+BingoChat is a desktop app: there are no phone or tablet layouts and Tailwind's
+responsive variants are switched off. The only width rule hides the side panel on
+laptops up to 1280px, so the chat keeps enough room.
 
 | Motion | Timing |
 |---|---|
