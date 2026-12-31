@@ -17,7 +17,7 @@ export interface Feedback {
   createdAt: string;
 }
 
-export interface NewFeedback {
+interface NewFeedback {
   email: string;
   type: FeedbackType;
   message: string;

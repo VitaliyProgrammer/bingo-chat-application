@@ -8,7 +8,7 @@ export interface SessionTokens {
   refreshToken: string;
 }
 
-export type SessionPersistence = 'device' | 'tab';
+type SessionPersistence = 'device' | 'tab';
 
 type SessionEndedListener = () => void;
 

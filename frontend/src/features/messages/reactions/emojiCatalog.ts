@@ -7,13 +7,13 @@ export interface EmojiOption {
   keywords: string;
 }
 
-export interface EmojiCategory {
+interface EmojiCategory {
   id: string;
   icon: string;
   emojis: EmojiOption[];
 }
 
-export interface EmojiCatalog {
+interface EmojiCatalog {
   categories: EmojiCategory[];
   labelOf: (emoji: string) => string;
   search: (query: string) => EmojiOption[];

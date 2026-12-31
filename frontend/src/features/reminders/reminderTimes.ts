@@ -1,6 +1,6 @@
-export type QuickReminderId = 'inHour' | 'thisEvening' | 'tomorrowMorning';
+type QuickReminderId = 'inHour' | 'thisEvening' | 'tomorrowMorning';
 
-export interface QuickReminder {
+interface QuickReminder {
   id: QuickReminderId;
   at: Date;
 }

@@ -1,7 +1,7 @@
 import type { AvatarColor } from '../../components/ui/avatarPalette';
 import type { ChatSummary } from './chatsApi';
 
-export type ChatKind = 'notes' | 'group' | 'person';
+type ChatKind = 'notes' | 'group' | 'person';
 
 export const CHAT_AVATAR_COLOR: Record<ChatKind, AvatarColor> = {
   notes: 'muted',

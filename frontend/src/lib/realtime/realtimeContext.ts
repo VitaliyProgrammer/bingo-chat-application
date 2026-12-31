@@ -1,7 +1,7 @@
 import type { Client } from '@stomp/stompjs';
 import { createContext, use } from 'react';
 
-export interface RealtimeConnection {
+interface RealtimeConnection {
   client: Client;
   isConnected: boolean;
 }

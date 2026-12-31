@@ -6,7 +6,7 @@ const ICON_SIZE = 192;
 const INITIALS_SIZE_RATIO = 0.36;
 const FALLBACK_FILL: readonly [string, string] = ['#b18cff', '#6d4aff'];
 
-export interface IconSource {
+interface IconSource {
   name: string;
   imageUrl: string | null;
   color: AvatarColor;

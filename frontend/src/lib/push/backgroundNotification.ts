@@ -3,7 +3,7 @@ import { isPushSupported } from './pushSubscription';
 const APP_ICON = '/favicon.png';
 const BODY_MAX_LENGTH = 120;
 
-export interface BackgroundNotification {
+interface BackgroundNotification {
   title: string;
   body: string;
   chatId: number;

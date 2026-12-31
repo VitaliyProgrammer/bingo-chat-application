@@ -1,6 +1,6 @@
 import type { ChatSummary } from './chatsApi';
 
-export function chatSummary(overrides: Partial<ChatSummary> = {}): ChatSummary {
+function chatSummary(overrides: Partial<ChatSummary> = {}): ChatSummary {
   return {
     chatId: 1,
     companionId: 7,

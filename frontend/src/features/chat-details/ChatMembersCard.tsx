@@ -6,7 +6,7 @@ import { useI18n } from '../../lib/i18n/useI18n';
 
 const COLLAPSED_COUNT = 5;
 
-export interface MemberManagement {
+interface MemberManagement {
   currentUserId: number;
   onMakeOwner: (member: ChatMember) => void;
   onRemove: (member: ChatMember) => void;

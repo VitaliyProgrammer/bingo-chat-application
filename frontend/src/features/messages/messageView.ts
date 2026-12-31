@@ -1,7 +1,7 @@
 import { formatDayLabel, localDayKey, parseServerDateTime } from '../../lib/dates';
 import type { ChatMessage } from './messagesApi';
 
-export interface MessageDay {
+interface MessageDay {
   key: string;
   label: string;
   messages: ChatMessage[];
