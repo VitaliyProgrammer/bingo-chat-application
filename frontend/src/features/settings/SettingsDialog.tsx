@@ -48,7 +48,7 @@ function ProfileSection({ user }: { user: CurrentUser }) {
       </h3>
       <div className="settings-card mb-3">
         <ProfileAvatar user={user} />
-        <span className="grid min-w-0 gap-0.5">
+        <span className="grid min-w-0 grid-cols-1 gap-0.5">
           <b className="truncate text-status font-semibold">{fullName(user)}</b>
           {user.nickName && (
             <span className="truncate text-footnote text-muted">@{user.nickName}</span>

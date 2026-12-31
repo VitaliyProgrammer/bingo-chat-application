@@ -43,7 +43,7 @@ export function CompanionCard({ chat, triggerRef, onClose }: CompanionCardProps)
       <PhotoButton imageUrl={chatPhoto(chat)} name={name}>
         <ChatAvatar chat={chat} size={72} />
       </PhotoButton>
-      <div className="grid min-w-0 gap-1 text-center">
+      <div className="grid min-w-0 grid-cols-1 gap-1 text-center">
         <strong className="truncate font-display text-title font-semibold">{name}</strong>
         <span
           data-online={isOnline}

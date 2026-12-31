@@ -86,7 +86,7 @@ export function SearchResults({
             onClick={() => onChoose(user)}
           >
             <Avatar name={fullName(user)} color="personal" size={40} />
-            <span className="grid min-w-0 flex-1 text-left">
+            <span className="grid min-w-0 grid-cols-1 flex-1 text-left">
               <b className="truncate text-body font-semibold">{fullName(user)}</b>
               <small className="truncate text-small text-muted">@{user.nickName}</small>
             </span>
