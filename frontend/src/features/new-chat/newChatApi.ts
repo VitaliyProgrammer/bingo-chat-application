@@ -7,7 +7,7 @@ export interface FoundUser {
   nickName: string;
 }
 
-export interface CreatedChat {
+interface CreatedChat {
   id: number;
 }
 

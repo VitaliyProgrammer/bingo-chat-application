@@ -2,7 +2,7 @@ import { useLayoutEffect, useState, type RefObject } from 'react';
 
 const VIEWPORT_MARGIN = 10;
 
-export type PopoverSide = 'top' | 'bottom';
+type PopoverSide = 'top' | 'bottom';
 
 interface PopoverPosition {
   top: number;

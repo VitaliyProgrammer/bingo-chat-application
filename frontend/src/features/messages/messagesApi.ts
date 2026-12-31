@@ -38,7 +38,7 @@ export interface NewMessage {
   replyToMessageId: number | null;
 }
 
-export const MESSAGE_PAGE_SIZE = 30;
+const MESSAGE_PAGE_SIZE = 30;
 export const MESSAGE_MAX_LENGTH = 2000;
 
 export function fetchMessagePage(chatId: number, page: number) {

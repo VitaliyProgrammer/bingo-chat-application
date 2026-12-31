@@ -1,7 +1,7 @@
 import { apiRequest } from '../../lib/api/apiClient';
 import type { Feedback, FeedbackStatus } from '../feedback/feedbackApi';
 
-export interface FeedbackPage {
+interface FeedbackPage {
   feedback: Feedback[];
   page: number;
   size: number;
@@ -9,16 +9,16 @@ export interface FeedbackPage {
   totalPages: number;
 }
 
-export interface FeedbackStats {
+interface FeedbackStats {
   pendingFeedbackCount: number;
 }
 
-export interface FeedbackUpdate {
+interface FeedbackUpdate {
   status: FeedbackStatus;
   adminReply: string | null;
 }
 
-export const ADMIN_PAGE_SIZE = 10;
+const ADMIN_PAGE_SIZE = 10;
 
 export function fetchFeedbackPage(page: number) {
   return apiRequest<FeedbackPage>(`/admin/feedback?page=${page}&size=${ADMIN_PAGE_SIZE}`);

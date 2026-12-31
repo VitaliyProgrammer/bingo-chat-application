@@ -1,4 +1,4 @@
-export type ThemeTone = 'dark' | 'light';
+type ThemeTone = 'dark' | 'light';
 
 export type ThemeGroup = 'neon' | 'scenes' | 'light' | 'dark';
 

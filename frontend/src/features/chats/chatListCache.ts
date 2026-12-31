@@ -1,7 +1,7 @@
 import type { ChatMessage } from '../messages/messagesApi';
 import type { ChatSummary } from './chatsApi';
 
-export interface IncomingMessageUpdate {
+interface IncomingMessageUpdate {
   chats: ChatSummary[];
   isKnownChat: boolean;
   isFirstUnread: boolean;

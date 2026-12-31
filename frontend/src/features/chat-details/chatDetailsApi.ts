@@ -18,7 +18,7 @@ export interface ChatDetails {
   members: ChatMember[];
 }
 
-export interface BlockedUser {
+interface BlockedUser {
   id: number;
   firstName: string;
   lastName: string;

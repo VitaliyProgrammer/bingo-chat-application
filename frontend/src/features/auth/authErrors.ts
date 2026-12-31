@@ -5,7 +5,7 @@ type AuthErrorMessages = Messages['authErrors'];
 
 const TOO_MANY_REQUESTS = 429;
 
-export interface ServerProblem<Field extends string> {
+interface ServerProblem<Field extends string> {
   field?: Field;
   message: string;
 }

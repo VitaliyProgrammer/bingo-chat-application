@@ -8,11 +8,11 @@ export const LANGUAGES = [
 
 export type LanguageCode = (typeof LANGUAGES)[number]['code'];
 
-export const DEFAULT_LANGUAGE: LanguageCode = 'uk';
+const DEFAULT_LANGUAGE: LanguageCode = 'uk';
 
-export const LANGUAGE_STORAGE_KEY = 'bingo.language';
+const LANGUAGE_STORAGE_KEY = 'bingo.language';
 
-export function isLanguageCode(value: string | null): value is LanguageCode {
+function isLanguageCode(value: string | null): value is LanguageCode {
   return LANGUAGES.some((language) => language.code === value);
 }
 

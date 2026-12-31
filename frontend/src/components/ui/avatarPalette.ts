@@ -1,6 +1,6 @@
 export type AvatarColor = 'theme' | 'muted' | 'personal';
 
-export type GradientStops = readonly [string, string];
+type GradientStops = readonly [string, string];
 
 const MUTED_STOPS: GradientStops = ['#6b7299', '#444a6c'];
 const PERSONAL_STOPS: readonly GradientStops[] = [

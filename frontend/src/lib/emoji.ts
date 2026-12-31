@@ -1,7 +1,7 @@
 const EMOJI_CLUSTER =
   /(\p{Extended_Pictographic}(?:\p{Emoji_Modifier}|\uFE0F|\u200D\p{Extended_Pictographic})*)/u;
 
-export interface TextPart {
+interface TextPart {
   text: string;
   isEmoji: boolean;
 }
