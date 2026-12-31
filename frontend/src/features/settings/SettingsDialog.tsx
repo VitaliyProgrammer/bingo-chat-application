@@ -101,7 +101,17 @@ function PushSection() {
   const { t } = useI18n();
   const { status, toggle } = usePushNotifications();
   const canChange = status === 'on' || status === 'off';
-  const hint = toggle.isError ? t.settings.pushFailed : t.settings.pushStatus[status ?? 'off'];
+  const hint = describePush();
+
+  function describePush() {
+    if (toggle.isPending) {
+      return t.settings.pushPending;
+    }
+    if (toggle.isError) {
+      return t.settings.pushFailed;
+    }
+    return t.settings.pushStatus[status ?? 'off'];
+  }
 
   return (
     <section aria-labelledby="settings-push">

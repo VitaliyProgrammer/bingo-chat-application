@@ -272,6 +272,7 @@ export const en: Messages = {
       unavailable: 'The server is not set up for push notifications yet',
     },
     pushFailed: 'Could not change the setting. Please try again.',
+    pushPending: 'One moment…',
     language: 'Interface language',
     appearance: 'Appearance',
     changeTheme: 'Change theme',
