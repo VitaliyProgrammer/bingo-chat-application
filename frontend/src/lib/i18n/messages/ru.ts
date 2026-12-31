@@ -277,6 +277,7 @@ export const ru: Messages = {
       unavailable: 'Сервер ещё не настроен для push-уведомлений',
     },
     pushFailed: 'Не удалось изменить настройку. Попробуйте ещё раз.',
+    pushPending: 'Подождите несколько секунд…',
     language: 'Язык интерфейса',
     appearance: 'Оформление',
     changeTheme: 'Сменить тему',
