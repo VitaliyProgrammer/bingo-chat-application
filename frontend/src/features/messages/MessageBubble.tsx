@@ -103,68 +103,70 @@ export function MessageBubble({
     >
       {!isOwn && <Avatar name={message.senderName} color="personal" size={40} />}
       <div ref={stackRef} className="message-stack">
-        {isEmojiOnly(message.content) && !message.replyToMessageId ? (
-          <>
-            <p
-              className="big-emoji m-0"
-              onDoubleClick={() => toggleReaction(DOUBLE_CLICK_REACTION)}
-            >
-              {message.content.trim()}
-            </p>
-            {reactions}
-            <span className="justify-self-start rounded-full bg-bubble-in px-2.25 py-0.5 text-caption text-muted">
-              {time}
-            </span>
-          </>
-        ) : (
-          <div
-            className="message-bubble"
-            onDoubleClick={(event) => {
-              if ((event.target as HTMLElement).closest('button')) {
-                return;
-              }
-              window.getSelection()?.removeAllRanges();
-              toggleReaction(DOUBLE_CLICK_REACTION);
-            }}
-          >
-            {showsAuthor && (
+        <div className="message-body">
+          {isEmojiOnly(message.content) && !message.replyToMessageId ? (
+            <>
               <p
-                className={`m-0 mb-0.75 flex items-baseline gap-3.5 text-label font-[650] ${authorColorClass(message.senderId)}`}
+                className="big-emoji m-0"
+                onDoubleClick={() => toggleReaction(DOUBLE_CLICK_REACTION)}
               >
-                <span className="truncate">{message.senderName}</span>
-                {message.isSenderAdmin && (
-                  <span className="message-role" title={t.common.adminTitle}>
-                    {t.common.admin}
-                  </span>
-                )}
+                {message.content.trim()}
               </p>
-            )}
-            {replyQuote}
-            <p className="message-text m-0">
-              <EmojiText text={message.content} emojiClassName="inline-emoji" />
-            </p>
-            <div className="mt-1.5 flex items-end justify-between gap-3">
               {reactions}
-              <p className="m-0 ml-auto flex items-center gap-1.25 text-meta opacity-75">
-                {message.editedAt && <span>{t.messages.edited}</span>}
+              <span className="justify-self-start rounded-full bg-bubble-in px-2.25 py-0.5 text-caption text-muted">
                 {time}
+              </span>
+            </>
+          ) : (
+            <div
+              className="message-bubble"
+              onDoubleClick={(event) => {
+                if ((event.target as HTMLElement).closest('button')) {
+                  return;
+                }
+                window.getSelection()?.removeAllRanges();
+                toggleReaction(DOUBLE_CLICK_REACTION);
+              }}
+            >
+              {showsAuthor && (
+                <p
+                  className={`m-0 mb-0.75 flex items-baseline gap-3.5 text-label font-[650] ${authorColorClass(message.senderId)}`}
+                >
+                  <span className="truncate">{message.senderName}</span>
+                  {message.isSenderAdmin && (
+                    <span className="message-role" title={t.common.adminTitle}>
+                      {t.common.admin}
+                    </span>
+                  )}
+                </p>
+              )}
+              {replyQuote}
+              <p className="message-text m-0">
+                <EmojiText text={message.content} emojiClassName="inline-emoji" />
               </p>
+              <div className="mt-1.5 flex items-end justify-between gap-3">
+                {reactions}
+                <p className="m-0 ml-auto flex items-center gap-1.25 text-meta opacity-75">
+                  {message.editedAt && <span>{t.messages.edited}</span>}
+                  {time}
+                </p>
+              </div>
             </div>
-          </div>
-        )}
-        {isSettled && (
-          <MessageActions
-            anchorRef={stackRef}
-            isOwn={isOwn}
-            isGroup={isGroup}
-            reactions={message.reactions}
-            myEmoji={myEmoji}
-            menuItems={menuItems}
-            onReact={toggleReaction}
-            onReply={() => handlers.reply(message)}
-            onPopoverToggle={setHasOpenPopover}
-          />
-        )}
+          )}
+          {isSettled && (
+            <MessageActions
+              anchorRef={stackRef}
+              isOwn={isOwn}
+              isGroup={isGroup}
+              reactions={message.reactions}
+              myEmoji={myEmoji}
+              menuItems={menuItems}
+              onReact={toggleReaction}
+              onReply={() => handlers.reply(message)}
+              onPopoverToggle={setHasOpenPopover}
+            />
+          )}
+        </div>
         {showsStatus && <MessageStatusLine message={message} />}
       </div>
     </li>
