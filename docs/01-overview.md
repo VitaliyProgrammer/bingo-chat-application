@@ -14,15 +14,16 @@
 
 ## 📖 Introduction
 
-Backend for a real-time messenger, built with Spring Boot. It covers everything a
-production chat product needs on the backend side: authenticated real-time
+A real-time messenger: a Spring Boot back-end and a React desktop web client. The back-end covers
+everything a production chat product needs: authenticated real-time
 messaging over WebSocket, reliable delivery guarantees, moderation, and the
 security hardening (rate limiting, audit logging) that separates a demo from
 something you could actually deploy.
 
 This document is the entry point. For how it works internally, see
 [`02-architecture.md`](02-architecture.md). For the full technology list and the
-reasoning behind each choice, see [`03-tech-stack.md`](03-tech-stack.md).
+reasoning behind each choice, see [`03-tech-stack.md`](03-tech-stack.md). To run it step by step,
+see [`06-setup-guide.md`](06-setup-guide.md); to use it, see [`08-user-guide.md`](08-user-guide.md).
 
 ## 🧩 What it does
 
@@ -49,16 +50,17 @@ reasoning behind each choice, see [`03-tech-stack.md`](03-tech-stack.md).
 ## 🛠 Quick start
 
 ```bash
-docker-compose up --build
+docker compose up -d --build
 ```
 
-This brings up MySQL, Redis, RabbitMQ (with the delayed-message plugin) and the
-application itself, in the right order, waiting on each dependency's healthcheck.
+This brings up MySQL, Redis, RabbitMQ (with the delayed-message plugin), Mailpit, the application
+and the nginx web client, in the right order, waiting on each dependency's healthcheck.
 
 Once it's up:
 
 | What | Where |
 |---|---|
+| 💬 BingoChat | `http://localhost:5280` |
 | 📘 API docs (Swagger UI) | `http://localhost:8080/swagger-ui/index.html` |
 | ❤️ Health check | `http://localhost:8080/actuator/health` |
 | 🔌 STOMP test page | `http://localhost:8080/stomp-test.html` |
