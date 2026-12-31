@@ -152,6 +152,11 @@ export const uk = {
     blockConfirm: 'Заблокувати',
   },
   messages: {
+    companionCard: 'Профіль співрозмовника',
+    companionOpen: 'Показати профіль',
+    companionNickname: 'Нікнейм',
+    companionEmail: 'Пошта',
+    companionFailed: 'Не вдалося завантажити профіль.',
     emoji: 'Емодзі',
     emojiPicker: 'Вибір емодзі',
     chatLabel: (title: string) => `Чат: ${title}`,

@@ -4,6 +4,7 @@ export interface ChatMember {
   id: number;
   fullName: string;
   nickName: string | null;
+  email: string | null;
   avatarUrl: string | null;
   isOnline: boolean;
   presenceStatus: string | null;

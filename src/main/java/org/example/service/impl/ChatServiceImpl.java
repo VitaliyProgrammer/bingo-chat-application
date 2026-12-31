@@ -568,6 +568,7 @@ public class ChatServiceImpl implements ChatService {
                 user.getId(),
                 user.fullName(),
                 user.getNickname(),
+                user.getDemoExpiresAt() == null ? user.getEmail() : null,
                 user.getAvatarUrl(),
                 isOnline,
                 getPresenceUser(user.getId(), isOnline, locale),

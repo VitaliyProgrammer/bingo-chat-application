@@ -29,4 +29,13 @@ describe('initialsOf', () => {
   it('works with one word and extra spaces', () => {
     expect(initialsOf('  нотатки ')).toBe('Н');
   });
+
+  it('keeps one letter when two strokes would look like a pause sign', () => {
+    expect(initialsOf('Іван Іванов')).toBe('І');
+    expect(initialsOf('Ihor Ilchenko')).toBe('I');
+  });
+
+  it('keeps both letters when only one of them is a stroke', () => {
+    expect(initialsOf('Іван Петренко')).toBe('ІП');
+  });
 });

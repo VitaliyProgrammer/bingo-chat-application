@@ -150,6 +150,11 @@ export const en: Messages = {
     blockConfirm: 'Block',
   },
   messages: {
+    companionCard: 'Contact profile',
+    companionOpen: 'Show profile',
+    companionNickname: 'Nickname',
+    companionEmail: 'Email',
+    companionFailed: 'Could not load the profile.',
     emoji: 'Emoji',
     emojiPicker: 'Emoji picker',
     chatLabel: (title: string) => `Chat: ${title}`,
