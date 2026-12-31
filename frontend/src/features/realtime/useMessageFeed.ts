@@ -1,4 +1,5 @@
 import { useQueryClient } from '@tanstack/react-query';
+import { showWhileHidden } from '../../lib/push/backgroundNotification';
 import { usePublish, useStompSubscription } from '../../lib/realtime/useRealtime';
 import { announceFirstUnread } from '../../lib/sounds/messageNotifier';
 import { applyIncomingMessage } from '../chats/chatListCache';
@@ -27,6 +28,13 @@ export function useMessageFeed(openChatId: number | null) {
     }
 
     const chats = queryClient.getQueryData<ChatSummary[]>(CHATS_QUERY_KEY);
+    if (!isReadingNow) {
+      void showWhileHidden({
+        title: notificationTitle(message, chats),
+        body: message.content,
+        chatId: message.chatId,
+      });
+    }
     if (!chats) {
       return;
     }
@@ -43,4 +51,10 @@ export function useMessageFeed(openChatId: number | null) {
       announceFirstUnread();
     }
   });
+}
+
+function notificationTitle(message: ChatMessage, chats: ChatSummary[] | undefined) {
+  const chat = chats?.find((summary) => summary.chatId === message.chatId);
+  const isGroup = chat !== undefined && chat.companionId === null && !chat.selfChat;
+  return isGroup ? `${chat.userName} · ${message.senderName}` : message.senderName;
 }

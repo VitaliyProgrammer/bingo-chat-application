@@ -12,7 +12,7 @@ import org.springframework.stereotype.Service;
 @RequiredArgsConstructor
 public class PresenceServiceImpl implements PresenceService {
 
-    private static final Duration ONLINE_TTL = Duration.ofSeconds(40);
+    private static final Duration ONLINE_TTL = Duration.ofSeconds(90);
 
     private final CurrentUserProvider currentUserProvider;
 

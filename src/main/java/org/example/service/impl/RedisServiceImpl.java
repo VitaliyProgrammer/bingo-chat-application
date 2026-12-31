@@ -53,7 +53,7 @@ public class RedisServiceImpl implements RedisService {
     @Override
     public void setUserOnline(Long userId) {
 
-        setUserOnline(userId, Duration.ofSeconds(40));
+        setUserOnline(userId, Duration.ofSeconds(90));
     }
 
     @Override

@@ -13,18 +13,20 @@ import org.springframework.stereotype.Component;
 @RequiredArgsConstructor
 public class PresenceTimeFormatter {
 
+    private static final long MINUTE_MILLIS = 60 * 1000L;
+
     private final MessageSource messageSource;
 
     public String formatLastSeen(long lastSeenMilliSeconds, Locale locale) {
 
         long diff = System.currentTimeMillis() - lastSeenMilliSeconds;
 
-        if (diff < 20000) {
+        if (diff < MINUTE_MILLIS) {
             return message("last.seen.just.now", locale);
         }
 
-        if (diff < 2 * 60 * 60 * 1000L) {
-            long minutes = diff / (60 * 1000);
+        if (diff < 2 * 60 * MINUTE_MILLIS) {
+            long minutes = diff / MINUTE_MILLIS;
             return message("last.seen.minutes.ago", locale, minutes);
         }
 
