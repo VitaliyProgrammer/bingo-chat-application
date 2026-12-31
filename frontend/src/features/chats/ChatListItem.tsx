@@ -29,7 +29,7 @@ export function ChatListItem({ chat, isSelected, onSelect }: ChatListItemProps) 
         <ChatAvatar chat={chat} />
         <span className="grid min-w-0 flex-1 gap-0.5">
           <span className="flex items-center justify-between gap-2">
-            <span className="truncate font-[650]">{title}</span>
+            <span className="min-w-0 truncate font-[650]">{title}</span>
             {lastActivity && (
               <time
                 dateTime={lastActivity.toISOString()}
@@ -40,7 +40,7 @@ export function ChatListItem({ chat, isSelected, onSelect }: ChatListItemProps) 
             )}
           </span>
           <span className="flex items-center justify-between gap-2">
-            <span className="truncate text-preview text-muted">
+            <span className="min-w-0 truncate text-preview text-muted">
               {chat.lastMessage ? (
                 <EmojiText text={chat.lastMessage} emojiClassName="preview-emoji" />
               ) : (
