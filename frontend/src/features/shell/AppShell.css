@@ -73,7 +73,6 @@
   width: 10px;
   outline: none;
   cursor: col-resize;
-  touch-action: none;
 }
 
 .pane-resizer::after {

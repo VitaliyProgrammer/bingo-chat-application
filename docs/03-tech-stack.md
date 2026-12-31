@@ -111,4 +111,4 @@ actually matters in an interview. Every version below was verified against
 | Technology | Why |
 |---|---|
 | Docker (multi-stage build) | Build stage compiles with Maven, runtime stage ships only the JRE + jar - no build tooling in the final image |
-| docker-compose | Brings up the full stack (app + MySQL + Redis + RabbitMQ) with dependency-aware healthchecks, so the app container only starts once its dependencies are actually ready, not just "started" |
+| Docker Compose | Brings up the full stack (web client + app + MySQL + Redis + RabbitMQ + Mailpit) with dependency-aware healthchecks, so the app container only starts once its dependencies are actually ready, not just "started" |

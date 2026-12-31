@@ -9,7 +9,7 @@ decisions (Outbox pattern, pessimistic locking, distributed locks) exist at all.
 
 ```mermaid
 graph TD
-    Client["Browser / Mobile Client"]
+    Client["Web browser (desktop)"]
 
     subgraph App["Spring Boot Application"]
         REST["REST Controllers"]

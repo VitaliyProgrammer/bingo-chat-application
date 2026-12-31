@@ -24,8 +24,8 @@
 
 ## 📌 Introduction
 
-**Bingo Chat Application** is a production-style back-end for a real-time messenger,
-built with Spring Boot. It's not a CRUD demo with a WebSocket bolted on - the point
+**Bingo Chat Application** is a full-stack real-time messenger: a production-style
+Spring Boot back-end and a React desktop web client. It's not a CRUD demo with a WebSocket bolted on - the point
 of the project is everything that makes a chat product actually survivable in
 production: guaranteed message delivery even if a broker or the app itself crashes
 mid-flight, correct behavior under concurrent writers, rate limiting against abuse,
@@ -34,7 +34,9 @@ happy paths.
 
 The web client lives in [`frontend/`](frontend): React 19, TypeScript, Tailwind CSS v4 and
 TanStack Query, with 14 themes, three interface languages (UK / EN / RU) and real-time updates over
-STOMP. Its design system is described in [`docs/05-frontend-design-system.md`](docs/05-frontend-design-system.md).
+STOMP. It is built for desktop browsers. How the code is organised:
+[`docs/07-frontend-architecture.md`](docs/07-frontend-architecture.md); what to click:
+[`docs/08-user-guide.md`](docs/08-user-guide.md).
 
 The full technical breakdown lives in [`docs/`](docs/01-overview.md) - this README
 is the map, not the territory.
@@ -83,7 +85,7 @@ is the map, not the territory.
 
 ```mermaid
 graph TD
-    Client["Browser / Mobile Client"]
+    Client["Web browser (desktop)"]
 
     subgraph App["Spring Boot Application"]
         REST["REST Controllers"]
@@ -206,12 +208,13 @@ with the Vite dev server.
 
 ## 🛠 Getting started
 
-**Prerequisites:** Docker, Docker Compose, a browser.
+**Prerequisites:** Docker, Docker Compose, a desktop browser. The full step-by-step setup, with a
+check after every step and a troubleshooting table, is in [`docs/06-setup-guide.md`](docs/06-setup-guide.md).
 
 ```bash
 git clone https://github.com/VitaliyProgrammer/bingo-chat-application.git
 cd bingo-chat-application
-docker-compose up --build
+docker compose up -d --build
 ```
 
 Once it's up:
@@ -225,7 +228,7 @@ Once it's up:
 | Mailpit (local inbox) | `http://localhost:8025` |
 
 ```bash
-docker-compose down   # stop everything
+docker compose down   # stop everything
 ```
 
 ### Try it in 30 seconds
@@ -272,8 +275,9 @@ FRONTEND_URL=https://your-domain
 ### Push notifications
 
 Turn them on in **Settings → Notifications**. The browser asks for permission once; after that a
-new message shows a system notification whenever you are not in the app (tab closed or the
-computer asleep), and clicking it opens that chat. Logging out removes the subscription from this
+new message shows a system notification with the sender's avatar whenever the BingoChat tab is
+hidden, minimised or closed, and clicking it opens that chat. While the tab is in front, the chat list
+and the "ding" are enough, so no extra notification appears. Logging out removes the subscription from this
 device.
 
 The server signs pushes with a VAPID key pair. Generate one and put it in `.env` next to
@@ -330,7 +334,10 @@ JPQL joins return correct rows against a real database.
 - [**Architecture**](docs/02-architecture.md) — authentication flows, message delivery pipeline, concurrency patterns, data model
 - [**Tech stack**](docs/03-tech-stack.md) — every technology used, and why
 - [**Production hardening**](docs/04-production-hardening.md) — six reliability fixes: fail-open rate limiting, upload validation, refresh tokens, and why each one was needed
-- [**Frontend design system**](docs/05-frontend-design-system.md) — the contract for the upcoming React client: 14 themes as CSS variables, tokens, components, sound and unread-badge rules
+- [**Frontend design system**](docs/05-frontend-design-system.md) — the visual contract of the React client: 14 themes as CSS variables, tokens, components, sound and unread-badge rules
+- [**Setup guide**](docs/06-setup-guide.md) — step by step from a clean machine to a running app, with checks and troubleshooting
+- [**Frontend architecture**](docs/07-frontend-architecture.md) — folder structure, data flow, session and token refresh, real time, notifications, i18n
+- [**User guide**](docs/08-user-guide.md) — what to click: demo, sign up, password reset, chats, groups, messages, settings, themes, admin
 
 ## 📐 Diagrams
 
