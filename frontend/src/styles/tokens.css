@@ -59,8 +59,6 @@
   }
 
   --breakpoint-*: initial;
-  --breakpoint-phone: 32.5rem;
-  --breakpoint-desktop: 62.5rem;
 }
 
 @theme inline {

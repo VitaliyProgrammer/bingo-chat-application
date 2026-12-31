@@ -53,7 +53,7 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
       className="grid gap-3.5"
       onSubmit={(event) => void handleSubmit(submit)(event)}
     >
-      <div className="grid gap-3 phone:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3">
         <TextField
           label={t.auth.firstName}
           autoComplete="given-name"
@@ -94,7 +94,7 @@ export function RegisterForm({ onSubmit }: RegisterFormProps) {
         error={errors.email?.message}
         {...register('email')}
       />
-      <div className="grid gap-3 phone:grid-cols-2">
+      <div className="grid grid-cols-2 gap-3">
         <PasswordField
           label={t.auth.password}
           autoComplete="new-password"

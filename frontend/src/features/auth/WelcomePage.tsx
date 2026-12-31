@@ -27,13 +27,10 @@ export function WelcomePage({ onLogin, onRegister, onStartDemo }: WelcomePagePro
   const [isThemeDialogOpen, setIsThemeDialogOpen] = useState(false);
 
   return (
-    <div className="relative z-1 p-2.5 phone:p-gutter">
-      <main className="glass grid min-h-[calc(100vh-44px)] grid-cols-[minmax(0,1fr)] overflow-hidden rounded-window desktop:grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)]">
+    <div className="relative z-1 p-gutter">
+      <main className="glass grid min-h-[calc(100vh-44px)] grid-cols-[minmax(0,1.1fr)_minmax(360px,0.9fr)] overflow-hidden rounded-window">
         <WelcomeHero />
-        <section
-          aria-labelledby="auth-title"
-          className="grid content-center gap-4.5 px-4.5 py-7 phone:px-11 phone:py-10"
-        >
+        <section aria-labelledby="auth-title" className="grid content-center gap-4.5 px-11 py-10">
           <div key={activeMode} className="animate-fade-rise motion-reduce:animate-none">
             <h1 id="auth-title" className="m-0 font-display text-display font-semibold">
               {heading.title}

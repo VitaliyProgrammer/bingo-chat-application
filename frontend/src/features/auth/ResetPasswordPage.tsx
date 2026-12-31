@@ -38,10 +38,10 @@ export function ResetPasswordPage({ token, onFinish }: ResetPasswordPageProps) {
   }
 
   return (
-    <div className="relative z-1 grid min-h-screen place-items-center p-2.5 phone:p-gutter">
+    <div className="relative z-1 grid min-h-screen place-items-center p-gutter">
       <main
         aria-labelledby="reset-title"
-        className="glass grid w-full max-w-[440px] gap-4.5 rounded-window px-4.5 py-7 phone:px-9 phone:py-9"
+        className="glass grid w-full max-w-[440px] gap-4.5 rounded-window px-9 py-9"
       >
         <div className="grid gap-1">
           <h1 id="reset-title" className="m-0 font-display text-display font-semibold">
