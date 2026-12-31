@@ -12,9 +12,7 @@ import { ReminderToasts } from '../reminders/ReminderToasts';
 import { SettingsDialog } from '../settings/SettingsDialog';
 import { useServerLanguage } from '../settings/useServerLanguage';
 import { useThemesHint } from '../appearance/useThemesHint';
-import { MessageToasts } from '../realtime/MessageToasts';
 import { useMessageFeed } from '../realtime/useMessageFeed';
-import { useMessageToasts } from '../realtime/useMessageToasts';
 import { usePresenceHeartbeat } from '../realtime/usePresenceHeartbeat';
 import { AppMenu } from './AppMenu';
 import { ChatListPane } from './ChatListPane';
@@ -41,11 +39,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const [selectedChatId, setSelectedChatId] = useState<number | null>(readChatFromLink);
   useNotificationChat(setSelectedChatId);
   const selectedChat = useChatList().data?.find((chat) => chat.chatId === selectedChatId);
-  const messageToasts = useMessageToasts();
-  useMessageFeed(selectedChat?.chatId ?? null, {
-    currentUserId: user.id,
-    onToast: messageToasts.show,
-  });
+  useMessageFeed(selectedChat?.chatId ?? null, user.id);
   usePresenceHeartbeat();
   const showsSidePanel = selectedChat !== undefined && sidePanel.isOpen;
   const themesHint = useThemesHint();
@@ -56,11 +50,6 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const [hasSeenFeedbackReply, setHasSeenFeedbackReply] = useState(false);
   const hasFeedbackReply = user.unreadFeedbackReplies > 0 && !hasSeenFeedbackReply;
   const newChatButtonRef = useRef<HTMLButtonElement>(null);
-
-  function openChatFromToast(chatId: number) {
-    messageToasts.dismissChat(chatId);
-    setSelectedChatId(chatId);
-  }
 
   function openMenu() {
     themesHint.dismiss();
@@ -186,11 +175,6 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
       </div>
       {isThemeDialogOpen && <ThemeDialog onClose={closeThemes} />}
       <ReminderToasts onOpenChat={setSelectedChatId} />
-      <MessageToasts
-        toasts={messageToasts.toasts}
-        onOpen={openChatFromToast}
-        onDismiss={messageToasts.dismiss}
-      />
       {activeSection === 'feedback' && <FeedbackDialog user={user} onClose={closeSection} />}
       {activeSection === 'admin' && <AdminDialog onClose={closeSection} />}
       {isNewChatOpen && <NewChatDialog onClose={closeNewChat} onCreated={openCreatedChat} />}

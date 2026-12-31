@@ -311,11 +311,6 @@ export const ru: Messages = {
     creating: 'Создаём…',
     createFailed: 'Не удалось создать разговор. Попробуйте ещё раз.',
   },
-  messageToasts: {
-    label: 'Новые сообщения',
-    dismiss: 'Закрыть уведомление',
-    open: (title: string) => `Открыть чат: ${title}`,
-  },
   reminders: {
     action: 'Напомнить…',
     title: 'Напомнить о сообщении',

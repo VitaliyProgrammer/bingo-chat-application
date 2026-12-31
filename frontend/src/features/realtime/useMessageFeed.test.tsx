@@ -17,13 +17,11 @@ vi.mock('../../lib/push/backgroundNotification', () => ({
 }));
 
 const publish = vi.fn();
-const showToast = vi.fn();
 const CURRENT_USER_ID = 1;
 let deliver: (message: ChatMessage) => void = () => undefined;
 
 beforeEach(() => {
   publish.mockClear();
-  showToast.mockClear();
   vi.mocked(announceFirstUnread).mockClear();
   vi.mocked(showWhileHidden).mockClear();
   vi.mocked(usePublish).mockReturnValue(publish);
@@ -33,7 +31,7 @@ beforeEach(() => {
 });
 
 function FeedListener({ openChatId }: { openChatId: number | null }) {
-  useMessageFeed(openChatId, { currentUserId: CURRENT_USER_ID, onToast: showToast });
+  useMessageFeed(openChatId, CURRENT_USER_ID);
   return null;
 }
 
@@ -49,18 +47,11 @@ function renderFeed(openChatId: number | null) {
 }
 
 describe('useMessageFeed', () => {
-  it('shows a glass toast for another chat while the tab is visible', () => {
+  it('stays quiet while the tab is visible', () => {
     renderFeed(null);
 
     act(() => deliver(chatMessage({ id: 41, chatId: ANDRIY_CHAT.chatId, content: 'Ти тут?' })));
 
-    expect(showToast).toHaveBeenCalledWith({
-      messageId: 41,
-      chatId: ANDRIY_CHAT.chatId,
-      chat: ANDRIY_CHAT,
-      title: 'Олена Коваль',
-      body: 'Ти тут?',
-    });
     expect(showWhileHidden).not.toHaveBeenCalled();
   });
 
@@ -79,18 +70,20 @@ describe('useMessageFeed', () => {
         }),
       ),
     );
-    expect(showToast).not.toHaveBeenCalled();
     visibility.mockRestore();
   });
 
-  it('stays quiet about my own messages', () => {
+  it('stays quiet about my own messages', async () => {
+    const visibility = vi.spyOn(document, 'visibilityState', 'get').mockReturnValue('hidden');
     renderFeed(null);
 
     act(() =>
       deliver(chatMessage({ id: 43, chatId: ANDRIY_CHAT.chatId, senderId: CURRENT_USER_ID })),
     );
 
-    expect(showToast).not.toHaveBeenCalled();
+    await Promise.resolve();
+    expect(showWhileHidden).not.toHaveBeenCalled();
+    visibility.mockRestore();
   });
 
   it('confirms delivery, counts the message and dings once for another chat', () => {
