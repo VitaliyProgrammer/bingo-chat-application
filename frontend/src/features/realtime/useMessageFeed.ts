@@ -11,19 +11,17 @@ import { upsertMessage } from '../messages/messageCache';
 import type { ChatMessage } from '../messages/messagesApi';
 import { messagesQueryKey, type MessagePages } from '../messages/useChatMessages';
 import { notificationIcon } from './notificationIcon';
-import type { MessageToast } from './useMessageToasts';
 
 const MESSAGE_FEED = '/user/queue/messages';
 
-interface MessageFeedOptions {
-  currentUserId: number;
-  onToast: (toast: MessageToast) => void;
+interface IncomingMessage {
+  chat: ChatSummary | undefined;
+  chatId: number;
+  title: string;
+  body: string;
 }
 
-export function useMessageFeed(
-  openChatId: number | null,
-  { currentUserId, onToast }: MessageFeedOptions,
-) {
+export function useMessageFeed(openChatId: number | null, currentUserId: number) {
   const queryClient = useQueryClient();
   const publish = usePublish();
   const { t } = useI18n();
@@ -43,18 +41,15 @@ export function useMessageFeed(
     const chats = queryClient.getQueryData<ChatSummary[]>(CHATS_QUERY_KEY);
     if (!isReadingNow && message.senderId !== currentUserId) {
       const chat = chats?.find((summary) => summary.chatId === message.chatId);
-      const toast = {
-        messageId: message.id,
-        chatId: message.chatId,
-        chat,
-        title: notificationTitle(message, chat),
-        body: message.content,
-      };
-      if (document.visibilityState === 'visible') {
-        onToast(toast);
-      } else {
-        void notifyHiddenTab(toast, t.chats.notes);
-      }
+      void notifyHiddenTab(
+        {
+          chat,
+          chatId: message.chatId,
+          title: notificationTitle(message, chat),
+          body: message.content,
+        },
+        t.chats.notes,
+      );
     }
     if (!chats) {
       return;
@@ -79,15 +74,23 @@ function notificationTitle(message: ChatMessage, chat: ChatSummary | undefined) 
   return isGroup ? `${chat.userName} · ${message.senderName}` : message.senderName;
 }
 
-async function notifyHiddenTab(toast: MessageToast, notesTitle: string) {
+async function notifyHiddenTab(incoming: IncomingMessage, notesTitle: string) {
+  if (document.visibilityState === 'visible') {
+    return;
+  }
   const icon = await notificationIcon(
-    toast.chat
+    incoming.chat
       ? {
-          name: chatTitle(toast.chat, notesTitle),
-          imageUrl: chatPhoto(toast.chat),
-          color: CHAT_AVATAR_COLOR[chatKind(toast.chat)],
+          name: chatTitle(incoming.chat, notesTitle),
+          imageUrl: chatPhoto(incoming.chat),
+          color: CHAT_AVATAR_COLOR[chatKind(incoming.chat)],
         }
-      : { name: toast.title, imageUrl: null, color: 'personal' },
+      : { name: incoming.title, imageUrl: null, color: 'personal' },
   );
-  await showWhileHidden({ title: toast.title, body: toast.body, chatId: toast.chatId, icon });
+  await showWhileHidden({
+    title: incoming.title,
+    body: incoming.body,
+    chatId: incoming.chatId,
+    icon,
+  });
 }

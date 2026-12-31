@@ -310,11 +310,6 @@ export const uk = {
     creating: 'Створюємо…',
     createFailed: 'Не вдалося створити розмову. Спробуйте ще раз.',
   },
-  messageToasts: {
-    label: 'Нові повідомлення',
-    dismiss: 'Закрити сповіщення',
-    open: (title: string) => `Відкрити чат: ${title}`,
-  },
   reminders: {
     action: 'Нагадати…',
     title: 'Нагадати про повідомлення',
