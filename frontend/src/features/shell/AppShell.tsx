@@ -20,6 +20,7 @@ import { EmptyChatState } from './EmptyChatState';
 import { PaneResizer } from './PaneResizer';
 import { useAppMenu } from './useAppMenu';
 import { LIST_WIDTH, useListWidth } from './useListWidth';
+import { usePanelMotion } from './usePanelMotion';
 import { useSidePanel } from './useSidePanel';
 import { readChatFromLink, useNotificationChat } from './useNotificationChat';
 import { useI18n } from '../../lib/i18n/useI18n';
@@ -36,6 +37,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   const bodyRef = useRef<HTMLDivElement>(null);
   const listWidth = useListWidth(bodyRef);
   const sidePanel = useSidePanel();
+  const panelMotion = usePanelMotion();
   const [selectedChatId, setSelectedChatId] = useState<number | null>(readChatFromLink);
   useNotificationChat(setSelectedChatId);
   const selectedChat = useChatList().data?.find((chat) => chat.chatId === selectedChatId);
@@ -107,6 +109,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
         className="app-body"
         data-side={showsSidePanel ? 'on' : 'off'}
         style={listWidth.style}
+        {...panelMotion}
       >
         <AppMenu
           isOpen={menu.isOpen}
