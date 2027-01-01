@@ -18,7 +18,13 @@
 }
 
 [data-tone='light'] .modal-dialog::backdrop {
-  background: var(--shadow);
+  background: color-mix(in srgb, var(--base) 45%, transparent);
+}
+
+[data-tone='light'] .modal-dialog {
+  background:
+    linear-gradient(160deg, rgba(255, 255, 255, 0.6), transparent 45%),
+    rgba(255, 255, 255, 0.66);
 }
 
 .modal-dialog-head {
