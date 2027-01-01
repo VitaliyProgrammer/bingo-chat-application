@@ -338,13 +338,4 @@ describe('AppShell settings', () => {
     expect(screen.getByRole('dialog', { name: 'Settings' })).toBeVisible();
     expect(document.documentElement).toHaveAttribute('lang', 'en');
   });
-
-  it('opens the theme picker from the settings', async () => {
-    const { user } = await openSettings();
-
-    await user.click(screen.getByRole('button', { name: 'Змінити тему' }));
-
-    expect(screen.getByRole('dialog', { name: 'Оформлення' })).toBeVisible();
-    expect(screen.queryByRole('dialog', { name: 'Налаштування' })).not.toBeInTheDocument();
-  });
 });

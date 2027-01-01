@@ -59,7 +59,6 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
   function openThemes() {
     themesHint.dismiss();
     menu.close(false);
-    setIsSettingsOpen(false);
     setIsThemeDialogOpen(true);
   }
 
@@ -178,9 +177,7 @@ export function AppShell({ user, onLogOut }: AppShellProps) {
       {activeSection === 'feedback' && <FeedbackDialog user={user} onClose={closeSection} />}
       {activeSection === 'admin' && <AdminDialog onClose={closeSection} />}
       {isNewChatOpen && <NewChatDialog onClose={closeNewChat} onCreated={openCreatedChat} />}
-      {isSettingsOpen && (
-        <SettingsDialog user={user} onClose={closeSettings} onOpenThemes={openThemes} />
-      )}
+      {isSettingsOpen && <SettingsDialog user={user} onClose={closeSettings} />}
     </div>
   );
 }

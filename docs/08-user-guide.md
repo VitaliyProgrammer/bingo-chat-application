@@ -119,7 +119,6 @@ Open ☰ → **Settings**.
 3. **Push notifications:** turn on, allow notifications when the browser asks, and wait until the
    text says *"New messages arrive even when the tab is closed"*.
 4. **Interface language:** UK, EN or RU.
-5. **Appearance:** **Change theme**.
 
 > No notifications although they are on? Allow the browser in Windows Settings → System →
 > Notifications and turn off Focus assist.
