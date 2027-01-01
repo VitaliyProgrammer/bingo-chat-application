@@ -22,7 +22,7 @@ describe('formatChatTime', () => {
   });
 
   it('says yesterday for the previous calendar day, even a few hours ago', () => {
-    expect(formatChatTime(new Date(2026, 11, 28, 23, 50), NOW)).toBe('учора');
+    expect(formatChatTime(new Date(2026, 11, 28, 23, 50), NOW)).toBe('вчора');
   });
 
   it('shows the weekday within the last week', () => {
@@ -37,7 +37,7 @@ describe('formatChatTime', () => {
 describe('formatDayLabel', () => {
   it('names today and yesterday', () => {
     expect(formatDayLabel(new Date(2026, 11, 29, 8, 0), NOW)).toBe('Сьогодні');
-    expect(formatDayLabel(new Date(2026, 11, 28, 23, 0), NOW)).toBe('Учора');
+    expect(formatDayLabel(new Date(2026, 11, 28, 23, 0), NOW)).toBe('Вчора');
   });
 
   it('shows the day and month this year and adds the year before that', () => {

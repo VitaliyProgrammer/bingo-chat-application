@@ -39,7 +39,7 @@ function member(id: number, fullName: string, overrides: Partial<ChatMember> = {
     email: null,
     avatarUrl: null,
     isOnline: false,
-    presenceStatus: 'був учора',
+    presenceStatus: 'був вчора',
     isAdmin: false,
     ...overrides,
   };
