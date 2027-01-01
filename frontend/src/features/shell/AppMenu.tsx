@@ -1,5 +1,4 @@
 import type { ReactNode, Ref } from 'react';
-import { LANGUAGES } from '../../lib/i18n/language';
 import { fullName } from '../../lib/names';
 import { ProfileAvatar } from '../profile/ProfileAvatar';
 import type { CurrentUser } from '../auth/authApi';
@@ -32,8 +31,7 @@ export function AppMenu({
   onOpenAdmin,
   onLogOut,
 }: AppMenuProps) {
-  const { t, language } = useI18n();
-  const currentLanguage = LANGUAGES.find((option) => option.code === language) ?? LANGUAGES[0];
+  const { t } = useI18n();
 
   return (
     <nav
@@ -89,12 +87,6 @@ export function AppMenu({
         onSelect={onOpenThemes}
       />
       <MenuItem
-        label={currentLanguage.name}
-        accessibleLabel={t.menu.languageLabel(currentLanguage.name)}
-        code={currentLanguage.label}
-        onSelect={onOpenSettings}
-      />
-      <MenuItem
         label={t.menu.settings}
         icon={
           <>
@@ -124,8 +116,7 @@ export function AppMenu({
 interface MenuItemProps {
   label: string;
   accessibleLabel?: string;
-  icon?: ReactNode;
-  code?: string;
+  icon: ReactNode;
   isCurrent?: boolean;
   hasDot?: boolean;
   onSelect: () => void;
@@ -136,7 +127,6 @@ function MenuItem({
   label,
   accessibleLabel,
   icon,
-  code,
   isCurrent = false,
   hasDot = false,
   onSelect,
@@ -151,29 +141,20 @@ function MenuItem({
       className="menu-item"
       onClick={onSelect}
     >
-      {code ? (
-        <span
-          aria-hidden="true"
-          className="w-5.5 shrink-0 text-center font-display text-caption font-bold"
-        >
-          {code}
-        </span>
-      ) : (
-        <svg
-          width="22"
-          height="22"
-          viewBox="0 0 24 24"
-          fill="none"
-          stroke="currentColor"
-          strokeWidth="1.8"
-          strokeLinecap="round"
-          strokeLinejoin="round"
-          aria-hidden="true"
-          className="shrink-0"
-        >
-          {icon}
-        </svg>
-      )}
+      <svg
+        width="22"
+        height="22"
+        viewBox="0 0 24 24"
+        fill="none"
+        stroke="currentColor"
+        strokeWidth="1.8"
+        strokeLinecap="round"
+        strokeLinejoin="round"
+        aria-hidden="true"
+        className="shrink-0"
+      >
+        {icon}
+      </svg>
       <span className="truncate text-label font-semibold">{label}</span>
       {hasDot && <span aria-hidden="true" className="menu-item-dot" />}
     </button>
