@@ -33,7 +33,7 @@ and a security layer that was tested against real attack-shaped inputs, not just
 happy paths.
 
 The web client lives in [`frontend/`](frontend): React 19, TypeScript, Tailwind CSS v4 and
-TanStack Query, with 14 themes, three interface languages (UK / EN / RU) and real-time updates over
+TanStack Query, with 13 themes, three interface languages (UK / EN / RU) and real-time updates over
 STOMP. It is built for desktop browsers. How the code is organised:
 [`docs/07-frontend-architecture.md`](docs/07-frontend-architecture.md); what to click:
 [`docs/08-user-guide.md`](docs/08-user-guide.md).
@@ -334,7 +334,7 @@ JPQL joins return correct rows against a real database.
 - [**Architecture**](docs/02-architecture.md) — authentication flows, message delivery pipeline, concurrency patterns, data model
 - [**Tech stack**](docs/03-tech-stack.md) — every technology used, and why
 - [**Production hardening**](docs/04-production-hardening.md) — six reliability fixes: fail-open rate limiting, upload validation, refresh tokens, and why each one was needed
-- [**Frontend design system**](docs/05-frontend-design-system.md) — the visual contract of the React client: 14 themes as CSS variables, tokens, components, sound and unread-badge rules
+- [**Frontend design system**](docs/05-frontend-design-system.md) — the visual contract of the React client: 13 themes as CSS variables, tokens, components, sound and unread-badge rules
 - [**Setup guide**](docs/06-setup-guide.md) — step by step from a clean machine to a running app, with checks and troubleshooting
 - [**Frontend architecture**](docs/07-frontend-architecture.md) — folder structure, data flow, session and token refresh, real time, notifications, i18n
 - [**User guide**](docs/08-user-guide.md) — what to click: demo, sign up, password reset, chats, groups, messages, settings, themes, admin

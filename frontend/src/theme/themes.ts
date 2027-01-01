@@ -35,12 +35,6 @@ export const THEMES = [
     group: 'neon',
   },
   {
-    id: 'pearl',
-    swatch: ['#7159d0', '#d2528f'],
-    tone: 'light',
-    group: 'neon',
-  },
-  {
     id: 'retro',
     swatch: ['#b15172', '#3b8190'],
     tone: 'dark',
@@ -71,14 +65,14 @@ export const THEMES = [
     group: 'scenes',
   },
   {
-    id: 'l-cloud',
-    swatch: ['#49587b', '#406688'],
+    id: 'pearl',
+    swatch: ['#b3427a', '#7050c2'],
     tone: 'light',
     group: 'light',
   },
   {
     id: 'l-porcelain',
-    swatch: ['#565694', '#4f639b'],
+    swatch: ['#2b54ad', '#1c7485'],
     tone: 'light',
     group: 'light',
   },

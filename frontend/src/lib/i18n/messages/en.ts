@@ -240,7 +240,7 @@ export const en: Messages = {
         description: 'Red neon and electric blue, no colour vibration',
       },
       ruby: { name: 'Ruby and Gold', description: 'Deep ruby with warm gold' },
-      pearl: { name: 'Pearl Morning', description: 'Light glass with pastel neon' },
+      pearl: { name: 'Pearl Morning', description: 'Warm mother-of-pearl, rose and lilac shimmer' },
       retro: { name: 'Neon Surf', description: "An '80s sunset, palms and a quiet coastal neon" },
       aloha: { name: 'Tropical Lagoon', description: 'Jellyfish, starfish, corals and shells' },
       desert: {
@@ -252,8 +252,7 @@ export const en: Messages = {
         description: 'Street lights, wet asphalt and warm windows',
       },
       golden: { name: 'Golden Hour', description: 'Sun over the hills, peach and turquoise' },
-      'l-cloud': { name: 'Cloud', description: 'Cool grey-white, slate blue' },
-      'l-porcelain': { name: 'Porcelain', description: 'Neutral white, soft indigo' },
+      'l-porcelain': { name: 'Porcelain', description: 'Cool china, cobalt brushwork' },
       'd-graphite': { name: 'Graphite', description: 'Neutral graphite, calm blue' },
       'd-oled': { name: 'Soft OLED', description: 'Almost black without harsh white' },
     },
