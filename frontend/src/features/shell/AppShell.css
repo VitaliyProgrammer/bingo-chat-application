@@ -20,7 +20,7 @@
   z-index: -1;
   border-radius: inherit;
   pointer-events: none;
-  background: linear-gradient(160deg, var(--glass-chip), transparent 40%), var(--glass);
+  background: linear-gradient(160deg, var(--glass-sheen), transparent 40%), var(--glass);
   backdrop-filter: blur(28px) saturate(150%);
 }
 
@@ -131,8 +131,7 @@
 }
 
 [data-tone='light'] .app-menu {
-  background:
-    linear-gradient(160deg, rgba(255, 255, 255, 0.7), transparent 45%), rgba(255, 255, 255, 0.42);
+  background: linear-gradient(160deg, var(--glass-sheen), transparent 45%), var(--glass);
 }
 
 .app-menu[data-open='true'] {

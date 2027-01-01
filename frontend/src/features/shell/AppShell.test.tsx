@@ -240,11 +240,14 @@ describe('AppShell appearance', () => {
 
     await user.click(menuToggle);
     await user.click(screen.getByRole('button', { name: 'Оформлення: вибрати тему' }));
-    await user.click(screen.getByRole('button', { name: /Хмара/ }));
+    await user.click(screen.getByRole('button', { name: /Порцеляна/ }));
 
-    expect(screen.getByRole('button', { name: /Хмара/ })).toHaveAttribute('aria-pressed', 'true');
-    expect(document.documentElement.dataset.theme).toBe('l-cloud');
-    expect(window.localStorage.getItem('bingo.theme')).toBe('l-cloud');
+    expect(screen.getByRole('button', { name: /Порцеляна/ })).toHaveAttribute(
+      'aria-pressed',
+      'true',
+    );
+    expect(document.documentElement.dataset.theme).toBe('l-porcelain');
+    expect(window.localStorage.getItem('bingo.theme')).toBe('l-porcelain');
   });
 
   it('closes the picker and returns focus to the menu button', async () => {
@@ -263,7 +266,7 @@ describe('AppShell appearance', () => {
 
     await user.click(screen.getByRole('button', { name: 'Пізніше' }));
 
-    expect(screen.queryByText('14 тем оформлення')).not.toBeInTheDocument();
+    expect(screen.queryByText('13 тем оформлення')).not.toBeInTheDocument();
     expect(window.localStorage.getItem('bingo.themesHintSeen')).toBe('1');
   });
 
@@ -273,7 +276,7 @@ describe('AppShell appearance', () => {
     await user.click(screen.getByRole('button', { name: 'Подивитися теми' }));
 
     expect(screen.getByRole('dialog', { name: 'Оформлення' })).toBeVisible();
-    expect(screen.queryByText('14 тем оформлення')).not.toBeInTheDocument();
+    expect(screen.queryByText('13 тем оформлення')).not.toBeInTheDocument();
   });
 });
 

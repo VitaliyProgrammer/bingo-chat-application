@@ -10,10 +10,10 @@ names become readable.
 - **Glass on a living background.** Panels are frosted glass
   (`backdrop-filter: blur(28px) saturate(150%)`) over slowly drifting colour
   blobs or a scenic illustration.
-- **14 themes, one set of components.** A theme is nothing but a set of CSS
+- **13 themes, one set of components.** A theme is nothing but a set of CSS
   variables. Components never know which theme is active.
 - **Readable in every theme.** All text meets WCAG AA (contrast ≥ 4.5:1) in
-  all 14 themes, including error messages.
+  all 13 themes, including error messages.
 - **Motion is optional.** Every animation is disabled under
   `prefers-reduced-motion`; glass becomes solid under
   `prefers-reduced-transparency`.
@@ -40,7 +40,7 @@ utilities point at those variables:
 <p className="text-ink">Hello</p>
 ```
 
-`text-ink` is the same class in all 14 themes. Switching a theme changes one
+`text-ink` is the same class in all 13 themes. Switching a theme changes one
 attribute, `data-theme` on `<html>`, and the browser recalculates every colour.
 The attribute lives on `<html>` rather than `<body>` so a small script in
 `<head>` can apply the saved theme before the first paint.
@@ -103,14 +103,25 @@ Error colours are `text-danger` and `border-danger-border`. The name is
 | Group | Themes | Tone |
 |---|---|---|
 | Neon | Aurora (default), Miami Sunset, Tokyo Night, Ruby & Gold | dark |
-| Neon | Pearl Morning | light |
 | Scenes | Neon Surf, Tropical Lagoon, Desert Road, Rainy Night City, Golden Hour | dark |
-| Light | Cloud, Porcelain | light |
+| Light | Pearl Morning (warm mother-of-pearl), Porcelain (cool cobalt china) | light |
 | Dark | Graphite, Soft OLED | dark |
 
 Scene themes add their own SVG landscape behind the app, a dimmed copy of it
-as the chat wallpaper, and opaque incoming bubbles so text stays readable on
-the picture.
+as the chat wallpaper, and tinted glass incoming bubbles (55% of the theme's
+own colour) so text stays readable on the picture.
+
+Light themes avoid large areas of pure white:
+
+- the background and the glass are tinted in the theme's colour, so the window
+  never turns into a white sheet;
+- fields, the tab track and chips (`--glass-chip`) are slightly darker tinted
+  wells, and the active tab (`--glass-active`) is near-white on top of them;
+- borders are a 10% ink line instead of white;
+- the top-left sheen of a glass panel uses `--glass-sheen`, which is white in
+  light themes and `--glass-chip` in dark ones;
+- secondary text keeps at least 4.5:1 on the real background (checked on
+  screenshots, not on the CSS values alone).
 
 The chosen theme is stored in `localStorage` under `bingo.theme`.
 
@@ -193,7 +204,7 @@ laptops up to 1280px, so the chat keeps enough room.
 | `ResizablePane` | chat list and side panel widths; drag, double click to reset, arrow keys |
 | `SidePanel` | group details (members, reminders) or a person's profile |
 | `EmptyState` | mascot, wordmark, call to action |
-| `ThemePicker` | dialog with 14 theme cards in 4 groups; opened from the menu, the welcome page and the first-run hint |
+| `ThemePicker` | dialog with 13 theme cards in 4 groups; opened from the menu, the welcome page and the first-run hint |
 | `ReactionPopover` | quick row of 7 reactions, expandable to a searchable grid; max 8 different reactions per message in groups |
 | `AuthTabs` | register / login with a sliding pill; the card height never jumps |
 

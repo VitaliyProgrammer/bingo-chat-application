@@ -127,7 +127,7 @@ Open ☰ → **Settings**.
 ## 14. Themes
 
 1. Open ☰ → **Appearance** (or **Theme:** on the welcome screen).
-2. Pick one of 14 themes in four groups: **Neon**, **Scenes**, **Light**, **Dark**.
+2. Pick one of 13 themes in four groups: **Neon**, **Scenes**, **Light**, **Dark**.
 3. The theme applies immediately and is remembered.
 
 ## 15. Feedback

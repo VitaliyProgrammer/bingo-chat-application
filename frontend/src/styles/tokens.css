@@ -4,9 +4,11 @@
   --danger: #ff8a9a;
   --danger-border: #ff7d8f;
   --scrollbar-track: rgba(255, 255, 255, 0.05);
+  --glass-sheen: var(--glass-chip);
 }
 
 [data-tone='light'] {
+  --glass-sheen: rgba(255, 255, 255, 0.5);
   --danger: #c2263f;
   --scrollbar-track: rgba(23, 19, 43, 0.06);
 }

@@ -50,6 +50,10 @@
   filter: drop-shadow(0 10px 18px rgba(0, 0, 0, 0.2));
 }
 
+[data-tone='light'] .message-row[data-own='false'] .message-bubble {
+  filter: drop-shadow(0 8px 16px var(--shadow));
+}
+
 .message-row[data-own='true'] .message-bubble {
   border-radius: var(--radius-bubble) var(--radius-bubble) 0 var(--radius-bubble);
   color: var(--on-fill);
@@ -422,7 +426,7 @@
 }
 
 [data-tone='light'] .message-reply {
-  background: rgba(255, 255, 255, 0.55);
+  background: var(--glass-chip);
 }
 
 .message-row[data-own='true'] .message-reply {

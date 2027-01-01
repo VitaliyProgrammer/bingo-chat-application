@@ -1,6 +1,6 @@
 @utility glass {
   border: 1px solid var(--border);
-  background: linear-gradient(160deg, var(--glass-chip), transparent 40%), var(--glass);
+  background: linear-gradient(160deg, var(--glass-sheen), transparent 40%), var(--glass);
   backdrop-filter: blur(28px) saturate(150%);
   box-shadow:
     inset 0 1px 0 var(--border-highlight),

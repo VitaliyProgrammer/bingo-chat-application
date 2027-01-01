@@ -60,10 +60,10 @@ describe('ThemeProvider', () => {
 
     const { result } = renderUseTheme();
     act(() => {
-      result.current.selectTheme('l-cloud');
+      result.current.selectTheme('l-porcelain');
     });
 
-    expect(documentTheme()).toEqual({ theme: 'l-cloud', tone: 'light' });
+    expect(documentTheme()).toEqual({ theme: 'l-porcelain', tone: 'light' });
   });
 });
 
