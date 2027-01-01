@@ -160,7 +160,7 @@ export function MessageComposer({
           aria-label={t.messages.send}
           disabled={!canSend}
         >
-          <svg width="24" height="24" viewBox="-0.3 0.3 24 24" aria-hidden="true">
+          <svg width="24" height="24" viewBox="0.2 0.3 24 24" aria-hidden="true">
             <g fill="currentColor" stroke="currentColor" strokeWidth="0.6" strokeLinejoin="round">
               <path d="M21.8 2.2 1.6 9.8l8.5 2.7z" />
               <path d="M21.8 2.2 11.5 13.9l2.7 8.5z" />
