@@ -40,7 +40,7 @@ http://localhost:5280 (or your deployed address). Setup is in [`06-setup-guide.m
 
 | Area | What it is |
 |---|---|
-| ☰ (top left) | Menu: Chats, Feedback, Admin, Appearance, language, Settings, Log out |
+| ☰ (top left) | Menu: Chats, Feedback, Admin, Appearance, Settings, Log out |
 | Left column | Chat list with search and the filters **All / Unread / Groups** |
 | Centre | The open chat |
 | Right panel | Details of the open chat. Toggle it with the square button in the chat header |

@@ -99,7 +99,6 @@ export const en: Messages = {
     chats: 'Chats',
     appearance: 'Appearance',
     appearanceLabel: 'Appearance: choose a theme',
-    languageLabel: (name: string) => `Interface language: ${name}`,
     settings: 'Settings',
     logOut: 'Log out',
     profileLabel: (name: string) => `My profile: ${name}, online`,

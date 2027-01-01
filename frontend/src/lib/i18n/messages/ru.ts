@@ -104,7 +104,6 @@ export const ru: Messages = {
     chats: 'Чаты',
     appearance: 'Оформление',
     appearanceLabel: 'Оформление: выбрать тему',
-    languageLabel: (name: string) => `Язык интерфейса: ${name}`,
     settings: 'Настройки',
     logOut: 'Выйти',
     profileLabel: (name: string) => `Мой профиль: ${name}, онлайн`,

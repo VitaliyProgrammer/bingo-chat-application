@@ -101,7 +101,6 @@ export const uk = {
     chats: 'Чати',
     appearance: 'Оформлення',
     appearanceLabel: 'Оформлення: вибрати тему',
-    languageLabel: (name: string) => `Мова інтерфейсу: ${name}`,
     settings: 'Налаштування',
     logOut: 'Вийти',
     profileLabel: (name: string) => `Мій профіль: ${name}, онлайн`,
