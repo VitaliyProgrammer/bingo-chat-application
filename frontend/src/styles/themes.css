@@ -296,7 +296,7 @@
 }
 
 [data-theme='pearl'] {
-  --base: #e8d9e0;
+  --base: #fbf2f6;
   --blob-1: #ffa9c6;
   --blob-2: #ffc9a1;
   --blob-3: #c3acff;
@@ -315,7 +315,7 @@
   --online: #0d7842;
   --delivered: #0d7842;
   --seen: rgba(43, 27, 42, 0.78);
-  --blob-opacity: 0.55;
+  --blob-opacity: 0.42;
   --glass: rgba(255, 245, 248, 0.44);
   --glass-chip: rgba(110, 40, 80, 0.06);
   --glass-active: rgba(255, 255, 255, 0.92);
@@ -329,7 +329,7 @@
 }
 
 [data-theme='l-porcelain'] {
-  --base: #d5dfec;
+  --base: #f1f6fd;
   --blob-1: #95b6f0;
   --blob-2: #a2d8d2;
   --blob-3: #b3bdf3;
@@ -348,7 +348,7 @@
   --online: #0e7c44;
   --delivered: #0e7c44;
   --seen: rgba(19, 32, 54, 0.78);
-  --blob-opacity: 0.55;
+  --blob-opacity: 0.42;
   --glass: rgba(243, 247, 252, 0.46);
   --glass-chip: rgba(30, 60, 110, 0.06);
   --glass-active: rgba(255, 255, 255, 0.92);
