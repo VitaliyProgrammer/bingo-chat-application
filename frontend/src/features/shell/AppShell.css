@@ -32,11 +32,12 @@
   display: grid;
   grid-template-columns: var(--list-width) minmax(0, 1fr) 0px;
   height: 100%;
-  transition: grid-template-columns 0.36s var(--ease-smooth);
+  transition: grid-template-columns 0s linear 0.26s;
 }
 
 .app-body[data-side='on'] {
   grid-template-columns: var(--list-width) minmax(0, 1fr) var(--side-width);
+  transition: none;
 }
 
 .app-window:has(.pane-resizer[data-dragging='true']) .app-body {
