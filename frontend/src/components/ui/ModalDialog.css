@@ -17,6 +17,10 @@
   background: rgba(6, 8, 20, 0.55);
 }
 
+[data-tone='light'] .modal-dialog::backdrop {
+  background: var(--shadow);
+}
+
 .modal-dialog-head {
   display: flex;
   align-items: flex-start;

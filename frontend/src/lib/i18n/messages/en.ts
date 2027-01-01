@@ -252,7 +252,7 @@ export const en: Messages = {
         description: 'Street lights, wet asphalt and warm windows',
       },
       golden: { name: 'Golden Hour', description: 'Sun over the hills, peach and turquoise' },
-      'l-porcelain': { name: 'Porcelain', description: 'Cool china, cobalt brushwork' },
+      'l-porcelain': { name: 'Porcelain', description: 'Cool china, cobalt and periwinkle' },
       'd-graphite': { name: 'Graphite', description: 'Neutral graphite, calm blue' },
       'd-oled': { name: 'Soft OLED', description: 'Almost black without harsh white' },
     },

@@ -257,7 +257,7 @@ export const ru: Messages = {
         description: 'Фонари, мокрый асфальт и тёплые окна',
       },
       golden: { name: 'Золотой час', description: 'Солнце над холмами, персик и бирюза' },
-      'l-porcelain': { name: 'Фарфор', description: 'Прохладный фарфор, кобальтовая роспись' },
+      'l-porcelain': { name: 'Фарфор', description: 'Прохладный фарфор, кобальт и барвинок' },
       'd-graphite': { name: 'Графит', description: 'Нейтральный графит, спокойный синий' },
       'd-oled': { name: 'Мягкий OLED', description: 'Почти чёрный без резкого белого' },
     },
