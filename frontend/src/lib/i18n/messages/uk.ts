@@ -282,8 +282,6 @@ export const uk = {
     pushFailed: 'Не вдалося змінити налаштування. Спробуйте ще раз.',
     pushPending: 'Зачекайте кілька секунд…',
     language: 'Мова інтерфейсу',
-    appearance: 'Оформлення',
-    changeTheme: 'Змінити тему',
   },
   newChat: {
     button: 'Новий чат або група',

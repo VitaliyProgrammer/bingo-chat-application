@@ -278,8 +278,6 @@ export const en: Messages = {
     pushFailed: 'Could not change the setting. Please try again.',
     pushPending: 'One moment…',
     language: 'Interface language',
-    appearance: 'Appearance',
-    changeTheme: 'Change theme',
   },
   newChat: {
     button: 'New chat or group',

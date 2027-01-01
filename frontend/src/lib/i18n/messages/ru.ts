@@ -283,8 +283,6 @@ export const ru: Messages = {
     pushFailed: 'Не удалось изменить настройку. Попробуйте ещё раз.',
     pushPending: 'Подождите несколько секунд…',
     language: 'Язык интерфейса',
-    appearance: 'Оформление',
-    changeTheme: 'Сменить тему',
   },
   newChat: {
     button: 'Новый чат или группа',

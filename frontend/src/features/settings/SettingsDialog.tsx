@@ -6,9 +6,7 @@ import { LANGUAGES } from '../../lib/i18n/language';
 import { useI18n } from '../../lib/i18n/useI18n';
 import { fullName } from '../../lib/names';
 import { isSoundEnabled, setSoundEnabled } from '../../lib/sounds/soundSettings';
-import { useTheme } from '../../theme/useTheme';
 import { usePushNotifications } from './usePushNotifications';
-import { ThemeSwatch } from '../appearance/ThemeSwatch';
 import type { CurrentUser } from '../auth/authApi';
 import { AvatarActions } from '../profile/AvatarActions';
 import { ProfileAvatar } from '../profile/ProfileAvatar';
@@ -16,10 +14,9 @@ import { ProfileAvatar } from '../profile/ProfileAvatar';
 interface SettingsDialogProps {
   user: CurrentUser;
   onClose: () => void;
-  onOpenThemes: () => void;
 }
 
-export function SettingsDialog({ user, onClose, onOpenThemes }: SettingsDialogProps) {
+export function SettingsDialog({ user, onClose }: SettingsDialogProps) {
   const { t } = useI18n();
 
   return (
@@ -33,7 +30,6 @@ export function SettingsDialog({ user, onClose, onOpenThemes }: SettingsDialogPr
       <SoundSection />
       <PushSection />
       <LanguageSection />
-      <AppearanceSection onOpenThemes={onOpenThemes} />
     </ModalDialog>
   );
 }
@@ -163,30 +159,6 @@ function LanguageSection() {
             <span className="text-label font-semibold">{option.name}</span>
           </button>
         ))}
-      </div>
-    </section>
-  );
-}
-
-function AppearanceSection({ onOpenThemes }: { onOpenThemes: () => void }) {
-  const { t } = useI18n();
-  const { theme } = useTheme();
-  const themeText = t.appearance.themes[theme.id];
-
-  return (
-    <section aria-labelledby="settings-appearance">
-      <h3 id="settings-appearance" className="modal-section-title">
-        {t.settings.appearance}
-      </h3>
-      <div className="settings-card">
-        <ThemeSwatch theme={theme} size="large" />
-        <span className="grid min-w-0 flex-1 gap-0.5">
-          <b className="text-body font-semibold">{themeText.name}</b>
-          <small className="text-description text-muted">{themeText.description}</small>
-        </span>
-        <button type="button" className="settings-action" onClick={onOpenThemes}>
-          {t.settings.changeTheme}
-        </button>
       </div>
     </section>
   );
