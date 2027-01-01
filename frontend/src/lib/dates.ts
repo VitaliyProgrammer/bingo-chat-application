@@ -4,6 +4,7 @@ const DAY_MS = 86_400_000;
 const DAYS_IN_WEEK = 7;
 const SERVER_DATE_TIME = /^\d{4}-\d{2}-\d{2} T \d{2}:\d{2}$/;
 const SHORT_DATE_SUFFIX = { uk: ' р.', en: '', ru: ' г.' };
+const YESTERDAY = { uk: 'вчора', en: 'yesterday', ru: 'вчера' };
 
 function createFormats(locale: string) {
   return {
@@ -42,7 +43,7 @@ export function formatChatTime(date: Date, now = new Date()) {
     return formats().time.format(date);
   }
   if (daysAgo === 1) {
-    return formats().relativeDays.format(-1, 'day');
+    return YESTERDAY[readLanguage()];
   }
   if (daysAgo < DAYS_IN_WEEK) {
     return formats().weekday.format(date);
@@ -57,8 +58,11 @@ export function formatMessageTime(date: Date) {
 export function formatDayLabel(date: Date, now = new Date()) {
   const daysAgo = calendarDaysBetween(date, now);
 
-  if (daysAgo <= 1) {
-    return capitalize(formats().relativeDays.format(-Math.max(daysAgo, 0), 'day'));
+  if (daysAgo === 1) {
+    return capitalize(YESTERDAY[readLanguage()]);
+  }
+  if (daysAgo <= 0) {
+    return capitalize(formats().relativeDays.format(0, 'day'));
   }
   if (date.getFullYear() === now.getFullYear()) {
     return formats().dayMonth.format(date);

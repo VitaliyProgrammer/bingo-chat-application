@@ -65,7 +65,7 @@ describe('ChatsPanel', () => {
       'dateTime',
       '2026-12-29T12:05:00.000Z',
     );
-    expect(chatButton('Андрій Мельник')).toHaveTextContent('учора');
+    expect(chatButton('Андрій Мельник')).toHaveTextContent('вчора');
     expect(chatButton('Андрій Мельник')).toHaveTextContent('Повідомлень ще немає');
   });
 

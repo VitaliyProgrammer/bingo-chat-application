@@ -12,7 +12,7 @@ describe('groupByDay', () => {
 
     const days = groupByDay([yesterday, morning, noon], NOW);
 
-    expect(days.map((day) => day.label)).toEqual(['Учора', 'Сьогодні']);
+    expect(days.map((day) => day.label)).toEqual(['Вчора', 'Сьогодні']);
     expect(days[1]?.messages).toEqual([morning, noon]);
   });
 });
