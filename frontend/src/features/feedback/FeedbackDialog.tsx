@@ -68,7 +68,13 @@ export function FeedbackDialog({ user, onClose }: FeedbackDialogProps) {
       onClose={onClose}
     >
       <form className="grid gap-4" noValidate onSubmit={submit}>
-        <div role="group" aria-label={t.feedback.typeLabel} className="feedback-types">
+        <div
+          role="group"
+          aria-label={t.feedback.typeLabel}
+          className="feedback-types"
+          data-selected={type}
+        >
+          <span aria-hidden="true" className="feedback-type-pill" />
           {FEEDBACK_TYPES.map((option) => (
             <button
               key={option}
