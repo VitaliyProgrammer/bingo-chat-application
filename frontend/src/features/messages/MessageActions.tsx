@@ -70,12 +70,12 @@ export function MessageActions({
         onClick={() => toggle('reactions')}
       >
         <svg
-          width="18"
-          height="18"
+          width="19"
+          height="19"
           viewBox="0 0 24 24"
           fill="none"
           stroke="currentColor"
-          strokeWidth="2"
+          strokeWidth="1.9"
           strokeLinecap="round"
           aria-hidden="true"
         >
