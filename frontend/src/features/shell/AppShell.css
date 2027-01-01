@@ -32,12 +32,12 @@
   display: grid;
   grid-template-columns: var(--list-width) minmax(0, 1fr) 0px;
   height: 100%;
-  transition: grid-template-columns 0.34s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: grid-template-columns 0s linear 0.34s;
 }
 
 .app-body[data-side='on'] {
   grid-template-columns: var(--list-width) minmax(0, 1fr) var(--side-width);
-  transition: grid-template-columns 0.3s var(--ease-smooth);
+  transition: none;
 }
 
 .app-window:has(.pane-resizer[data-dragging='true']) .app-body {
@@ -286,7 +286,6 @@
 
 @media (prefers-reduced-motion: reduce) {
   .app-body,
-  .app-body[data-side='on'],
   .app-menu,
   .app-menu[data-open='true'],
   .app-scrim {
