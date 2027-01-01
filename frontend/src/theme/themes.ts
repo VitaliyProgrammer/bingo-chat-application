@@ -72,7 +72,7 @@ export const THEMES = [
   },
   {
     id: 'l-porcelain',
-    swatch: ['#2b54ad', '#1c7485'],
+    swatch: ['#27479f', '#5a5fd0'],
     tone: 'light',
     group: 'light',
   },

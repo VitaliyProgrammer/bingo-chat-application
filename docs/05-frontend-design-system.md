@@ -104,7 +104,7 @@ Error colours are `text-danger` and `border-danger-border`. The name is
 |---|---|---|
 | Neon | Aurora (default), Miami Sunset, Tokyo Night, Ruby & Gold | dark |
 | Scenes | Neon Surf, Tropical Lagoon, Desert Road, Rainy Night City, Golden Hour | dark |
-| Light | Pearl Morning (warm mother-of-pearl), Porcelain (cool cobalt china) | light |
+| Light | Pearl Morning (warm mother-of-pearl), Porcelain (cool china, cobalt and periwinkle) | light |
 | Dark | Graphite, Soft OLED | dark |
 
 Scene themes add their own SVG landscape behind the app, a dimmed copy of it
