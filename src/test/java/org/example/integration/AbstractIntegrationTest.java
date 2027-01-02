@@ -21,7 +21,7 @@ public abstract class AbstractIntegrationTest {
                     .withExposedPorts(6379);
 
     protected static final GenericContainer<?> RABBITMQ =
-            new GenericContainer<>("heidiks/rabbitmq-delayed-message-exchange:latest")
+            new GenericContainer<>("heidiks/rabbitmq-delayed-message-exchange:4.2.0-management")
                     .withExposedPorts(5672, 15672)
                     .withStartupTimeout(Duration.ofMinutes(3));
 
